@@ -264,6 +264,12 @@ function buildSourceArchives(videos) {
   return archives;
 }
 
+function demoLabelFor(meta, locale) {
+  const label = meta?.demo?.label;
+  if (label && typeof label === "object" && typeof label[locale] === "string" && label[locale].trim()) return label[locale].trim();
+  return PAGE_TEXT[locale]?.demo || PAGE_TEXT["en-US"].demo;
+}
+
 function demoUrlFor(url, locale) {
   try {
     const u = new URL(url);
@@ -281,8 +287,12 @@ function buildCatalog(videos, archives) {
     const sources = {};
     const sourceArchive = {};
     const demo = {};
+    const demoLabels = {};
     for (const lang of meta.languages) {
-      if (meta.demo && typeof meta.demo.url === "string") demo[lang] = demoUrlFor(meta.demo.url, lang);
+      if (meta.demo && typeof meta.demo.url === "string") {
+        demo[lang] = demoUrlFor(meta.demo.url, lang);
+        demoLabels[lang] = demoLabelFor(meta, lang);
+      }
       pages[lang] = `${localeBase(lang)}${meta.slug}/`;
       posters[lang] = assetPath(lang, meta.slug, "poster.jpg");
       videoFiles[lang] = assetPath(lang, meta.slug, "video.mp4");
@@ -310,6 +320,7 @@ function buildCatalog(videos, archives) {
       sources,
       sourceArchive,
       demo: Object.keys(demo).length ? demo : null,
+      demoLabels: Object.keys(demoLabels).length ? demoLabels : null,
     };
   });
   return {
@@ -336,8 +347,9 @@ function renderCardHtml(video, locale, text) {
     ? sourceTriggerAttrs(archive, video.slug, locale)
     : `href="${video.sources[locale]}" target="_blank" rel="noopener"`;
   const demoUrl = video.demo && video.demo[locale];
+  const demoLabel = (video.demoLabels && video.demoLabels[locale]) || text.demo;
   const demoDot = demoUrl
-    ? `\n      <span class="meta-dot"><a href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener">${escapeHtml(text.demo)}</a></span>`
+    ? `\n      <span class="meta-dot"><a href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener">${escapeHtml(demoLabel)}</a></span>`
     : "";
   const tags =
     video.tags && video.tags.length
@@ -482,8 +494,9 @@ function renderVideoPage(video, locale, archive) {
   const posterUrl = assetPath(locale, meta.slug, "poster.jpg");
   const vttUrl = assetPath(locale, meta.slug, `subtitles.${locale}.vtt`);
   const demoUrl = meta.demo && typeof meta.demo.url === "string" ? demoUrlFor(meta.demo.url, locale) : "";
+  const demoLabel = demoLabelFor(meta, locale);
   const demoAction = demoUrl
-    ? `\n    <a class="button-link demo-link" href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener">${escapeHtml(text.demo)} ↗</a>`
+    ? `\n    <a class="button-link demo-link" href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener">${escapeHtml(demoLabel)} ↗</a>`
     : "";
   const srtUrl = assetPath(locale, meta.slug, `subtitles.${locale}.srt`);
 

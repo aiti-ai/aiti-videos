@@ -348,9 +348,24 @@ function validateVideo(entry, errors, warnings) {
   if (meta.demo !== undefined) {
     const demo = meta.demo;
     if (!demo || typeof demo !== "object" || Array.isArray(demo)) {
-      errors.push(`meta: "${dirName}" demo must be an object { url }`);
-    } else if (typeof demo.url !== "string" || !/^https?:\/\//i.test(demo.url)) {
-      errors.push(`meta: "${dirName}" demo.url must be an absolute http(s) URL`);
+      errors.push(`meta: "${dirName}" demo must be an object { url, label? }`);
+    } else {
+      if (typeof demo.url !== "string" || !/^https?:\/\//i.test(demo.url)) {
+        errors.push(`meta: "${dirName}" demo.url must be an absolute http(s) URL`);
+      }
+      for (const key of Object.keys(demo)) {
+        if (!["url", "label"].includes(key)) warnings.push(`meta: "${dirName}" demo.${key}: unknown field (typo?)`);
+      }
+      if (demo.label !== undefined) {
+        if (!demo.label || typeof demo.label !== "object" || Array.isArray(demo.label)) {
+          errors.push(`meta: "${dirName}" demo.label must be an object of locale -> non-empty string`);
+        } else {
+          for (const [lang, label] of Object.entries(demo.label)) {
+            if (!languages.includes(lang)) errors.push(`meta: "${dirName}" demo.label.${lang} is not a declared locale`);
+            if (typeof label !== "string" || !label.trim()) errors.push(`meta: "${dirName}" demo.label.${lang} must be a non-empty string`);
+          }
+        }
+      }
     }
   }
   if (meta.publishedAt !== undefined) {

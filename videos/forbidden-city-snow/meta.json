@@ -29,6 +29,10 @@
   },
   "subtitleMode": "burned",
   "demo": {
-    "url": "https://demo.aiti.pw/forbidden-city-3d/?mode=snow"
+    "url": "https://demo.aiti.pw/forbidden-city-3d/?mode=snow",
+    "label": {
+      "zh-CN": "在线 3D 浏览",
+      "en-US": "3D interactive explorer"
+    }
   }
 }

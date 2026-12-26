@@ -10,7 +10,7 @@
       all: "全部",
       resultCount: (shown, total) => `${shown} / ${total} 个视频`,
       source: "源素材与 scene.json",
-      demo: "在线 3D 浏览",
+      demo: "在线互动演示",
       duration: (value) => `时长 ${value}`,
       empty: "没有找到匹配的视频",
       clear: "清除筛选",
@@ -23,7 +23,7 @@
       all: "All",
       resultCount: (shown, total) => `${shown} / ${total} videos`,
       source: "Source assets & scene.json",
-      demo: "3D interactive explorer",
+      demo: "Interactive demo",
       duration: (value) => `Duration ${value}`,
       empty: "No matching videos",
       clear: "Clear filters",
@@ -283,7 +283,7 @@
       demoLink.href = demoUrl;
       demoLink.target = "_blank";
       demoLink.rel = "noopener";
-      demoLink.textContent = ui.demo;
+      demoLink.textContent = (video.demoLabels && video.demoLabels[locale]) || ui.demo;
       demoDot.append(demoLink);
     }
     const sourceDot = document.createElement("span");
