@@ -9,8 +9,8 @@ ARG APT_MIRROR=
 ARG NPM_REGISTRY=https://registry.npmjs.org
 
 # Node 22 + npm copied from the official image; symlinks are recreated below.
-COPY --from=node:22-bookworm /usr/local/bin/node /usr/local/bin/node
-COPY --from=node:22-bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY --from=node:26-bookworm /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:26-bookworm /usr/local/lib/node_modules /usr/local/lib/node_modules
 
 RUN set -eu; \
     if [ -n "${APT_MIRROR}" ]; then \
