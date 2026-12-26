@@ -1,0 +1,175 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=39
+END=2355
+title=First, open the aiti workbench.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2355
+END=5863
+title=The welcome page already lines up the usual entry points.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=5863
+END=8689
+title=Step one: get a model ready.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=8689
+END=12269
+title=The Free tab lists community free models.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=12269
+END=14121
+title=One click to install.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=14121
+END=22768
+title=It works right away, no API key. Free models are slower, so 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=22768
+END=30033
+title=The Combo tab folds them into one virtual model: one name, t
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=30033
+END=32610
+title=The built-in demos include gomoku.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=32610
+END=36543
+title=It downloads when missing and reuses what is already there.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=36543
+END=38950
+title=Start the session right in that folder.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38950
+END=56657
+title=No commands to memorize: the AI reads the README and starts 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=56657
+END=60014
+title=Open the page: an ordinary Vue gomoku game.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60014
+END=63583
+title=First, turn the level up to the max, level 9.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=63583
+END=66250
+title=That makes the fight worth watching.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=66250
+END=73878
+title=Open the AI window; it works right inside the page.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=73878
+END=76823
+title=New session, model already in place.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=76823
+END=80619
+title=Hit the crosshair and pick the brief on the right.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=80619
+END=84090
+title=Confirm and send.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=84090
+END=95086
+title=The AI reads the board, picks a point and plays it.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=95086
+END=99068
+title=Black is the AI, white is the page computer.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=99068
+END=105457
+title=The computer answers right away.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=105457
+END=106750
+title=It keeps going.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=106750
+END=109088
+title=Hold on a second.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=109088
+END=115620
+title=Level 9 is too slow; level 6 answers faster.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=115620
+END=122102
+title=Now have it turn this play into a program.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=122102
+END=197356
+title=The script takes over: read, score, play.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=197356
+END=199494
+title=The whole game is done.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=199494
+END=202182
+title=The program the AI wrote won the game.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=202182
+END=219827
+title=AI is more than chat: it acts, and it writes its own tools.

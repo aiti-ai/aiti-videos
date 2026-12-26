@@ -1,0 +1,37 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=18044
+END=25769
+title=Open Pi Web: workspace, sessions, models, and extensions in 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=25769
+END=34743
+title=Model picker: subscriptions, free models, and custom provide
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=34743
+END=46163
+title=Send a message: ask it to introduce itself and actually run 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=46163
+END=52171
+title=The reply comes from a real model, and the tool call really 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=52171
+END=60797
+title=Expand process details: the real bash call and its output ar
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60797
+END=85797
+title=Extension manager: tools, panels, and integrations, enabled 

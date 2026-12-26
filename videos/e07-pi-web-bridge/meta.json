@@ -1,0 +1,32 @@
+{
+  "slug": "e07-pi-web-bridge",
+  "order": 30,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "pi-web-bridge",
+    "terminal",
+    "web",
+    "session",
+    "tui",
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "titles": {
+    "zh-CN": "终端与网页同屏：pi-web-bridge /web 演示",
+    "en-US": "One session in terminal and browser: pi-web-bridge /web"
+  },
+  "summaries": {
+    "zh-CN": "在真实 pi TUI 会话输入 /web，复用已有 pi-web 实例，浏览器打开同一会话并双向收发；结尾说明 Windows / macOS / Linux 通用与 PI_WEB_BRIDGE_AUTO=1 自动上桥。",
+    "en-US": "In a real pi TUI session, type /web, reuse a running pi-web instance, open the same session in the browser and exchange messages both ways; ends with cross-platform notes (Windows / macOS / Linux) and PI_WEB_BRIDGE_AUTO=1."
+  },
+  "durationMs": {
+    "zh-CN": 103505,
+    "en-US": 99535
+  },
+  "subtitleMode": "burned"
+}

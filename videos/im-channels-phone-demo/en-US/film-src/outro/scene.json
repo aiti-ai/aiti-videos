@@ -1,0 +1,44 @@
+{
+  "name": "im-channels-outro-en-US",
+  "surface": "film",
+  "language": "en-US",
+  "target": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 15000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "Recorded in a real isolated environment. pi-web runs on Windows, macOS and Linux. Phone and IM access starts from one panel."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "im-channels-outro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

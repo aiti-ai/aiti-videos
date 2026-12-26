@@ -1,0 +1,32 @@
+{
+  "slug": "e02-gomoku",
+  "order": 20,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "gomoku",
+    "vue",
+    "devtools",
+    "ai-window",
+    "real-page",
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "titles": {
+    "zh-CN": "五子棋 · 从装模型到 AI 自动对弈",
+    "en-US": "Gomoku · from model setup to AI auto-play"
+  },
+  "summaries": {
+    "zh-CN": "完整原始流程：pi-web 模型向导安装 Free 模型并生成 Combo → 释放内置五子棋 demo → 新会话让 AI 启动服务 → 打开棋盘调到 9 档 → 内嵌 AI 窗新建会话 → 准星发送说明，AI 实地下棋、电脑应手 → 停手降档 → 让 AI 写程序自动下完整盘。关键页面状态与终局 win/lose/draw 均由 verify/expect 页面断言校验。",
+    "en-US": "Full original flow: install a Free model in the pi-web model wizard and generate Combo groups, release the built-in gomoku demo, let the AI start the dev server, open the board at level 9, open a new session in the embedded AI window, send the brief via the inspector and play real moves against the page computer, stop and drop to level 6, then have the AI write a program to finish the whole game. Key page states and the final win/lose/draw result are asserted from the real page."
+  },
+  "durationMs": {
+    "zh-CN": 172400,
+    "en-US": 219827
+  },
+  "subtitleMode": "burned"
+}

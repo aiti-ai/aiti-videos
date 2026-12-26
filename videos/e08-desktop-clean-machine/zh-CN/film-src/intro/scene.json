@@ -1,0 +1,44 @@
+{
+  "name": "e08-desktop-intro-zh-CN",
+  "surface": "film",
+  "language": "zh-CN",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 10000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "pi-web 桌面版：从一台干净的机器开始。壳、服务、启动器，各管一件事。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "pi-web-desktop-intro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

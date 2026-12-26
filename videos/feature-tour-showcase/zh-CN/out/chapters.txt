@@ -1,0 +1,49 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=11453
+END=17650
+title=这段是真实浏览器回放：按脚本点击，逐帧捕获屏幕。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=17650
+END=23104
+title=先点开录制卡片：真实交互，加双闸门校验。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=23104
+END=29306
+title=画面上的编号来自 annotate 打标，卡片是 overlay 覆盖层。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29306
+END=36405
+title=这张提示卡是 overlay 覆盖层，文案和位置写在 scene.json。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=36405
+END=40543
+title=片头片尾是 film 代码动画场景。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=40543
+END=46374
+title=旁白配 TTS 字幕，配乐自动避让并做响度归一。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=46374
+END=51725
+title=节拍工具 vs beat 给出 BPM 与拍点帧号。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=51725
+END=66387
+title=导出后 verify、pace 自动验收并生成报告。

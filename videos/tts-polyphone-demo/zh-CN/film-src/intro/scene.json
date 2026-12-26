@@ -1,0 +1,44 @@
+{
+  "name": "tts-polyphone-intro",
+  "surface": "film",
+  "language": "zh-CN",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 12000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "TTS 常把中文多音字读错。tts-polyphone 用同音同调替身字，把发音纠正过来。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "tts-polyphone-intro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

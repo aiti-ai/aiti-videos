@@ -1,0 +1,44 @@
+{
+  "name": "e02-gomoku-intro-en-US",
+  "surface": "film",
+  "language": "en-US",
+  "target": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 15000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "This is an ordinary Vue 3 gomoku page. aiti-devtools embeds the AI window so it can read the board, call tools, and play. Node.js 20+ runs on Windows, macOS, and Linux."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "gomoku-intro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

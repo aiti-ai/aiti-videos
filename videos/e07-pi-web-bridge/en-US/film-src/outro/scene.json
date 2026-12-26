@@ -1,0 +1,44 @@
+{
+  "name": "e07-pi-web-bridge-outro-en-US",
+  "surface": "film",
+  "language": "en-US",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 14000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "Recorded on Linux. PI_WEB_BRIDGE_AUTO=1 auto-attaches every pi session on Windows, macOS, and Linux."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 18
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "pi-web-bridge-outro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

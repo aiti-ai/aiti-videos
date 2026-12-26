@@ -1,0 +1,162 @@
+{
+  "name": "tts-polyphone-demo",
+  "language": "en-US",
+  "baseLanguage": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:38887/index.html",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85
+  },
+  "pacing": {
+    "preStepMs": 160,
+    "settleMs": 180,
+    "minStepMs": 700,
+    "holdScale": 1.02,
+    "postStepMs": 220,
+    "typingDelayMs": 15
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "metadata": {
+      "title": "tts-polyphone · Chinese polyphone pronunciation",
+      "artist": "aiti-video-studio",
+      "comment": "real demo page + surface=film code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    },
+    "embedSubtitles": false
+  },
+  "setup": {
+    "verify": [
+      {
+        "name": "page",
+        "url": "http://127.0.0.1:38887/index.html",
+        "asserts": [
+          {
+            "kind": "text",
+            "selector": "h1",
+            "value": "tts-polyphone"
+          }
+        ]
+      }
+    ],
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "site/serve.mjs",
+        "args": [
+          "38887"
+        ],
+        "cwd": "${projectDir}",
+        "ready": {
+          "url": "http://127.0.0.1:38887/index.html",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1
+    },
+    {
+      "action": "goto",
+      "url": "{{target.url}}"
+    },
+    {
+      "action": "waitFor",
+      "selector": "h1",
+      "state": "visible",
+      "timeoutMs": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 350,
+      "narration": "tts-polyphone fixes Chinese polyphone readings: the screen keeps the original text, while the TTS input is rewritten with same-sound, same-tone stand-ins. The Node.js CLI works on Windows, macOS, and Linux.",
+      "annotate": {
+        "legend": {
+          "title": "tts-polyphone"
+        },
+        "marks": [
+          {
+            "selector": "#hero h1",
+            "label": "Chinese polyphone pronunciation",
+            "level": "check"
+          }
+        ]
+      }
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('how').scrollIntoView({block:'start'}); true",
+      "narration": "Take 一行代码: the screen still shows the original text, while the synthesizer receives 一航代码 and reads it correctly.",
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "Same-sound stand-ins",
+        "title": "Original text stays, TTS input is rewritten",
+        "body": "tts-polyphone",
+        "placement": "top-right",
+        "motion": "slide-in"
+      }
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('examples').scrollIntoView({block:'start'}); true",
+      "narration": "The built-in table covers common tricky words: 一行人, 中标, 湖泊, 刹车, 曝光, 抗住 — from community lists and manually reviewed."
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('digits').scrollIntoView({block:'start'}); true",
+      "narration": "Line counts and Chinese numerals work too: 第3行, 第一百行, 三千行, 一百二十三行, and 3行4列."
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('ports').scrollIntoView({block:'start'}); true",
+      "narration": "One rule table ships three ports: JavaScript, Java, and Rust. Video Studio and read-along mode already use it."
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('cli').scrollIntoView({block:'start'}); true",
+      "narration": "One line in, one spoken line out: run it with npx. Package name and docs are on screen."
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1
+    }
+  ]
+}

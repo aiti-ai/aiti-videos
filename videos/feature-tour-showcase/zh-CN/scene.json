@@ -1,0 +1,312 @@
+{
+  "name": "feature-tour-showcase",
+  "language": "zh-CN",
+  "baseLanguage": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:38876/index.html",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85
+  },
+  "pacing": {
+    "preStepMs": 160,
+    "settleMs": 180,
+    "minStepMs": 700,
+    "holdScale": 1.02,
+    "postStepMs": 220,
+    "typingDelayMs": 15
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "metadata": {
+      "title": "video-studio 新功能导览",
+      "artist": "aiti-video-studio",
+      "comment": "browser scene recording + surface=film code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    },
+    "embedSubtitles": false
+  },
+  "setup": {
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "site/serve.mjs",
+        "args": [
+          "38876"
+        ],
+        "cwd": "${projectDir}",
+        "ready": {
+          "url": "http://127.0.0.1:38876/index.html",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1
+    },
+    {
+      "action": "goto",
+      "url": "{{target.url}}"
+    },
+    {
+      "action": "wait",
+      "ms": 350,
+      "narration": "这段是真实浏览器回放：按脚本点击，逐帧捕获屏幕。",
+      "annotate": {
+        "legend": {
+          "title": "这段怎么做的"
+        },
+        "marks": [
+          {
+            "selector": "#title",
+            "label": "真实页面 DOM（Playwright 回放）",
+            "level": "check"
+          }
+        ]
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#card-record .run-btn",
+      "guard": [
+        {
+          "kind": "selector",
+          "selector": "#card-record .run-btn"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "#card-record.open .detail"
+        }
+      ],
+      "narration": "先点开录制卡片：真实交互，加双闸门校验。",
+      "annotate": {
+        "legend": {
+          "title": "这段怎么做的"
+        },
+        "marks": [
+          {
+            "selector": "#card-record",
+            "label": "真实交互 + guard / expect 双闸门",
+            "level": "info"
+          }
+        ]
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#card-overlay .run-btn",
+      "guard": [
+        {
+          "kind": "selector",
+          "selector": "#card-overlay .run-btn"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "#card-overlay.open .detail"
+        }
+      ],
+      "narration": "画面上的编号来自 annotate 打标，卡片是 overlay 覆盖层。",
+      "annotate": {
+        "legend": {
+          "title": "标注与覆盖层"
+        },
+        "marks": [
+          {
+            "selector": "#card-overlay",
+            "label": "overlay 覆盖层卡片",
+            "level": "info"
+          },
+          {
+            "selector": "#title",
+            "label": "annotate 打标：编号 + 图例",
+            "level": "check"
+          }
+        ]
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 400,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "overlay 覆盖层",
+        "title": "这张提示卡由 overlay 生成",
+        "body": "位置 · 动效 · 文案都在 scene.json 声明",
+        "placement": "top-right",
+        "motion": "slide-in"
+      },
+      "narration": "这张提示卡是 overlay 覆盖层，文案和位置写在 scene.json。",
+      "annotate": {
+        "legend": false,
+        "marks": [
+          {
+            "selector": "#card-overlay",
+            "label": "overlay 提示卡（右上）",
+            "level": "info"
+          }
+        ]
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#card-film .run-btn",
+      "guard": [
+        {
+          "kind": "selector",
+          "selector": "#card-film .run-btn"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "#card-film.open .detail"
+        }
+      ],
+      "narration": "片头片尾是 film 代码动画场景。",
+      "annotate": {
+        "legend": {
+          "title": "这段怎么做的"
+        },
+        "marks": [
+          {
+            "selector": "#card-film",
+            "label": "surface=film 代码动画（片头/片尾）",
+            "level": "check"
+          }
+        ]
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#card-audio .run-btn",
+      "guard": [
+        {
+          "kind": "selector",
+          "selector": "#card-audio .run-btn"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "#card-audio.open .detail"
+        }
+      ],
+      "narration": "旁白配 TTS 字幕，配乐自动避让并做响度归一。",
+      "annotate": {
+        "legend": {
+          "title": "这段怎么做的"
+        },
+        "marks": [
+          {
+            "selector": "#card-audio",
+            "label": "TTS + 字幕 + duck + 两遍 loudnorm",
+            "level": "info"
+          }
+        ]
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#card-beat .run-btn",
+      "guard": [
+        {
+          "kind": "selector",
+          "selector": "#card-beat .run-btn"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "#card-beat.open .detail"
+        }
+      ],
+      "narration": "节拍工具 vs beat 给出 BPM 与拍点帧号。",
+      "annotate": {
+        "legend": {
+          "title": "这段怎么做的"
+        },
+        "marks": [
+          {
+            "selector": "#card-beat",
+            "label": "vs beat 节拍与落点",
+            "level": "info"
+          }
+        ]
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#card-qa .run-btn",
+      "guard": [
+        {
+          "kind": "selector",
+          "selector": "#card-qa .run-btn"
+        }
+      ],
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "#card-qa.open .detail"
+        }
+      ],
+      "narration": "导出后 verify、pace 自动验收并生成报告。",
+      "annotate": {
+        "legend": {
+          "title": "这段怎么做的"
+        },
+        "marks": [
+          {
+            "selector": "#card-qa",
+            "label": "vs verify / vs pace 自动验收",
+            "level": "check"
+          }
+        ]
+      }
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1
+    }
+  ]
+}

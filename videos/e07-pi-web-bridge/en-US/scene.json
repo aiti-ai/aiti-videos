@@ -1,0 +1,273 @@
+{
+  "name": "pi-web-bridge-full-demo",
+  "baseLanguage": "zh-CN",
+  "language": "en-US",
+  "target": {
+    "url": "http://127.0.0.1:7681/",
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 1
+    },
+    "locale": "en-US",
+    "browserLanguage": "en-US",
+    "browser": "chromium",
+    "headless": true
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "e07",
+          "--phase",
+          "pre"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      },
+      {
+        "name": "e07-web",
+        "type": "docker",
+        "image": "aitiai/pi-web:v0.25.0-aiti.1-core",
+        "init": true,
+        "volumes": [
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e07-pi-web-bridge/agent",
+            "container": "/opt/aiti/agent"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e07-pi-web-bridge/web-data",
+            "container": "/opt/aiti/data"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e07-pi-web-bridge/workspace",
+            "container": "/workspace/e07-demo"
+          }
+        ],
+        "env": {
+          "AITI_PIWEB_PORT": "30243",
+          "PI_WEB_NO_OPEN": "1",
+          "PI_WEB_SKIP_VERSION_CHECK": "1",
+          "PI_WEB_ALLOWED_HOSTS": "piweb,127.0.0.1,localhost"
+        },
+        "ports": [
+          "127.0.0.1:30243:30243"
+        ],
+        "ready": {
+          "url": "http://127.0.0.1:30243/",
+          "status": 200
+        },
+        "timeoutMs": 120000
+      },
+      {
+        "name": "e07-term",
+        "type": "docker",
+        "image": "aitiai/pi-web:v0.25.0-aiti.1-core",
+        "init": true,
+        "args": [
+          "--entrypoint",
+          "node",
+          "--user",
+          "aiti",
+          "--link",
+          "aiti-vs-e07-web:piweb"
+        ],
+        "imageArgs": [
+          "/term/terminal-server.mjs"
+        ],
+        "volumes": [
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e07-pi-web-bridge/agent",
+            "container": "/opt/aiti/agent"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e07-pi-web-bridge/workspace",
+            "container": "/workspace/e07-demo"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e07-pi-web-bridge/term-deps",
+            "container": "/term-deps",
+            "readOnly": true
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e07-pi-web-bridge/bin",
+            "container": "/term",
+            "readOnly": true
+          }
+        ],
+        "env": {
+          "HOME": "/home/aiti",
+          "PI_OFFLINE": "1",
+          "PI_CODING_AGENT_DIR": "/opt/aiti/agent",
+          "E07_NODE_MODULES": "/term-deps/node_modules",
+          "E07_WORKSPACE": "/workspace/e07-demo",
+          "PI_WEB_BRIDGE_BASE": "http://piweb:30243",
+          "PI_WEB_DEMO_SESSION_ID": "a487404b-2463-4579-99b4-65ecd4c57962"
+        },
+        "ports": [
+          "127.0.0.1:7681:7681"
+        ],
+        "ready": {
+          "url": "http://127.0.0.1:7681/",
+          "status": 200
+        },
+        "timeoutMs": 30000
+      }
+    ]
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "readySelector": "#t",
+    "settleMs": 500,
+    "followPopup": true
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 300,
+    "minStepMs": 1500,
+    "holdScale": 1.1,
+    "postStepMs": 300
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 18
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "metadata": {
+      "title": "pi-web-bridge · terminal + browser, one session",
+      "artist": "aiti-video-studio",
+      "comment": "real pi TUI web terminal + pi-web dev instance + film code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    },
+    "embedSubtitles": false
+  },
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1200,
+      "narration": "Open a pi session and send one message so it is persisted."
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { fetch('/input', { method: 'POST', body: \"echo hi\\r\" }); return true; })()",
+      "narration": "The pi session in the terminal is ready."
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { fetch('/input', { method: 'POST', body: \"/web\\r\" }); return true; })()",
+      "narration": "Type /web to open the pi-web bridge panel."
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { fetch('/input', { method: 'POST', body: \"\\r\" }); return true; })()",
+      "narration": "Press enter: the bridge attaches to the running pi-web instance."
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { window.open('http://127.0.0.1:30243/?session=e42c7140-0ddc-43da-a0ad-29f844fae122'); return true; })()",
+      "narration": "Open the browser and enter the same session."
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "switch-page",
+      "to": "popup"
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea",
+      "state": "visible",
+      "timeoutMs": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 900
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { const click=(sel)=>{const b=document.querySelector(sel); if(b){b.click(); return true;} return false;}; let done=false; for (const sel of ['button[aria-label=\"Hide sidebar\"]','button[title=\"Hide sidebar\"]','button[aria-label*=\"隐藏侧\"]','button[title*=\"隐藏侧\"]']) { if (click(sel)) { done=true; break; } } const skip=[...document.querySelectorAll('button')].find(b=>/^(Not now|暂不|稍后)$/.test((b.innerText||'').trim())); if (skip) skip.click(); return done; })()"
+    },
+    {
+      "action": "wait",
+      "ms": 900
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { const el = document.querySelector('div[aria-label*=\"dormant\"]'); if (!el) return true; el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { const t = document.querySelector('textarea'); if (!t) return false; t.focus(); const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(t, 'Reply with exactly: Hello from web'); t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()"
+    },
+    {
+      "action": "press",
+      "key": "Enter",
+      "selector": "textarea"
+    },
+    {
+      "action": "wait",
+      "ms": 14000,
+      "narration": "The reply comes from the same agent: browser and terminal share one session."
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1
+    }
+  ]
+}

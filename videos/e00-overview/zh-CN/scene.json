@@ -1,0 +1,234 @@
+{
+  "name": "e00-overview",
+  "baseLanguage": "zh-CN",
+  "language": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:30244/",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "locale": "zh-CN",
+    "browserLanguage": "zh-CN",
+    "browser": "chromium",
+    "headless": true
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "e00",
+          "--phase",
+          "pre"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      },
+      {
+        "name": "e00-piweb",
+        "type": "docker",
+        "image": "aitiai/pi-web:v0.25.0-aiti.1-core",
+        "init": true,
+        "volumes": [
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e00-overview/agent",
+            "container": "/opt/aiti/agent"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e00-overview/data",
+            "container": "/opt/aiti/data"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e00-overview/workspace",
+            "container": "/tmp/e00-demo-workspace"
+          }
+        ],
+        "env": {
+          "PI_WEB_NO_OPEN": "1",
+          "PI_WEB_SKIP_VERSION_CHECK": "1",
+          "AITI_BASE_URL": "http://127.0.0.1:30244"
+        },
+        "ports": [
+          "127.0.0.1:30244:30141"
+        ],
+        "ready": {
+          "url": "http://127.0.0.1:30244/",
+          "status": 200
+        },
+        "timeoutMs": 120000
+      }
+    ]
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "settleMs": 300
+  },
+  "pacing": {
+    "preStepMs": 150,
+    "settleMs": 250,
+    "minStepMs": 700,
+    "holdScale": 1.05,
+    "postStepMs": 200,
+    "typingDelayMs": 12
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "metadata": {
+      "title": "pi-web 总览 · 自托管 AI 工作台",
+      "artist": "aiti-video-studio",
+      "comment": "real clean pi-web instance + real agent tool call + film code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    },
+    "embedSubtitles": false
+  },
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1
+    },
+    {
+      "action": "goto",
+      "url": "{{target.url}}"
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { sessionStorage.setItem('pi-web:tab-open-session', JSON.stringify({kind:'new', cwd:'/tmp/e00-demo-workspace'})); return true; })()"
+    },
+    {
+      "action": "goto",
+      "url": "{{target.url}}"
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 20000
+    },
+    {
+      "action": "wait",
+      "ms": 800,
+      "narration": "打开 pi-web：工作区、会话、模型和扩展都在一个面板里。"
+    },
+    {
+      "action": "click",
+      "selector": "button[title*=\"更换模型\"], button[title*=\"Change model\"], button[title*=\"change model\"]"
+    },
+    {
+      "action": "wait",
+      "ms": 1000,
+      "narration": "模型选择器：订阅模型、免费模型和自定义服务商都在这里。"
+    },
+    {
+      "action": "wait",
+      "ms": 900
+    },
+    {
+      "action": "press",
+      "key": "Escape"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "用一句话介绍 pi-web，然后只运行一条 bash 命令 echo hello 展示工具执行；不要读取或搜索任何文件。",
+      "narration": "发一条消息：让它介绍自己，并真实执行一条命令。"
+    },
+    {
+      "action": "press",
+      "key": "Enter",
+      "selector": "textarea.chat-input-textarea"
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]",
+      "state": "visible",
+      "timeoutMs": 12000
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[title*=\"展开处理详情\"], button:has-text(\"处理详情\"), button[title*=\"process details\"], button:has-text(\"Process details\")",
+      "state": "visible",
+      "timeoutMs": 60000
+    },
+    {
+      "action": "wait",
+      "ms": 800,
+      "narration": "回复来自真实模型，工具调用也真实执行了。"
+    },
+    {
+      "action": "click",
+      "selector": "button[title*=\"展开处理详情\"], button:has-text(\"处理详情\"), button[title*=\"process details\"], button:has-text(\"Process details\")"
+    },
+    {
+      "action": "wait",
+      "ms": 900,
+      "narration": "展开处理详情：真实的 bash 工具调用和输出都在这里。"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"扩展\"], button[aria-label=\"Extensions\"]"
+    },
+    {
+      "action": "wait",
+      "ms": 1100,
+      "narration": "扩展管理：工具、面板和集成，一键启停。"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"关闭\"], button[aria-label=\"Close\"]"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1
+    }
+  ]
+}

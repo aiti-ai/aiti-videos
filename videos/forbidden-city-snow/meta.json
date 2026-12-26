@@ -1,0 +1,31 @@
+{
+  "slug": "forbidden-city-snow",
+  "order": 100,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "forbidden-city",
+    "3d",
+    "snow",
+    "three-js",
+    "procedural",
+    "motion-graphics",
+    "video-studio"
+  ],
+  "titles": {
+    "zh-CN": "雪落紫禁城：3D 黄昏雪景漫游",
+    "en-US": "Snow over the Forbidden City: a 3D dusk snow fly-through"
+  },
+  "summaries": {
+    "zh-CN": "雪落紫禁城：精修版 AI 程序化建模的紫禁城雪景——红墙金瓦覆雪、飞雪掠过中轴线，斗拱脊兽、匾额格扇、铜缸积雪、宫灯暖光、松柏压雪依次展开；Three.js 纯代码与程序纹理，每帧都是 t 的纯函数。",
+    "en-US": "Snow over the Forbidden City: a detailed AI-built procedural snow scene — snow-covered roofs and red walls, falling flakes along the central axis, bracket sets and ridge beasts, name plaques, lattice facades, snow-lidded bronze vats, glowing palace lanterns and snow-capped pines; code-only Three.js geometry and procedural textures, every frame a pure function of t."
+  },
+  "durationMs": {
+    "zh-CN": 32000,
+    "en-US": 32000
+  },
+  "subtitleMode": "burned"
+}

@@ -1,0 +1,37 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=13558
+END=29580
+title=tts-polyphone 解决中文多音字读错：屏幕保留原文，只把送给语音合成的文本换成同音同调替身字。命令行工具在 W
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29580
+END=37607
+title=比如「一行代码」：屏幕照样显示一行，合成器收到的是一航，读音立刻正确。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=37607
+END=48900
+title=内置默认表覆盖常见易错词：一行人、中标、湖泊、刹车、曝光、抗住，来自社区词表并逐条校对。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=48900
+END=58364
+title=行数与中文数字也能处理：第3行、第一百行、三千行、一百二十三行、3行4列。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=58364
+END=67999
+title=同一份规则表提供 JavaScript、Java、Rust 三种接入，Video Studio 与跟读模式已内置。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=67999
+END=88388
+title=命令行一条输入、一条口播输出：npx 即用，包名和文档都在屏幕上。

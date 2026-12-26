@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:18.044 --> 00:00:24.284
+Open Pi Web: workspace, sessions, models, and extensions in one panel.
+
+2
+00:00:25.769 --> 00:00:30.953
+Model picker: subscriptions, free models, and custom providers all live here.
+
+3
+00:00:34.743 --> 00:00:39.687
+Send a message: ask it to introduce itself and actually run a command.
+
+4
+00:00:46.163 --> 00:00:50.771
+The reply comes from a real model, and the tool call really ran.
+
+5
+00:00:52.171 --> 00:00:57.403
+Expand process details: the real bash call and its output are right here.
+
+6
+00:01:00.797 --> 00:01:07.781
+Extension manager: tools, panels, and integrations, enabled or disabled in one click.

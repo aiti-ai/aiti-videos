@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>feature-tour outro EN</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#070b14}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+const M = window.__FILM_META;
+const c = document.getElementById("c"); c.width = M.width; c.height = M.height;
+const g = c.getContext("2d");
+const W = M.width, H = M.height;
+const FONT = '"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif';
+const ease = (x) => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+window.__seek = (t, frame) => {
+  const dur = M.durationMs / 1000;
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#080c17"); bg.addColorStop(0.55, "#101a2e"); bg.addColorStop(1, "#091220");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(120,170,255,0.05)"; g.lineWidth = 1;
+  for (let x = 0; x <= W; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y <= H; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  // glow orbs
+  const ox = W * 0.2 + Math.cos(t * 0.55) * 50, oy = H * 0.78 + Math.sin(t * 0.8) * 30;
+  const glow = g.createRadialGradient(ox, oy, 10, ox, oy, 320);
+  glow.addColorStop(0, "rgba(129,140,248,0.26)"); glow.addColorStop(1, "rgba(129,140,248,0)");
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+
+  // badge
+  const bp = ease((t - 0.15) / 0.5);
+  g.globalAlpha = bp;
+  g.fillStyle = "rgba(129,140,248,0.12)"; g.strokeStyle = "rgba(129,140,248,0.55)"; g.lineWidth = 1.5;
+  g.font = `600 21px ${FONT}`; g.textBaseline = "middle";
+  const badgeText = '⑥ Outro · surface="film" code animation';
+  const badgeW = Math.max(440, Math.ceil(g.measureText(badgeText).width) + 70);
+  rr(80, 64, badgeW, 46, 23); g.fill(); g.stroke();
+  g.fillStyle = "#a5b4fc"; g.beginPath(); g.arc(106, 87, 5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#c7d2fe"; g.textBaseline = "middle";
+  g.fillText(badgeText, 124, 88);
+  g.globalAlpha = 1;
+
+  // heading
+  const hp = ease((t - 0.35) / 0.75);
+  g.save(); g.globalAlpha = hp; g.textBaseline = "alphabetic";
+  g.fillStyle = "#f8fafc"; g.font = `800 78px ${FONT}`;
+  g.fillText("Closed loop", 80, 215 + (1 - hp) * 24);
+  g.font = `500 25px ${FONT}`; g.fillStyle = "#94a3b8";
+  g.fillText("A film and its proof: every claim backed by a report", 84, 266 + (1 - hp) * 16);
+  g.restore();
+
+  const items = [
+    ["Post-export checks", "verify.json · delta.csv · report.md"],
+    ["Pace review", "pace.json · quiet windows + subtitle cues"],
+    ["Beats & placement", "vs beat · BPM / beat frames / --fx attacks"],
+    ["48 kHz AAC · duck · two-pass loudnorm", "music ducks under narration · -16 LUFS / -1.5 dBTP"],
+  ];
+  items.forEach((it, i) => {
+    const p = ease((t - 1.1 - i * 0.7) / 0.6);
+    if (p <= 0) return;
+    const y = 305 + i * 50;
+    g.save(); g.globalAlpha = p;
+    // check mark badge
+    g.fillStyle = "rgba(52,211,153,0.16)"; g.strokeStyle = "rgba(52,211,153,0.65)"; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(104, y, 14, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.strokeStyle = "#34d399"; g.lineWidth = 3; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(98, y); g.lineTo(103, y + 5); g.lineTo(111, y - 5); g.stroke();
+    g.font = `700 22px ${FONT}`; g.fillStyle = "#f1f5f9"; g.textBaseline = "alphabetic";
+    g.fillText(it[0], 134, y + 8);
+    g.font = `400 17px ${FONT}`; g.fillStyle = "#94a3b8";
+    g.fillText(it[1], 134, y + 32);
+    g.restore();
+  });
+
+  // top progress bar + frame counter (keeps the subtitle zone clear)
+  g.fillStyle = "rgba(148,163,184,0.18)"; g.fillRect(0, 0, W, 4);
+  g.fillStyle = "#818cf8"; g.fillRect(0, 0, W * Math.min(1, t / dur), 4);
+  g.font = `500 17px ${FONT}`; g.fillStyle = "#64748b"; g.textBaseline = "middle"; g.textAlign = "right";
+  g.fillText(`surface=film · seek(t) · ${M.fps} fps · frame ${String(frame).padStart(3, "0")} / ${M.totalFrames - 1}`, W - 80, 88);
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+};
+</script>

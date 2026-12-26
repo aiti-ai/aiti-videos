@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:10.039 --> 00:00:17.359
+Install the desktop package first: it carries only the window shell and launcher — no runtime, no service.
+
+2
+00:00:17.809 --> 00:00:22.537
+After install there is still no pi-web, no service, and no state files.
+
+3
+00:00:22.937 --> 00:00:29.201
+First click on the icon: the shell starts the launcher on a random loopback port and shows its home screen.
+
+4
+00:00:29.633 --> 00:00:36.089
+Install pi-web from the home screen: progress streams into the window and the status flips to installed.
+
+5
+00:00:38.141 --> 00:00:44.741
+Add a local instance and enter it: the service starts and the same window becomes the pi-web workbench.
+
+6
+00:00:45.181 --> 00:00:52.405
+Closing hides the window to the tray while the service keeps running; clicking the icon again brings the same window back.
+
+7
+00:00:52.858 --> 00:00:58.426
+Service control plane: status and stop, with scriptable exit codes.
+
+8
+00:00:58.842 --> 00:01:05.850
+If another service owns the port, it refuses to attach instead of handing desktop powers to a stranger.
+
+9
+00:01:06.296 --> 00:01:13.472
+Stale records heal themselves: a reused PID is detected and dropped, never killed by mistake.
+
+10
+00:01:13.920 --> 00:01:19.296
+Login autostart pins the paths and port, and never installs or opens a page.
+
+11
+00:01:19.709 --> 00:01:26.861
+On exit it tears down cleanly: stops the service, closes the window, and leaves no orphans.

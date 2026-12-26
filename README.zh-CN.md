@@ -1,0 +1,113 @@
+# aiti-videos
+
+[English](./README.md) | 简体中文
+
+aiti 项目与扩展的短视频静态站 —— 存放**源素材 + `scene.json` + 成片**，独立于 [aiti-docs](https://github.com/aiti-ai/aiti-docs) 文档站。
+
+- 主站：<https://video.aiti.pw/>
+- 英文：<https://video.aiti.pw/en/>
+- 备份：<https://video-gh.aiti.pw/>（GitHub Pages）
+
+## 关于 aiti
+
+本项目是 **aiti** 生态的一部分 —— 基于 [pi](https://pi.dev) 的个人 AI 开发工作台：**aiti-agent**（基于开源 [pi-web](https://github.com/aiti-ai/aiti-ai) 的自托管 Web 工作台）、面向主流开发工具的调试注入（aiti-devtools），以及丰富的扩展系统。
+
+- 工作台与 monorepo：<https://github.com/aiti-ai/aiti-ai> · Gitee 镜像：<https://gitee.com/aiti-ai/aiti-ai>
+- 官网：<https://aiti.pw>
+- 在线 Demo：<https://demo.aiti.pw/>
+- 视频站：<https://video.aiti.pw/>
+- 源码：<https://github.com/aiti-ai/aiti-videos> · Gitee 镜像：<https://gitee.com/aiti-ai/aiti-videos>
+
+## 用 aiti-video-studio 制作
+
+本站所有视频都由 **aiti-video-studio**（Video Studio，pi-web 扩展）录制与合成：AI 编写 `scene.json` 脚本 → Playwright 确定性回放真实浏览器 → CDP 逐帧捕获 → TTS 旁白与字幕 → ffmpeg 合成（覆盖层、运镜、转场、配乐避让）→ 成片与自动验收。想先看它长什么样，从第一篇视频 [video-studio 新功能导览](https://video.aiti.pw/feature-tour-showcase/) 开始——一支片子走完整条视频制作流水线。
+
+**视频也有源代码**：每个视频页与视频卡片上的「源素材与 scene.json」都提供该片的完整源素材（`scene.json`、录制页面 `site/`、配乐等）——可看文件清单、单文件下载或浏览器内生成 zip，也可走弹窗里的 GitHub / Gitee 链接看 `videos/<slug>` 目录；按「复现 scene 录制」即可重录出自己的版本。
+
+## 目录与多语言规则
+
+多语言规则与 aiti-docs 一致：**中文（`zh-CN`）默认在根路径 `/`，英文（`en-US`）在 `/en/`**。
+
+```text
+videos/<slug>/
+  meta.json                    # slug/order/publishedAt/languages/subtitleMode/tags/titles/summaries/durationMs
+  shared/                      # 语言无关源素材（可选），相对路径与语言目录同构
+    assets/raw/...             # 如录屏原始素材、bgm、片头片尾、通用脚本
+  zh-CN/                       # → 发布到 /<slug>/
+    scene.json                 # Video Studio 场景（原始存档）
+    site/index.html            # 录制目标页
+    film/index.html            # 整片为 surface: "film" 场景时的源页面（纯代码渲染）
+    assets/                    # bgm 等非生成素材（语言特有）
+    film-src/intro/{scene.json,film/index.html} # included film sub-scene (record renders it)
+    film-src/outro/{scene.json,film/index.html} # included film sub-scene (record renders it)
+    out/                       # final.mp4 / final.srt / final.vtt / chapters.txt / poster.jpg
+  en-US/                       # → 发布到 /en/<slug>/
+```
+
+- 共享素材：各语言完全相同的文件（录屏原始素材、bgm、片头片尾、通用脚本）只在 `videos/<slug>/shared/` 存一份，相对路径与语言目录内一致；`scene.json` 引用仍写 `assets/...`。解析顺序为**语言目录优先，其次 `shared/`**，因此语言目录可用同名文件覆盖共享素材。`tools/check.mjs` 对「与 shared 完全相同的语言目录副本」报错，对「仍在语言间重复的相同文件」告警。
+- 新增语言：在 `videos/<slug>/` 加语言目录 + `meta.json` 条目，并在 `tools/lib.mjs` 的 `LOCALE_PATHS` 加映射（如 `ja-JP` → `ja`）。
+- 视频墙同 aiti-docs 扩展注册表机制：`meta.json` 是唯一注册源，构建时编译出 `dist/videos.json`（schema v3：每个视频的链接/封面/时长/标签/语言、可选 `publishedAt` 与源素材清单 `sourceArchive`）；目录页在构建期完成静态预渲染（初始 HTML 即包含全部视频卡片、搜索框、标签 chips 与计数，爬虫无需执行 JS），`site/video-wall.js` 只对控件做水合以支持客户端搜索与标签筛选；未应用筛选时不重建静态卡片。
+- 源素材下载：构建时把每个语言目录的源素材（除 `out/` 与生成的 film/include 渲染物外，合入 `shared/` 中未被语言覆盖的文件）复制到 `dist/<prefix><slug>/source/`，并把文件清单写入 `videos.json`；**构建期不生成任何 zip**。视频页/视频墙的「源素材与 scene.json」打开站内弹窗，提供文件清单、GitHub / Gitee 备用链接（指向视频根目录 `videos/<slug>`）以及「下载全部源素材」按钮——点击后由浏览器读取清单并抓取各文件，在客户端生成 `<slug>-<lang>-source.zip`（`site/source-zip.js`；支持 `deflate-raw` 时压缩、否则 store，保留可执行位）。触发器本身指向 GitHub 作为无 JS 兜底（客户端打包需要 JS）。解压后共享文件已按语言目录相对路径展开（例如说明位于 `source/README.md`，真实环境类视频的场景脚本位于 `scripts/env-prepare.mjs`，不是 `shared/source/...`）。
+- 字幕：`meta.json` 的 `subtitleMode` 决定交付方式：`burned`（`scene.subtitle.mode: "post"`，字幕烧入画面，播放页不挂 `<track>`，MP4 无软轨）、`track`（`scene.subtitle.mode: "off"`，画面不烧字幕，播放页用 `<track>` 加载 sidecar VTT，MP4 无软轨）、`soft`（`scene.subtitle.mode: "off"` + `scene.output.embedSubtitles: true`，画面不烧字幕，MP4 内嵌 `mov_text` 软字幕轨；播放页同时挂 sidecar VTT `<track>` 供浏览器显示）。
+- SEO：目录页与视频页均为构建期静态预渲染 HTML（SSG，对爬虫等价于 SSR），带 canonical URL、`hreflang` 中英互指（`zh-CN` / `en` / `x-default`）、Open Graph / Twitter Card 标签、JSON-LD（目录页 `CollectionPage` + `ItemList` + `WebSite` SearchAction；视频页 `VideoObject` + `BreadcrumbList`）。构建还产出 `robots.txt`（显式允许 AI 爬虫）、`sitemap.xml`（全部页面含 `xhtml:link` 互指）、`llms.txt`（双语视频索引：标题/简介/页面/视频/字幕/源素材链接）与双语 `404.html`；`tools/build.mjs` 成功前会自检这些 SEO 产物及预渲染卡片/控件数量。`meta.json` 支持可选 `publishedAt`（`YYYY-MM-DD`）作为 `VideoObject.uploadDate`（缺失时回退站点上线日期 `2026-12-25`）。
+- **不要提交** Video Studio `runs/` 中间产物（raw/program/shots/narration 缓存）；只保留 `out/` 下的成片交付物与源素材。
+- 公开面脱敏规则与 aiti-docs 相同（`tools/check.mjs`）；源素材与成片不得包含内部域名、绝对家目录路径等值。
+
+## 命令
+
+```bash
+node tools/check.mjs     # 脱敏 / 双语配对 / 文件大小 / scene 引用素材 / shared 去重检查
+node tools/build.mjs     # 校验并组装 dist/（含 videos.json 清单、source/、CNAME、中英目录页/视频墙与视频页、robots.txt、sitemap.xml、404.html + SEO 自检）
+node tools/hydrate-shared.mjs <slug> [--lang <locale>]   # 旧版 Studio 的备选：把 shared/ 素材展开到语言目录
+node tools/hydrate-shared.mjs <slug> --clean             # 录制后清理与 shared/ 相同的语言目录副本
+python3 -m http.server 8080 -d dist   # 本地预览 http://127.0.0.1:8080/
+```
+
+## 新增/更新视频
+
+1. 在 Video Studio 录制并验收成片（`final.mp4` / `final.srt` / `final.vtt` / `chapters.txt`）。
+2. 复制源文件到 `videos/<slug>/<lang>/`：`scene.json`、`site/`、`assets/`（不要放生成的 `assets/film-*.mp4`、`assets/includes/`）、`film-src/`（如有）与 `out/`。各语言完全相同的文件（录屏原始素材、bgm、通用脚本等）只放一份到 `videos/<slug>/shared/` 并删除语言目录副本，`node tools/check.mjs` 会列出候选。
+3. 从成片抽封面（1280×720）：
+   ```bash
+   ffmpeg -ss 16 -i out/final.mp4 -frames:v 1 -q:v 3 out/poster.jpg
+   ```
+4. 在 `videos/<slug>/meta.json` 填中英标题/简介/时长/标签与可选 `publishedAt`，运行 `node tools/check.mjs && node tools/build.mjs` 本地验收。
+5. 提交并推送 `main`，CI 自动部署主站 `video.aiti.pw` 与 GitHub Pages 备份 `video-gh.aiti.pw`。
+
+## 复现 scene 录制
+
+`scene.json` 中的 `target.url` 指向录制时的本地端口，这是原始存档。每个 `scene.json` 都通过 `setup.launch` 自行初始化环境：静态讲解类视频启动零依赖的 `site/serve.mjs`；真实产品类视频使用声明式步骤——`wait:true` 一次性脚本 `scripts/env-prepare.mjs --phase pre` 重置隔离缓存/模型/配置，结构化 Docker 服务声明镜像、卷、端口与 `ready` 探测启动容器，必要时再以 `--phase post` 完成容器就绪后的准备（释放内置 demo / 启动 cc-connect），运行结束由 Video Studio 清理容器。不需要手工 start / reset / cleanup。纯 `surface: "film"` 视频是例外：没有录制页面、没有 `target.url`，也没有 `setup.launch`（film 场景不支持）——film runner 自己用回环服务提供工程目录，逐帧渲染 HTML。
+
+每个视频的环境说明与脚本都在 `videos/<slug>/shared/`（随源素材包一并下载）：
+
+| 视频 | 环境 | 初始化方式 |
+|---|---|---|
+| `feature-tour-showcase`、`tts-polyphone-demo` | 自包含静态 HTML 页面 | `setup.launch` 自动启动 `site/serve.mjs`（无需凭据，TTS 需外网） |
+| `code2video-threejs` | 纯 `surface: "film"` 场景（Three.js 影片 HTML + 本地化文案，无录制页面） | 无需 `setup.launch` / scripts trust —— film runner 自己提供工程服务（无凭据，TTS 需外网） |
+| `forbidden-city-3d` | 纯 `surface: "film"` 场景（AI 快速程序化建模的 Three.js 紫禁城模型，无录制页面） | 无需 `setup.launch` / scripts trust —— film runner 自己提供工程服务（无凭据，TTS 需外网） |
+| `forbidden-city-snow` | 纯 `surface: "film"` 场景（紫禁城程序化模型的雪景版本，无录制页面） | 无需 `setup.launch` / scripts trust —— film runner 自己提供工程服务（无凭据，TTS 需外网） |
+| `e00-overview` | 隔离 pi-web 容器 `:30244` + 干净 demo 工作区 | `env-prepare.mjs --profile e00 --phase pre` + 声明式 Docker 服务（`:30244`） |
+| `e02-gomoku` | 隔离 pi-web `:30141` + 真实 Vite 五子棋 demo `:5173` + 内置 demo | `env-prepare.mjs` pre + Docker（`:30141`/`:5173`）+ post（首次释放 demo/npm 依赖） |
+| `e07-pi-web-bridge` | 隔离 pi-web `:30243` + 共享 agent 目录的 Web 终端容器 `:7681` | `env-prepare.mjs --profile e07 --phase pre` + 声明式双 Docker 服务（link 互访） |
+| `e08-desktop-clean-machine` | 干净 Ubuntu 24.04/Xvfb 桌面采集 + 媒体场景 | `setup.launch` 启动媒体服务；采集源脚本在 `shared/source/` |
+| `im-channels-phone-demo` | 隔离 pi-web + 已绑定微信的托管 cc-connect + 固定 demo 会话 | `env-prepare.mjs` pre + Docker（`:30141`）+ post（装 cc-connect、等微信上线） |
+
+真实环境读取准备好的 pi 模型配置（默认 `~/.pi/agent/models.json`，可用 `AITI_MODELS_FILE` 覆盖），凭据只写入本地缓存（权限 `0600`），不会提交到仓库也不会打进日志。IM 还需要按 `shared/source/README.md` 在仓库外准备真实的微信/钉钉凭据。
+
+复现步骤：
+
+1. 在 Video Studio 里打开工程：把 `videos/<slug>` 加为工作区即可——每个语言目录（`zh-CN/`、`en-US/`）就是一个工程，同级 `shared/` 自动作为只读回退根（读取回退 `shared/`，写入只落语言目录）。旧版不支持共享根的 Video Studio：把对应语言目录复制为工程目录后先执行 `node tools/hydrate-shared.mjs <slug> --lang <locale>`（或手动把 `videos/<slug>/shared/` 合入语言目录）；录制完成后用 `node tools/hydrate-shared.mjs <slug> --clean` 删掉与 `shared/` 相同的副本。展开出来的副本只用于本地工作，不要提交；
+2. 给该工程开启一次 **scripts trust**（面板 Scene 页「allow project scripts」、`POST projects/trust` API，或纯 CLI 下审阅打印的脚本清单与 hash 后执行 `node .../cli/main.mjs trust <locale> --yes`）：`setup.launch`、`script` 步骤与校验共用信任门禁，`project.json` 不进归档，脚本改动后信任自动失效需重新确认；
+3. 用 aiti-video-studio CLI 或面板执行 `record` / `compose`（`check` 在已有 run 后可用）。`setup.launch` 会在录制前自动运行环境初始化脚本（静态场景为 `site/serve.mjs`），等就绪后再开录；结束时按 `setup.cleanup: default` 停止它启动的服务；后续每次运行都会自动重置环境；`record: true` 的 include 步骤会先渲染片头/片尾子场景。纯 `surface: "film"` 视频没有 `setup.launch` / 脚本，第 2–3 步的环境准备可跳过，直接 `record` 即可。
+
+`film-src/{intro,outro}/` 是完整的 Video Studio `surface: "film"` 子场景（scene.json + film HTML）。主场景用 `{ "action": "include", "project": "film-src/intro", "record": true }`（以及 `film-src/outro`）引用；`record` 会先渲染这些子场景，把生成的片段复制到已 gitignore 的 `assets/includes/`，再展开为时间线媒体。仓库和源素材包不保存任何预制 `assets/film-*.mp4`；`check` 是 dry-run，复用已存在的子场景 run。生成的 `film-src/*/runs/`、`assets/includes/` 一律不提交、不进源素材包。
+
+## 部署配置
+
+- CI：`.github/workflows/deploy.yml`（build → 主站 + GitHub Pages；主站 job 跑在 `ubuntu-24` 自托管 runner 并带重试）。
+- 访问统计：所有页面在 `load`/`requestIdleCallback` 后延迟加载百度统计与自托管 Counterscale（`data-site-id="video.aiti.pw"`）；构建时设 `AITI_VIDEOS_ANALYTICS=off` 可关闭两套统计。
+- 域名：`video.aiti.pw`（主站）、`video-gh.aiti.pw`（CNAME → `aiti-ai.github.io`）。
+
+## License
+
+MIT

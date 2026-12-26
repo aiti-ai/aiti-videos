@@ -1,0 +1,37 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=15287
+END=20680
+title=打开一个 pi 会话，先发一条消息让它落盘。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=20680
+END=31262
+title=终端里的 pi 会话已经就绪。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=31262
+END=39216
+title=输入 /web，打开 pi-web 桥的配置面板。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=39216
+END=49730
+title=回车启动：桥连接到已运行的 pi-web 实例。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=49730
+END=72968
+title=打开浏览器，进入同一个会话。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=72968
+END=103505
+title=回复来自同一个 agent：浏览器和终端共享这一个会话。

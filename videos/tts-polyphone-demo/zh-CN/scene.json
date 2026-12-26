@@ -1,0 +1,162 @@
+{
+  "name": "tts-polyphone-demo",
+  "language": "zh-CN",
+  "baseLanguage": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:38886/index.html",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85
+  },
+  "pacing": {
+    "preStepMs": 160,
+    "settleMs": 180,
+    "minStepMs": 700,
+    "holdScale": 1.02,
+    "postStepMs": 220,
+    "typingDelayMs": 15
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "metadata": {
+      "title": "tts-polyphone · 中文多音字朗读纠正",
+      "artist": "aiti-video-studio",
+      "comment": "real demo page + surface=film code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    },
+    "embedSubtitles": false
+  },
+  "setup": {
+    "verify": [
+      {
+        "name": "page",
+        "url": "http://127.0.0.1:38886/index.html",
+        "asserts": [
+          {
+            "kind": "text",
+            "selector": "h1",
+            "value": "tts-polyphone"
+          }
+        ]
+      }
+    ],
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "site/serve.mjs",
+        "args": [
+          "38886"
+        ],
+        "cwd": "${projectDir}",
+        "ready": {
+          "url": "http://127.0.0.1:38886/index.html",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1
+    },
+    {
+      "action": "goto",
+      "url": "{{target.url}}"
+    },
+    {
+      "action": "waitFor",
+      "selector": "h1",
+      "state": "visible",
+      "timeoutMs": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 350,
+      "narration": "tts-polyphone 解决中文多音字读错：屏幕保留原文，只把送给语音合成的文本换成同音同调替身字。命令行工具在 Windows、macOS、Linux 都通用。",
+      "annotate": {
+        "legend": {
+          "title": "tts-polyphone"
+        },
+        "marks": [
+          {
+            "selector": "#hero h1",
+            "label": "中文多音字朗读纠正",
+            "level": "check"
+          }
+        ]
+      }
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('how').scrollIntoView({block:'start'}); true",
+      "narration": "比如「一行代码」：屏幕照样显示一行，合成器收到的是一航，读音立刻正确。",
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "同音同调替身字",
+        "title": "屏幕原文不变，只改写合成输入",
+        "body": "tts-polyphone",
+        "placement": "top-right",
+        "motion": "slide-in"
+      }
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('examples').scrollIntoView({block:'start'}); true",
+      "narration": "内置默认表覆盖常见易错词：一行人、中标、湖泊、刹车、曝光、抗住，来自社区词表并逐条校对。"
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('digits').scrollIntoView({block:'start'}); true",
+      "narration": "行数与中文数字也能处理：第3行、第一百行、三千行、一百二十三行、3行4列。"
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('ports').scrollIntoView({block:'start'}); true",
+      "narration": "同一份规则表提供 JavaScript、Java、Rust 三种接入，Video Studio 与跟读模式已内置。"
+    },
+    {
+      "action": "evaluate",
+      "fn": "document.getElementById('cli').scrollIntoView({block:'start'}); true",
+      "narration": "命令行一条输入、一条口播输出：npx 即用，包名和文档都在屏幕上。"
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1
+    }
+  ]
+}

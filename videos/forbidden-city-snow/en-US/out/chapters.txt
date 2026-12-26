@@ -1,0 +1,31 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=500
+END=6200
+title=Snow falls over six centuries of red walls and golden roofs.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=6200
+END=11500
+title=Through the snowfall: the Meridian Gate and the Golden Water
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=11500
+END=18000
+title=The Hall of Supreme Harmony, snow on its double eaves, above
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=18000
+END=24400
+title=Onward past the inner palaces, the axis runs north through t
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=24400
+END=32000
+title=Every snowflake, every frame — written in code.

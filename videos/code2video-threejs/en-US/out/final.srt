@@ -1,0 +1,7 @@
+1
+00:00:00,600 --> 00:00:04,920
+Write the film as code — every frame a pure function of time.
+
+2
+00:00:06,600 --> 00:00:10,200
+Change one number and the whole film re-renders.

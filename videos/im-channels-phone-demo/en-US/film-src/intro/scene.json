@@ -1,0 +1,44 @@
+{
+  "name": "im-channels-intro-en-US",
+  "surface": "film",
+  "language": "en-US",
+  "target": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 16000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "Connect your AI workspace to your phone and IM. Prepare the runtime in one click, let the panel manage the instance, and bind WeChat and DingTalk right from the UI."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "im-channels-intro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

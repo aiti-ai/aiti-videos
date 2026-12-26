@@ -1,0 +1,30 @@
+{
+  "slug": "code2video-threejs",
+  "order": 80,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "code2video",
+    "film",
+    "three-js",
+    "motion-graphics",
+    "video-studio",
+    "deterministic"
+  ],
+  "titles": {
+    "zh-CN": "Code2Video：用代码写成一支 Three.js 影片",
+    "en-US": "Code2Video: a Three.js film written as code"
+  },
+  "summaries": {
+    "zh-CN": "aiti-video-studio 的 film 场景纯代码出 3D 片：每帧都是时间 t 的纯函数，Three.js 在无头 Chromium 里逐帧渲染，改一个数字即可整片重渲；中英双语各一支 12 秒短片。",
+    "en-US": "A pure code-driven 3D clip on aiti-video-studio's film surface: every frame is a pure function of t, Three.js renders frame by frame in headless Chromium, and changing one number re-renders the whole film — 12 seconds in Chinese and English."
+  },
+  "durationMs": {
+    "zh-CN": 12000,
+    "en-US": 12000
+  },
+  "subtitleMode": "burned"
+}

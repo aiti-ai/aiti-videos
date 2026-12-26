@@ -1,0 +1,6 @@
+{
+  "cookies": [],
+  "origins": [
+    { "origin": "http://127.0.0.1:30241", "localStorage": [ { "name": "pi-locale", "value": "en-US" } ] }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "code2video-threejs",
+  "baseLanguage": "en-US",
+  "language": "en-US",
+  "surface": "film",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 12000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 600,
+        "text": "Write the film as code — every frame a pure function of time."
+      },
+      {
+        "at": 6600,
+        "text": "Change one number and the whole film re-renders."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "metadata": {
+      "title": "Code2Video · Three.js film (en-US)",
+      "artist": "aiti-video-studio",
+      "comment": "surface: film — deterministic Three.js code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.3,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    }
+  }
+}

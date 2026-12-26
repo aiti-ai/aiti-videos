@@ -1,0 +1,32 @@
+{
+  "slug": "e00-overview",
+  "order": 10,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "overview",
+    "self-hosted",
+    "models",
+    "tools",
+    "extensions",
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "titles": {
+    "zh-CN": "pi-web 总览：一个面板，收好所有 Agent",
+    "en-US": "Pi Web overview: all your agents in one workbench"
+  },
+  "summaries": {
+    "zh-CN": "在干净的真实 pi-web 实例中演示：工作区与会话、模型选择器、真实模型回复与 bash 工具调用、扩展管理；片头片尾说明 Docker / npm 安装与 Windows / macOS / Linux 通用（本片为 Linux 浏览器实录）。",
+    "en-US": "Recorded on a clean real Pi Web instance: workspace and sessions, the model picker, a real model reply with a bash tool call, and the extension manager; film cards cover Docker / npm install and cross-platform support on Windows, macOS, and Linux (recorded in a Linux browser)."
+  },
+  "durationMs": {
+    "zh-CN": 89316,
+    "en-US": 85800
+  },
+  "subtitleMode": "burned"
+}

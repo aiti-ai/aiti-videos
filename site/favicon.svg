@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="aiti-videos-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4facfe"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <g transform="scale(0.5)">
+    <rect x="4" y="4" width="120" height="120" rx="60" fill="url(#aiti-videos-g)"/>
+    <g transform="translate(64.8 62.2) scale(1.15) translate(-64.8 -62.2)">
+      <text x="60" y="87" font-family="system-ui, -apple-system, sans-serif" font-size="74" font-weight="800" fill="#ffffff" text-anchor="middle">a</text>
+      <g fill="#ffe08a" transform="translate(74 25) scale(0.23)">
+        <path d="M24.62,6.15 L97.31,6.15 L99.62,8.08 L100,18.46 L98.08,22.31 L97.31,22.31 L96.92,23.08 L77.69,23.46 L76.92,32.69 L76.92,50.38 L78.85,65.38 L79.62,68.46 L80.38,69.23 L80.38,70.77 L82.69,75.38 L85,77.69 L90.38,79.62 L91.54,81.92 L90.77,86.92 L90,88.46 L88.85,89.23 L88.85,90 L87.31,90.77 L86.54,91.92 L82.31,93.46 L75.77,93.46 L72.31,92.31 L67.31,88.46 L67.31,87.69 L66.15,86.92 L63.85,82.69 L61.54,74.23 L60.38,64.62 L60.38,46.92 L61.54,30.77 L62.31,26.92 L61.92,23.08 L44.23,23.46 L43.08,37.69 L39.23,65 L35.38,80.77 L31.54,89.23 L29.23,91.92 L24.62,93.85 L18.85,93.46 L15.77,91.92 L13.08,89.23 L11.92,85.77 L12.31,81.92 L18.46,70.38 L21.54,60.77 L22.69,58.85 L26.92,41.15 L29.62,23.46 L23.85,23.46 L18.08,25.77 L13.85,29.23 L13.85,30 L12.31,31.15 L10.77,34.23 L8.46,36.54 L7.31,36.92 L4.23,36.92 L1.54,35.77 L0,33.46 L0,30.38 L1.54,25.38 L3.85,20.77 L4.62,20.38 L6.15,17.31 L7.69,16.15 L7.69,15.38 L10.38,12.69 L11.15,12.69 L11.92,11.54 L12.69,11.54 L13.08,10.77 L13.85,10.77 L16.92,8.46 Z"/>
+      </g>
+    </g>
+  </g>
+  <circle cx="51" cy="50.5" r="10.5" fill="#0b1020" stroke="#ffffff" stroke-width="2.2"/>
+  <path d="M47.2 44.6 L47.2 56.4 L57 50.5 Z" fill="#ffe08a" stroke="#ffe08a" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

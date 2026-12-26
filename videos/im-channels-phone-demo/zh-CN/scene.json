@@ -1,0 +1,778 @@
+{
+  "name": "im-channels-phone-demo",
+  "baseLanguage": "zh-CN",
+  "language": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:30141/?session=01a2af66-7807-7584-809a-a566cf047c56",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "locale": "zh-CN",
+    "browserLanguage": "zh-CN",
+    "browser": "chromium",
+    "headless": true,
+    "storageState": "auth/state.json"
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "im",
+          "--phase",
+          "pre"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      },
+      {
+        "name": "im-piweb",
+        "type": "docker",
+        "image": "aitiai/pi-web:v0.25.0-aiti.1-core",
+        "init": true,
+        "volumes": [
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/im-channels-phone-demo",
+            "container": "/workspace/im-demo"
+          }
+        ],
+        "env": {
+          "PI_WEB_DATA_DIR": "/workspace/im-demo/web-data",
+          "PI_CODING_AGENT_DIR": "/workspace/im-demo/agent",
+          "PI_WEB_NO_OPEN": "1",
+          "PI_WEB_SKIP_VERSION_CHECK": "1",
+          "AITI_BASE_URL": "http://127.0.0.1:30141"
+        },
+        "ports": [
+          "127.0.0.1:30141:30141"
+        ],
+        "ready": {
+          "url": "http://127.0.0.1:30141/",
+          "status": 200
+        },
+        "timeoutMs": 120000
+      },
+      {
+        "name": "post-prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "im",
+          "--phase",
+          "post"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      }
+    ]
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 140,
+    "settleMs": 240,
+    "minStepMs": 900,
+    "holdScale": 1.08,
+    "postStepMs": 260,
+    "typingDelayMs": 30
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.5
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 4,
+      "minGapMs": 500
+    },
+    "metadata": {
+      "title": "手机与 IM · 把 AI 工作区接入微信和钉钉",
+      "artist": "aiti-video-studio",
+      "comment": "real isolated pi-web Docker environment + Phone / Bot Channels + IM Channels panel"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    }
+  },
+  "redact": [
+    {
+      "selector": "[data-cred-key]",
+      "mode": "cover",
+      "blur": 28
+    },
+    {
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] .mono",
+      "mode": "cover",
+      "blur": 30
+    },
+    {
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] img",
+      "mode": "cover",
+      "blur": 32
+    },
+    {
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] textarea",
+      "mode": "cover",
+      "blur": 28
+    },
+    {
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] pre",
+      "mode": "cover",
+      "blur": 28
+    },
+    {
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] input[type=\"password\"]",
+      "mode": "cover",
+      "blur": 28
+    }
+  ],
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1
+    },
+    {
+      "id": "open",
+      "action": "goto",
+      "url": "http://127.0.0.1:30141/?session=01a2af66-7807-7584-809a-a566cf047c56",
+      "narration": "pi-web 工作台。今天演示：不写一行配置，把 AI 工作区接到手机与 IM。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "prepare-ui",
+      "action": "script",
+      "module": "scripts/prepare-ui.mjs",
+      "entry": "run",
+      "timeoutMs": 60000
+    },
+    {
+      "id": "hl-phone",
+      "action": "highlight",
+      "selector": "button[title*=\"手机访问\"], button[title*=\"Phone access\"]",
+      "ms": 2600,
+      "narration": "入口就是左下角的 Phone 按钮——手机远程与 IM 渠道都在这里。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "click-phone",
+      "action": "click",
+      "selector": "button[title*=\"手机访问\"], button[title*=\"Phone access\"]",
+      "narration": "点开它。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"]",
+          "state": "visible",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wait-card",
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"weixin ✓\")",
+      "state": "visible",
+      "timeoutMs": 25000,
+      "narration": "右侧 Bot Channels 栏：项目卡上微信已添加并在线。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const r=document.querySelector('[data-ext-float-key=\"service-tunnels:mobile\"]'); if(!r) return false; const t=r.innerText; return t.includes('weixin ✓') && t.includes('绑定通道') && t.includes('IM 输出格式'); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "hl-restart",
+      "action": "highlight",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"重启实例\")",
+      "ms": 2500,
+      "narration": "实例由面板托管，一个按钮即可重启加载配置。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "click-restart",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"重启实例\")",
+      "narration": "重启加载：配置生效。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wait-instance",
+      "action": "script",
+      "module": "scripts/wait-instance.mjs",
+      "entry": "run",
+      "timeoutMs": 60000,
+      "narration": "几秒后实例就绪——全程没有手写任何配置。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "open-wx-detail",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"weixin ✓\")",
+      "narration": "微信通道详情：换绑二维码随时可以重新生成。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"重新扫码换凭证\")",
+          "state": "visible",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wx-regen",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"重新扫码换凭证\")",
+      "narration": "生成换绑二维码。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wx-qr-wait",
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] img[alt=\"QR\"]",
+      "state": "visible",
+      "timeoutMs": 60000,
+      "narration": "二维码已就绪。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wx-qr-hold",
+      "action": "wait",
+      "ms": 1200,
+      "narration": "二维码已生成，手机扫码即可完成换绑。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] img[alt=\"QR\"]",
+          "state": "visible",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wx-back",
+      "action": "script",
+      "module": "scripts/wx-back.mjs",
+      "entry": "run",
+      "timeoutMs": 30000,
+      "narration": "回到通道列表。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wx-ready-back",
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"weixin ✓\")",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "narration": "微信通道在线，接着添加钉钉通道。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"绑定通道\")",
+          "state": "visible",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "click-bind",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"绑定通道\")",
+      "narration": "再演示添加钉钉通道。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] >> text=选择要绑定的平台",
+          "state": "visible",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wait-picker",
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] >> text=选择要绑定的平台",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "narration": "平台清单：微信已绑定，这里演示钉钉凭证绑定。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"dingtalk\")",
+          "state": "visible",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "click-dingtalk",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"dingtalk\")",
+      "narration": "钉钉：在开放平台创建应用后，把凭证填进来就行。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-cred-key=\"client_id\"]",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wait-detail",
+      "action": "waitFor",
+      "selector": "[data-cred-key=\"client_id\"]",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "narration": "凭证表单。旁边「去注册」直达开放平台的应用创建页。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const a=document.querySelector('[data-cred-key=\"client_id\"]'); const b=document.querySelector('[data-cred-key=\"client_secret\"]'); return !!a && !!b && document.body.innerText.includes('保存并绑定'); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "fill-creds",
+      "action": "script",
+      "module": "scripts/fill-creds.mjs",
+      "entry": "run",
+      "timeoutMs": 60000,
+      "narration": "填入钉钉应用的 AppKey 和 AppSecret。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "shot-cred-filled",
+      "action": "screenshot",
+      "name": "cred-filled",
+      "narration": "两项凭据都填好了。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const a=document.querySelector('[data-cred-key=\"client_id\"]'); const b=document.querySelector('[data-cred-key=\"client_secret\"]'); return !!a && !!b && a.value.length > 0 && b.value.length > 0; })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "click-save-bind",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:text-is(\"保存并绑定\")",
+      "narration": "保存并绑定：写入配置，自动重启加载。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const r=document.querySelector('[data-ext-float-key=\"service-tunnels:mobile\"]'); if(!r) return false; const t=r.innerText; const btn=[...r.querySelectorAll('button')].find(b=>b.innerText.trim()==='保存并绑定'); return !!btn && (btn.disabled || /正在重启|已保存/.test(t)); })()",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wait-dingtalk",
+      "action": "script",
+      "module": "scripts/wait-dingtalk.mjs",
+      "entry": "run",
+      "timeoutMs": 120000,
+      "narration": "钉钉长连接建立——通道在线，全程界面完成。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "back-picker",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"返回平台列表\")",
+      "narration": "绑定完成，回到通道总览。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"dingtalk ✓\")",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "wait-online",
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"dingtalk ✓\")",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "narration": "项目卡：微信 ✓ 钉钉 ✓ 双通道在线。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const r=document.querySelector('[data-ext-float-key=\"service-tunnels:mobile\"]'); if(!r) return false; const t=r.innerText; return t.includes('weixin ✓') && t.includes('dingtalk ✓') && t.includes('IM 输出格式'); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "click-disp",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"IM 输出格式\")",
+      "narration": "输出格式：IM 里看 AI 干活可以很安静。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] label:has-text(\"精简 — 简要进度\")",
+          "state": "visible",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "pick-compact",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] label:has-text(\"精简 — 简要进度\")",
+      "narration": "选精简模式：只保留简要进度。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const rs=[...document.querySelectorAll('input[name=\"disp-mode\"]')]; const c=rs.find(r=>r.checked); return !!c && !!c.closest('label') && c.closest('label').innerText.includes('精简'); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "save-disp",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:text-is(\"保存显示设置\")",
+      "narration": "保存显示设置。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "verify-display",
+      "action": "script",
+      "module": "scripts/verify-display.mjs",
+      "entry": "run",
+      "timeoutMs": 30000,
+      "narration": "保存即热应用，实例保持同一个进程——回复样式立刻生效。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "close-disp",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"IM 输出格式\")",
+      "narration": "收起设置。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:has-text(\"IM 输出格式 · compact\")",
+          "state": "visible",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "click-more",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"] button:text-is(\"更多管理\")",
+      "narration": "更完整的管理在 IM Channels 面板。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"aiti-channels:panel\"]",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "tab-overview",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] nav button:has-text(\"总览\")",
+      "narration": "总览：实例状态、项目、会话、消息四张卡。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"]'); if(!p) return false; const t=p.innerText; return t.includes('运行中') && t.includes('项目') && t.includes('Bot 会话') && t.includes('消息记录'); })()",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "tab-projects",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] nav button:has-text(\"项目\")",
+      "narration": "项目页：每个项目一行，绑定与状态一目了然。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"]'); if(!p) return false; const t=p.innerText; return t.includes('aiti-ai') && t.includes('WeChat') && t.includes('DingTalk') && t.includes('已绑定'); })()",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "tab-chat",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] nav button:has-text(\"对话\")",
+      "narration": "会话工作台：网页里直接和 IM 会话交互。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"aiti-channels:panel\"] >> text=会话工作台",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "chat-open",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] div:text-is(\"+ Web 管理会话（bridge:web-admin）\")",
+      "narration": "选中网页会话。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"aiti-channels:panel\"] input[placeholder*=\"bridge:web-admin\"]",
+          "state": "visible",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "chat-type",
+      "action": "type",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] input[placeholder*=\"bridge:web-admin\"]",
+      "text": "你好，请只回复两个字：收到",
+      "narration": "发一条消息，走的就是 IM 同一条会话链路。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const i=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"] input[placeholder*=\"bridge:web-admin\"]'); return !!i && i.value.includes('收到'); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "chat-send",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] button:text-is(\"发送\")",
+      "narration": "发送。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const i=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"] input[placeholder*=\"bridge:web-admin\"]'); return !!i && i.value === ''; })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "chat-wait",
+      "action": "script",
+      "module": "scripts/wait-chat-reply.mjs",
+      "entry": "run",
+      "timeoutMs": 120000
+    },
+    {
+      "id": "chat-reply",
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] >> :text-is(\"收到\")",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "narration": "agent 处理并回复——收发链路打通。",
+      "playbackSpeed": 1.2,
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"]'); if(!p) return false; const t=p.innerText; const leaf=[...p.querySelectorAll('div')].filter(d=>d.children.length===0 && d.innerText.trim()==='收到'); return t.includes('你好，请只回复两个字：收到') && leaf.length>0; })()",
+          "timeoutMs": 5000
+        }
+      ]
+    },
+    {
+      "id": "chat-shot",
+      "action": "screenshot",
+      "name": "chat-reply"
+    },
+    {
+      "id": "tab-automate",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] nav button:has-text(\"自动化\")",
+      "narration": "自动化：定时任务、模型供应商、技能目录。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"]'); if(!p) return false; const t=p.innerText; return t.includes('定时任务') && t.includes('模型 Provider') && t.includes('技能'); })()",
+          "timeoutMs": 10000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "tab-system",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] nav button:has-text(\"系统\")",
+      "narration": "系统页分两组：实例（安装、托管、日志）与配置。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"aiti-channels:panel\"] >> text=进程托管",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "cfg-group",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] button:has-text(\"配置\")",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"aiti-channels:panel\"] >> text=config.toml 原文编辑",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ]
+    },
+    {
+      "id": "show-config",
+      "action": "script",
+      "module": "scripts/show-config.mjs",
+      "entry": "run",
+      "timeoutMs": 30000,
+      "narration": "配置组：批量生成带覆盖确认，config.toml 原文编辑自动备份。",
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "back-projects",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] nav button:has-text(\"项目\")",
+      "narration": "回到项目页。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"aiti-channels:panel\"] button:has-text(\"管理\")",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "open-manage",
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] button:has-text(\"管理\")",
+      "narration": "每个项目都有完整详情与危险区。",
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "[data-ext-float-key=\"aiti-channels:panel\"] >> text=项目详情",
+          "state": "visible",
+          "timeoutMs": 15000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "hl-danger",
+      "action": "highlight",
+      "selector": "[data-ext-float-key=\"aiti-channels:panel\"] >> text=/危险操作|Danger zone/",
+      "ms": 3000,
+      "narration": "解绑、删除都放在危险区，操作前必须确认。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"]'); if(!p) return false; const t=p.innerText; return t.includes('weixin ✓') && t.includes('dingtalk ✓') && /危险操作|Danger zone/.test(t); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "final-wait",
+      "action": "wait",
+      "ms": 1000,
+      "narration": "从零到双通道在线：一部手机、一个面板，全部完成。",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p=document.querySelector('[data-ext-float-key=\"aiti-channels:panel\"]'); if(!p) return false; const t=p.innerText; return t.includes('weixin ✓') && t.includes('dingtalk ✓') && /危险操作|Danger zone/.test(t); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "playbackSpeed": 1.2
+    },
+    {
+      "id": "final-shot",
+      "action": "screenshot",
+      "name": "final"
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1
+    }
+  ]
+}

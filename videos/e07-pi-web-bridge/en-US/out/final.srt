@@ -1,0 +1,23 @@
+1
+00:00:15,302 --> 00:00:19,454
+Open a pi session and send one message so it is persisted.
+
+2
+00:00:20,403 --> 00:00:23,115
+The pi session in the terminal is ready.
+
+3
+00:00:30,450 --> 00:00:33,882
+Type /web to open the pi-web bridge panel.
+
+4
+00:00:37,803 --> 00:00:42,339
+Press enter: the bridge attaches to the running pi-web instance.
+
+5
+00:00:48,386 --> 00:00:51,290
+Open the browser and enter the same session.
+
+6
+00:01:10,997 --> 00:01:16,205
+The reply comes from the same agent: browser and terminal share one session.

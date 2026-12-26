@@ -1,0 +1,44 @@
+{
+  "name": "feature-tour-outro",
+  "surface": "film",
+  "language": "zh-CN",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 9200,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 500,
+        "text": "片尾同样是代码动画。导出后自动核验、节奏体检，还有节拍工具帮你卡点。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "feature-tour-outro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

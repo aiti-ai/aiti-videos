@@ -1,0 +1,44 @@
+{
+  "name": "e00-overview-intro-zh-CN",
+  "surface": "film",
+  "language": "zh-CN",
+  "target": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 18000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "pi-web 是自托管的 AI 开发工作台：浏览器打开，把会话、模型、工具和扩展开在一个面板里。Docker 或 npm 都能装，Windows、macOS、Linux 通用。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "pi-web-overview-intro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

@@ -1,0 +1,31 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=500
+END=6800
+title=Covering 720,000 square metres, its central axis runs south 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=6800
+END=11300
+title=Through the Meridian Gate, five bridges span the Golden Wate
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=11300
+END=17800
+title=The Hall of Supreme Harmony rises on a three-tier marble ter
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=17800
+END=24400
+title=Then the Hall of Central Harmony, the Hall of Preserving Har
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=24400
+END=32000
+title=At dusk, six centuries of the Forbidden City — rendered in c

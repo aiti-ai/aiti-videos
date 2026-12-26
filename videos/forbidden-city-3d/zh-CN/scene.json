@@ -1,0 +1,71 @@
+{
+  "name": "forbidden-city-3d",
+  "baseLanguage": "zh-CN",
+  "language": "zh-CN",
+  "surface": "film",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 32000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 500,
+        "text": "紫禁城，七十二万平方米，中轴一线贯穿南北。"
+      },
+      {
+        "at": 6200,
+        "text": "穿过午门，五座金水桥横跨内金水河。"
+      },
+      {
+        "at": 11200,
+        "text": "太和殿，重檐庑殿顶，立于三层汉白玉台基之上。"
+      },
+      {
+        "at": 17600,
+        "text": "中和殿、保和殿依次展开，直抵后三宫。"
+      },
+      {
+        "at": 24400,
+        "text": "黄昏落在六百年宫城，也落在每一帧代码里。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 21,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "metadata": {
+      "title": "紫禁城 · 3D 黄昏漫游 (zh-CN)",
+      "artist": "aiti-video-studio",
+      "comment": "surface: film — procedural Forbidden City in Three.js"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.28,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "im-channels-phone-demo",
+  "order": 50,
+  "publishedAt": "2026-12-26",
+  "languages": ["zh-CN", "en-US"],
+  "tags": ["im-channels", "bot-channels", "wechat", "dingtalk", "cc-connect", "phone", "pi-web", "linux", "windows", "macos"],
+  "titles": {
+    "zh-CN": "手机与 IM：把 AI 工作区接入微信和钉钉",
+    "en-US": "Phone and IM: connect your AI workspace to WeChat and DingTalk"
+  },
+  "summaries": {
+    "zh-CN": "在隔离的真实 pi-web 环境中，从 Phone 入口进入 Bot Channels：重启托管实例、生成微信换绑二维码、绑定钉钉应用凭据、热切换 IM 输出格式，并在 IM Channels 面板里管理项目、会话、自动化、配置与危险区；结尾说明 Windows / macOS / Linux 通用。",
+    "en-US": "In a real isolated pi-web environment, open Phone and Bot Channels: restart the managed instance, regenerate the WeChat rebind QR code, bind DingTalk credentials, hot-apply the IM output format, and manage projects, sessions, automation, config and the danger zone in the IM Channels panel; ends with Windows / macOS / Linux compatibility."
+  },
+  "durationMs": { "zh-CN": 220333, "en-US": 222833 },
+  "subtitleMode": "burned"
+}

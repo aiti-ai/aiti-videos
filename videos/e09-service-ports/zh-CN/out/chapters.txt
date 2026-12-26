@@ -1,0 +1,163 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=61
+END=15193
+title=打开 aiti 工作台。这里用 Docker 模拟一台内网电脑；云端容器、本地容器、内网主机上的服务，都能这样公开到公网
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=15193
+END=19496
+title=用免费模型 Free Models Router。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=19496
+END=29858
+title=让 AI 启动五子棋，把访问地址发回消息。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29858
+END=37182
+title=AI 已启动服务，回复里给出 127.0.0.1 链接。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=37182
+END=47541
+title=msg-smart 识别到本机地址，可以直接打开或公开。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=47541
+END=51846
+title=这个地址只在内网本机有效，外部浏览器打不开。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=51846
+END=57301
+title=点「公开」，打开与端口面板同款布局的公开表单。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=57301
+END=65398
+title=隧道 provider 有 cloudflared、localtunnel、serveo、bore、ngrok、SSH 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=65398
+END=69995
+title=方式还支持本地 proxy、端口映射和 IPv6。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=69995
+END=74394
+title=先用 SSH 隧道转发到本机。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=74394
+END=87273
+title=SSH 服务器填 host.docker.internal，用户名 user，远程端口 28080，监听地址保持 127
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=87273
+END=97524
+title=结果有两个地址：隧道主机名和宿主回环 127.0.0.1:28080。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=97524
+END=105557
+title=SSH 隧道打通，本机看到五子棋。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=105557
+END=110443
+title=回到 AI，点输入框底部的服务端口按钮。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=110443
+END=117071
+title=面板已发现 AI 启动的 5288 五子棋服务。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=117071
+END=121265
+title=再用 localtunnel 公开同一端口。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=121265
+END=127739
+title=认证选 portal，单因素密码登录并带用户名。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=127739
+END=130217
+title=确认演示账号可登录。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=130217
+END=138573
+title=localtunnel 建立成功，拿到公网地址和登录页。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=138573
+END=143915
+title=打开公网地址，进入门户登录页。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=143915
+END=146479
+title=输入演示用户名和密码。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=146479
+END=149011
+title=登录。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=149011
+END=155981
+title=登录成功，公网打开五子棋。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=155981
+END=159719
+title=第三个入口：应用中心。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=159719
+END=165047
+title=服务端口直达同一张管理面板。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=165047
+END=169212
+title=同一端口两条通道都在：SSH 和 localtunnel。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=169212
+END=173315
+title=服务端口管理：三个入口，从内网到公网。

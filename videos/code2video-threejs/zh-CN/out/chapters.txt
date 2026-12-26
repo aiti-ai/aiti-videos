@@ -1,0 +1,13 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=600
+END=6600
+title=把影片写成代码，每一帧都是时间的函数。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=6600
+END=12000
+title=改一个数字，整支影片重新渲染。

@@ -1,0 +1,213 @@
+{
+  "name": "e08-desktop-clean-machine",
+  "language": "en-US",
+  "baseLanguage": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:38887/index.html",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85
+  },
+  "pacing": {
+    "preStepMs": 120,
+    "settleMs": 160,
+    "minStepMs": 600,
+    "holdScale": 1.02,
+    "postStepMs": 180
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "metadata": {
+      "title": "Pi Web desktop · from a clean machine",
+      "artist": "aiti-video-studio",
+      "comment": "real desktop environment capture (Linux/Xvfb) + film code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    },
+    "embedSubtitles": false
+  },
+  "setup": {
+    "verify": [
+      {
+        "name": "page",
+        "url": "http://127.0.0.1:38887/index.html",
+        "asserts": [
+          {
+            "kind": "text",
+            "selector": "h1",
+            "value": "media"
+          }
+        ]
+      }
+    ],
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "site/serve.mjs",
+        "args": [
+          "38887"
+        ],
+        "cwd": "${projectDir}",
+        "ready": {
+          "url": "http://127.0.0.1:38887/index.html",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1,
+      "id": "film-intro"
+    },
+    {
+      "id": "01-install-deb",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/01-install-deb.mp4",
+      "durationMs": 7000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "Install the desktop package first: it carries only the window shell and launcher — no runtime, no service."
+    },
+    {
+      "id": "02-clean",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/02-clean.mp4",
+      "durationMs": 5000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "After install there is still no pi-web, no service, and no state files."
+    },
+    {
+      "id": "03-icon",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/03-icon.mp4",
+      "durationMs": 5500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "First click on the icon: the shell starts the launcher on a random loopback port and shows its home screen."
+    },
+    {
+      "id": "04-install-ui",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/04-install-ui.mp4",
+      "durationMs": 8500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "Install pi-web from the home screen: progress streams into the window and the status flips to installed."
+    },
+    {
+      "id": "05-enter",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/05-enter.mp4",
+      "durationMs": 6500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "Add a local instance and enter it: the service starts and the same window becomes the pi-web workbench."
+    },
+    {
+      "id": "07-close",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/07-close.mp4",
+      "durationMs": 7000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "Closing hides the window to the tray while the service keeps running; clicking the icon again brings the same window back."
+    },
+    {
+      "id": "08-control",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/08-control.mp4",
+      "durationMs": 5500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "Service control plane: status and stop, with scriptable exit codes."
+    },
+    {
+      "id": "09-foreign",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/09-foreign.mp4",
+      "durationMs": 5000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "If another service owns the port, it refuses to attach instead of handing desktop powers to a stranger."
+    },
+    {
+      "id": "10-stale",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/10-stale.mp4",
+      "durationMs": 4500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "Stale records heal themselves: a reused PID is detected and dropped, never killed by mistake."
+    },
+    {
+      "id": "11-autostart",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/11-autostart.mp4",
+      "durationMs": 4500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "Login autostart pins the paths and port, and never installs or opens a page."
+    },
+    {
+      "id": "12-teardown",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/12-teardown.mp4",
+      "durationMs": 7000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "On exit it tears down cleanly: stops the service, closes the window, and leaves no orphans."
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1,
+      "id": "film-outro"
+    }
+  ]
+}

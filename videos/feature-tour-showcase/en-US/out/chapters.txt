@@ -1,0 +1,49 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=12254
+END=18423
+title=This part is real browser replay: scripted clicks, captured 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=18423
+END=24209
+title=Open the recording card: real interaction with guard and exp
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=24209
+END=29227
+title=The numbers come from annotate marks; the card is an overlay
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29227
+END=36133
+title=This callout is an overlay card. Its text and position are d
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=36133
+END=40810
+title=The intro and outro are film scenes: code animation.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=40810
+END=48118
+title=Narration uses TTS and subtitles; music ducks automatically 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=48118
+END=52522
+title=The vs beat tool gives BPM and beat frame numbers.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=52522
+END=69839
+title=After export, verify and pace check the master and write the

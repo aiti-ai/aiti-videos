@@ -1,0 +1,44 @@
+{
+  "name": "im-channels-intro-zh-CN",
+  "surface": "film",
+  "language": "zh-CN",
+  "target": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 16000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "手机和 IM，让 AI 工作区随时在线。一键准备环境，面板托管实例，微信和钉钉都能在界面里完成绑定。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "im-channels-intro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

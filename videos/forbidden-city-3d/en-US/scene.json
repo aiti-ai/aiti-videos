@@ -1,0 +1,71 @@
+{
+  "name": "forbidden-city-3d",
+  "baseLanguage": "en-US",
+  "language": "en-US",
+  "surface": "film",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 32000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 500,
+        "text": "Covering 720,000 square metres, its central axis runs south to north."
+      },
+      {
+        "at": 6800,
+        "text": "Through the Meridian Gate, five bridges span the Golden Water River."
+      },
+      {
+        "at": 11300,
+        "text": "The Hall of Supreme Harmony rises on a three-tier marble terrace, under a double-eaved hip roof."
+      },
+      {
+        "at": 17800,
+        "text": "Then the Hall of Central Harmony, the Hall of Preserving Harmony, and on to the inner palaces."
+      },
+      {
+        "at": 24400,
+        "text": "At dusk, six centuries of the Forbidden City — rendered in code."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 21,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "metadata": {
+      "title": "The Forbidden City · 3D dusk fly-through (en-US)",
+      "artist": "aiti-video-studio",
+      "comment": "surface: film — procedural Forbidden City in Three.js"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.28,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    }
+  }
+}

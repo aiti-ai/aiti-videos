@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.434 --> 00:00:09.074
+TTS often reads Chinese polyphones wrong. tts-polyphone rewrites the input with same-sound, same-tone stand-ins.
+
+2
+00:00:13.533 --> 00:00:29.037
+tts-polyphone fixes Chinese polyphone readings: the screen keeps the original text, while the TTS input is rewritten with same-sound, same-tone stand-ins. The Node.js CLI works on Windows, macOS, and Linux.
+
+3
+00:00:29.785 --> 00:00:38.353
+Take 一行代码: the screen still shows the original text, while the synthesizer receives 一航代码 and reads it correctly.
+
+4
+00:00:38.959 --> 00:00:50.527
+The built-in table covers common tricky words: 一行人, 中标, 湖泊, 刹车, 曝光, 抗住 — from community lists and manually reviewed.
+
+5
+00:00:51.184 --> 00:00:59.920
+Line counts and Chinese numerals work too: 第3行, 第一百行, 三千行, 一百二十三行, and 3行4列.
+
+6
+00:01:00.515 --> 00:01:09.131
+One rule table ships three ports: JavaScript, Java, and Rust. Video Studio and read-along mode already use it.
+
+7
+00:01:09.724 --> 00:01:17.092
+One line in, one spoken line out: run it with npx. Package name and docs are on screen.
+
+8
+00:01:18.068 --> 00:01:27.356
+On-screen text stays original; only the TTS input is rewritten. The Node.js CLI runs on Windows, macOS, and Linux.

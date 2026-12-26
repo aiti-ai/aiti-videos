@@ -1,0 +1,44 @@
+{
+  "name": "im-channels-outro-zh-CN",
+  "surface": "film",
+  "language": "zh-CN",
+  "target": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 15000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "本片在隔离的真实环境中录制。pi-web 在 Windows、macOS 和 Linux 上都能运行。手机与 IM 接入，从一个面板开始。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoxiaoNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "im-channels-outro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

@@ -1,0 +1,67 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=10039
+END=17809
+title=Install the desktop package first: it carries only the windo
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=17809
+END=22937
+title=After install there is still no pi-web, no service, and no s
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=22937
+END=29633
+title=First click on the icon: the shell starts the launcher on a 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29633
+END=38141
+title=Install pi-web from the home screen: progress streams into t
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38141
+END=45181
+title=Add a local instance and enter it: the service starts and th
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=45181
+END=52858
+title=Closing hides the window to the tray while the service keeps
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=52858
+END=58842
+title=Service control plane: status and stop, with scriptable exit
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=58842
+END=66296
+title=If another service owns the port, it refuses to attach inste
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=66296
+END=73920
+title=Stale records heal themselves: a reused PID is detected and 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=73920
+END=79709
+title=Login autostart pins the paths and port, and never installs 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=79709
+END=101319
+title=On exit it tears down cleanly: stops the service, closes the

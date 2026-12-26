@@ -1,0 +1,259 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=16060
+END=25017
+title=The pi-web workbench. Today: connect an AI workspace to a ph
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=25017
+END=31060
+title=The Phone button at the bottom left is the shared entry poin
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=31060
+END=32296
+title=Open it.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=32296
+END=37454
+title=The Bot Channels column on the right: the project card alrea
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=37454
+END=42724
+title=The panel manages the instance; one button restarts it to lo
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=42724
+END=46787
+title=Restart and reload: the configuration takes effect.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=46787
+END=52395
+title=A few seconds later the instance is ready — no hand-written 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=52395
+END=57979
+title=The WeChat channel detail: a rebind QR code can be regenerat
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=57979
+END=60539
+title=Generate the rebind QR code.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60539
+END=62527
+title=The QR code is ready.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=62527
+END=65913
+title=Scan the QR code on the phone to rebind the channel.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=65913
+END=67926
+title=Back to the channel list.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=67926
+END=72017
+title=WeChat is online; next, add the DingTalk channel.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=72017
+END=74747
+title=Next, add a DingTalk channel.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=74747
+END=79980
+title=Platform list: WeChat is bound; here we bind DingTalk with c
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=79980
+END=85149
+title=DingTalk: create an app on the open platform, then fill in i
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=85149
+END=89319
+title=The credential form, with a Sign up link straight to the ope
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=89319
+END=92910
+title=Fill in the DingTalk app AppKey and AppSecret.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=92910
+END=95206
+title=Both credential fields are filled.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=95206
+END=100545
+title=Save and bind: credentials are written and the instance rest
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=100545
+END=105729
+title=The DingTalk long connection is up — the channel is online, 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=105729
+END=109036
+title=Binding complete: back to the channel overview.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=109036
+END=112931
+title=Project card: WeChat ✓ DingTalk ✓ both channels online.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=112931
+END=117125
+title=Output format: IM updates from the AI can stay quiet.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=117125
+END=120388
+title=Pick Compact: keep only brief progress.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=120388
+END=122585
+title=Save the display settings.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=122585
+END=128139
+title=The save is hot-applied with the same instance process — rep
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=128139
+END=130062
+title=Collapse the settings.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=130062
+END=133685
+title=Full management lives in the IM Channels panel.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=133685
+END=139290
+title=Overview: instance status, projects, sessions and messages a
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=139290
+END=144475
+title=Projects: one row per project with bindings and status at a 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=144475
+END=148635
+title=Session workbench: talk to the IM session straight from the 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=148635
+END=150898
+title=Select the web-admin session.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=150898
+END=155530
+title=Send one message through the exact same session path IM uses
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=155530
+END=167580
+title=Send.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=167580
+END=172325
+title=The agent processes it and replies — the round trip works.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=172325
+END=176745
+title=Automation: scheduled jobs, model providers and skills.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=176745
+END=182940
+title=System has two groups: instance (install, hosting, logs) and
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=182940
+END=190641
+title=Config group: bulk generation with overwrite confirmation, p
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=190641
+END=192869
+title=Back to the project page.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=192869
+END=196700
+title=Every project has full details and a danger zone.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=196700
+END=201359
+title=Unbind and delete live in the danger zone and require confir
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=201359
+END=222816
+title=From zero to both channels online: one phone, one panel, all

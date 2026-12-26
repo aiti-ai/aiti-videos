@@ -1,0 +1,32 @@
+{
+  "slug": "e08-desktop-clean-machine",
+  "order": 40,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "desktop",
+    "clean-machine",
+    "install",
+    "launcher",
+    "tray",
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "titles": {
+    "zh-CN": "桌面版：从一台干净的机器开始",
+    "en-US": "Pi Web as a desktop app: from a clean machine"
+  },
+  "summaries": {
+    "zh-CN": "Linux 桌面实录：干净机器安装 deb、启动器安装 pi-web、进入工作台、关窗到托盘、服务控制面、外来端口拒绝、陈旧记录自愈、登录自启与退出收尾；并说明 Windows 安装包 / macOS dmg 与 Linux 的差异（托盘与自启由各系统接管）。",
+    "en-US": "Recorded on a clean Linux desktop: install the deb, install pi-web from the launcher, enter the workbench, close to tray, service control, foreign-port refusal, stale-record healing, login autostart and clean teardown; explains how Windows installers and the macOS dmg differ from Linux (tray and autostart handled by each OS)."
+  },
+  "durationMs": {
+    "zh-CN": 101600,
+    "en-US": 101319
+  },
+  "subtitleMode": "burned"
+}

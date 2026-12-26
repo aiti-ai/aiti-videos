@@ -1,0 +1,29 @@
+{
+  "slug": "tts-polyphone-demo",
+  "order": 60,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "tts",
+    "polyphone",
+    "chinese",
+    "pronunciation",
+    "npx"
+  ],
+  "titles": {
+    "zh-CN": "tts-polyphone：中文多音字朗读纠正",
+    "en-US": "tts-polyphone: Chinese polyphone pronunciation"
+  },
+  "summaries": {
+    "zh-CN": "用同音同调替身字纠正 TTS 的多音字读音：屏幕保留原文，只改写合成输入；内置默认表、行数与中文数字规则、CLI 与多语言移植。",
+    "en-US": "Fix Chinese polyphone readings with same-sound, same-tone stand-in characters: the screen keeps the original text while TTS input is rewritten, with a built-in table, line-count rules and multi-language ports."
+  },
+  "durationMs": {
+    "zh-CN": 88388,
+    "en-US": 89674
+  },
+  "subtitleMode": "burned"
+}

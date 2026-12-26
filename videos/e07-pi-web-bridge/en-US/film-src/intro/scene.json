@@ -1,0 +1,44 @@
+{
+  "name": "e07-pi-web-bridge-intro-en-US",
+  "surface": "film",
+  "language": "en-US",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 14000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "pi-web-bridge connects a pi session in the terminal to the browser. Type /web, reuse a running pi-web instance, and open the same session in the browser. Works on Windows, macOS, and Linux."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 18
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "pi-web-bridge-intro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

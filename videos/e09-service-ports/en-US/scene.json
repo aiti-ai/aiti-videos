@@ -1,0 +1,670 @@
+{
+  "name": "e09-service-ports",
+  "baseLanguage": "en-US",
+  "language": "en-US",
+  "target": {
+    "url": "http://127.0.0.1:30241/",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "locale": "en-US",
+    "browserLanguage": "en-US",
+    "browser": "chromium",
+    "headless": true,
+    "storageState": "auth/state.json"
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 300,
+    "minStepMs": 1100,
+    "holdScale": 1.04,
+    "postStepMs": 300,
+    "typingDelayMs": 24
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.55
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "mode": "post",
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 4,
+      "minGapMs": 450
+    },
+    "metadata": {
+      "title": "Service ports · Three entry points from intranet to public",
+      "artist": "aiti-video-studio",
+      "comment": "service-tunnels: shared url expose layout, SSH tunnel to host loopback, localtunnel with portal login, providers and modes"
+    }
+  },
+  "setup": {
+    "cleanup": "never",
+    "launch": [
+      {
+        "name": "demo-env",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/demo-env.mjs",
+        "args": [
+          "start"
+        ],
+        "cwd": "${projectDir}",
+        "timeoutMs": 120000,
+        "ready": {
+          "url": "http://127.0.0.1:30241/",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "redact": [
+    {
+      "selector": "#pw",
+      "mode": "cover",
+      "blur": 28
+    }
+  ],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-workbench",
+      "waitUntil": "domcontentloaded",
+      "narration": "Open the aiti workbench. Docker here stands in for an intranet machine — services on cloud containers, local containers, or local LAN hosts can all be exposed the same way.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "SERVICE PORTS",
+        "title": "From intranet to public",
+        "body": "Docker stands in for an intranet host · cloud / local containers / LAN hosts",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 3200
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[aria-label=\"App Center\"]",
+      "state": "visible",
+      "timeoutMs": 25000,
+      "id": "workbench-ready",
+      "shot": false
+    },
+    {
+      "action": "evaluate",
+      "id": "page-hardening",
+      "fn": "(() => { if (!document.getElementById('__e09_hide_next')) { const s = document.createElement('style'); s.id = '__e09_hide_next'; s.textContent = 'nextjs-portal{display:none!important}'; (document.head || document.documentElement).appendChild(s); } if (!window.__e09RedactPaths) { const re = /\\/home\\/(wind|node)/g; const fix = () => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (n.nodeValue && re.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(re, '/opt'); } }; fix(); try { new MutationObserver(() => fix()).observe(document.body, { subtree: true, childList: true, characterData: true }); } catch (e) {} window.__e09RedactPaths = true; } return true; })()",
+      "shot": false
+    },
+    {
+      "action": "evaluate",
+      "id": "open-demo-session",
+      "fn": "(() => { window.dispatchEvent(new CustomEvent('pi-web:new-session', { detail: { cwd: '/demo/demo-root/gomoku-vue-demo' } })); return true; })()",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "id": "composer-ready",
+      "shot": false
+    },
+    {
+      "action": "highlight",
+      "selector": "button:has-text(\"Free Models Router\")",
+      "ms": 2200,
+      "id": "hl-free-model",
+      "narration": "We use the free Free Models Router.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "id": "type-start",
+      "module": "scripts/type-prompt.mjs",
+      "entry": "fillPrompt",
+      "args": {
+        "text": "Use bash to run: cd /demo/demo-root/gomoku-vue-demo && (nohup npm run dev > /tmp/gomoku.log 2>&1 &) && sleep 2 && curl -sf -o /dev/null http://127.0.0.1:5288/ && echo READY . Once you see READY, reply with one line only: http://127.0.0.1:5288/ (no backticks or code blocks)."
+      },
+      "shot": false
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-start",
+      "narration": "Ask the AI to start gomoku and send back the URL.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-chat-msg-role=\"assistant\"] a[href^=\"http://127.0.0.1:5288\"]",
+      "state": "visible",
+      "timeoutMs": 180000,
+      "id": "ai-url-reply",
+      "shot": false,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "verify",
+      "id": "verify-ai-url",
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => !!document.querySelector('[data-chat-msg-role=\"assistant\"] a[href^=\"http://127.0.0.1:5288\"]') && document.body.innerText.includes('Free Models Router'))()"
+        }
+      ],
+      "narration": "The AI started the service and replied with a 127.0.0.1 link.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "[data-chat-msg-role=\"assistant\"] a[href^=\"http://127.0.0.1:5288\"]",
+      "id": "click-ai-url",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-msg-smart-card] button:has-text(\"Open link\")",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "url-card-open",
+      "shot": false
+    },
+    {
+      "action": "highlight",
+      "selector": "[data-msg-smart-card] > div",
+      "ms": 3000,
+      "id": "hl-url-card",
+      "narration": "msg-smart sees a local address: open it, or expose it directly.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "[data-msg-smart-card] button:text-is(\"Open link\")",
+      "id": "try-open-url",
+      "followPopup": true,
+      "shot": false
+    },
+    {
+      "action": "wait",
+      "ms": 900,
+      "id": "error-page-settle",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-error-url",
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => location.href.startsWith('chrome-error:'))()",
+          "timeoutMs": 8000
+        }
+      ]
+    },
+    {
+      "action": "switch-page",
+      "id": "back-to-workbench",
+      "urlContains": "127.0.0.1:30241",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-msg-smart-card]",
+      "state": "visible",
+      "timeoutMs": 5000,
+      "id": "url-card-still",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "explain-unreachable",
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => !!document.querySelector('[data-msg-smart-card]'))()"
+        }
+      ],
+      "narration": "This address only works inside that intranet machine, so an outside browser can't open it.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "ERR_CONNECTION_REFUSED",
+        "title": "This intranet address can't be reached",
+        "body": "127.0.0.1:5288 is local-only; it needs a public entry",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 3200
+      }
+    },
+    {
+      "action": "click",
+      "selector": "[data-msg-smart-card] [data-msg-smart-url-action=\"service-tunnels-expose\"]",
+      "id": "open-expose-form",
+      "narration": "Choose Expose to open the shared layout used by the Ports panel.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-ext-float=\"1\"] select:has(option[value=\"portmap\"])",
+      "state": "visible",
+      "timeoutMs": 12000,
+      "id": "url-expose-dialog-ready",
+      "shot": false
+    },
+    {
+      "action": "highlight",
+      "selector": "[data-ext-float=\"1\"] select:has(option[value=\"ssh\"])",
+      "ms": 9000,
+      "id": "hl-providers",
+      "narration": "Tunnel providers include cloudflared, localtunnel, serveo, bore, ngrok and SSH — and one port can run several channels.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "TUNNEL PROVIDERS",
+        "title": "cloudflared / localtunnel / serveo / bore / ngrok / SSH / devtunnel",
+        "body": "Multiple channels can expose one port at once",
+        "placement": "bottom-right",
+        "motion": "slide-in",
+        "ms": 3200
+      }
+    },
+    {
+      "action": "highlight",
+      "selector": "[data-ext-float=\"1\"] select:has(option[value=\"portmap\"])",
+      "ms": 5000,
+      "id": "hl-modes",
+      "narration": "Modes also include local proxy, port mapping and IPv6.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "MODES",
+        "title": "tunnel · proxy · both · portmap · IPv6",
+        "body": "Tunnel, local proxy, hybrid, port mapping and IPv6",
+        "placement": "bottom-right",
+        "motion": "slide-in",
+        "ms": 3200
+      }
+    },
+    {
+      "action": "select",
+      "selector": "[data-ext-float=\"1\"] select:has(option[value=\"ssh\"])",
+      "value": "ssh",
+      "id": "pick-ssh",
+      "narration": "First, use an SSH tunnel forwarded to this machine.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "select",
+      "selector": "[data-ext-float=\"1\"] select:has(option[value=\"none\"])",
+      "value": "none",
+      "id": "pick-auth-none",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "id": "fill-ssh-params",
+      "module": "scripts/fill-ssh.mjs",
+      "entry": "fill",
+      "narration": "Fill SSH server host.docker.internal, username user and remote port 28080; bind address stays 127.0.0.1.",
+      "playbackSpeed": 1.3,
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-ext-float=\"1\"] button:text-is(\"Expose now\")",
+      "id": "submit-ssh-expose",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "button:text-is(\"Expose anyway\")",
+      "state": "visible",
+      "timeoutMs": 9000,
+      "id": "confirm-noauth-ready",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button:text-is(\"Expose anyway\")",
+      "id": "confirm-noauth",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-ext-float=\"1\"] button[title*=\"127.0.0.1:28080\"]",
+      "state": "visible",
+      "timeoutMs": 45000,
+      "id": "ssh-result-ready",
+      "narration": "Two URLs come back: the tunnel host name and host loopback 127.0.0.1:28080.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "id": "open-loopback-result",
+      "module": "scripts/open-popup.mjs",
+      "entry": "open",
+      "args": {
+        "selector": "[data-ext-float=\"1\"] button[title*=\"127.0.0.1:28080\"]"
+      },
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".board",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "id": "ssh-board-ready",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-ssh-board",
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const b = document.querySelector('.board'); return !!b && b.querySelectorAll('.cell').length === 225; })()"
+        }
+      ],
+      "narration": "SSH forwarding works, and the board opens locally.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "switch-page",
+      "id": "back-from-ssh-board",
+      "urlContains": "127.0.0.1:30241",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "composer-back",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-ext-float=\"1\"] button[aria-label=\"Cancel\"]",
+      "id": "close-url-expose-dialog",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-ext-float=\"1\"]",
+      "state": "hidden",
+      "timeoutMs": 4000,
+      "id": "url-expose-closed",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": ".chat-input-controls button[aria-label=\"Service ports\"]",
+      "id": "open-composer-ports",
+      "narration": "Back in the AI session, click the service-ports button under the composer.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "waitFor",
+      "selector": "#port-card-5288",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "id": "ports-panel-ready",
+      "shot": false
+    },
+    {
+      "action": "highlight",
+      "selector": "#port-card-5288",
+      "ms": 3600,
+      "id": "hl-discovered-port",
+      "narration": "The panel has discovered the gomoku service on 5288 started by the AI.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "#port-card-5288 > div[role=\"button\"]",
+      "id": "expand-port-card",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "#port-card-5288 select:has(option[value=\"localtunnel\"])",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "port-form-ready",
+      "shot": false
+    },
+    {
+      "action": "select",
+      "selector": "#port-card-5288 select:has(option[value=\"localtunnel\"])",
+      "value": "localtunnel",
+      "id": "pick-localtunnel",
+      "narration": "Expose the same port again with localtunnel.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "select",
+      "selector": "#port-card-5288 select:has(option[value=\"portal\"])",
+      "value": "portal",
+      "id": "pick-portal",
+      "shot": false
+    },
+    {
+      "action": "select",
+      "selector": "#port-card-5288 select:has(option[value=\"one_factor\"])",
+      "value": "one_factor",
+      "id": "pick-onfactor",
+      "narration": "Use portal auth with one-factor password sign-in and a username.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "#port-card-5288 button:text-is(\"Expose now\")",
+      "id": "submit-localtunnel",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "button:has-text(\"I can sign in — expose\")",
+      "state": "visible",
+      "timeoutMs": 9000,
+      "id": "user-confirm-ready",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button:has-text(\"I can sign in — expose\")",
+      "id": "confirm-users",
+      "narration": "Confirm the demo account can sign in.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "waitFor",
+      "selector": "#port-card-5288 button[title*=\".loca.lt\"]",
+      "state": "visible",
+      "timeoutMs": 70000,
+      "id": "localtunnel-result",
+      "narration": "Localtunnel is up: we get a public URL and a login page.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "id": "allow-lt-reminder",
+      "module": "scripts/allow-tunnel.mjs",
+      "entry": "bypass",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "id": "open-public-url",
+      "module": "scripts/open-popup.mjs",
+      "entry": "open",
+      "args": {
+        "selector": "#port-card-5288 button[title*=\".loca.lt\"]"
+      },
+      "shot": false,
+      "narration": "Open the public URL and land on the portal sign-in page.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "waitFor",
+      "selector": "form#login input[name=\"username\"]",
+      "state": "visible",
+      "timeoutMs": 20000,
+      "id": "portal-login-ready",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-portal-login",
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => !!document.querySelector('form#login input[name=\"username\"]') && !!document.querySelector('form#login #pw'))()"
+        }
+      ]
+    },
+    {
+      "action": "script",
+      "id": "type-portal-creds",
+      "module": "scripts/login-portal.mjs",
+      "entry": "signIn",
+      "narration": "Type the demo username and password.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "form#login button[type=\"submit\"]",
+      "id": "submit-login",
+      "narration": "Sign in.",
+      "playbackSpeed": 1.3,
+      "timeoutMs": 20000
+    },
+    {
+      "action": "script",
+      "id": "public-board-ready",
+      "module": "scripts/wait-board.mjs",
+      "entry": "ensureBoard",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-public-board",
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const b = document.querySelector('.board'); return !!b && b.querySelectorAll('.cell').length === 225; })()"
+        }
+      ],
+      "narration": "Login succeeds, and the public URL opens the board.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "wait",
+      "ms": 1200,
+      "id": "hold-public-board",
+      "shot": false
+    },
+    {
+      "action": "switch-page",
+      "id": "back-from-public",
+      "urlContains": "127.0.0.1:30241",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "composer-back2",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"App Center\"]",
+      "id": "open-app-center",
+      "narration": "Third entry point: App Center.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[title=\"Service ports · Service Tunnels\"]",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "app-center-open",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button[title=\"Service ports · Service Tunnels\"]",
+      "id": "click-app-center-ports",
+      "narration": "Service ports opens the same management panel.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "waitFor",
+      "selector": "#port-card-5288",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "id": "final-panel-ready",
+      "shot": false
+    },
+    {
+      "action": "evaluate",
+      "id": "scroll-ports-top",
+      "fn": "(() => { const card = document.querySelector('#port-card-5288'); let el = card; while (el) { const cs = getComputedStyle(el); if (el.scrollHeight > el.clientHeight + 40 && /(auto|scroll)/.test(cs.overflowY)) { el.scrollTop = 0; return true; } el = el.parentElement; } window.scrollTo(0, 0); return true; })()",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-two-channels",
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const t = document.body.innerText; return t.includes('5288') && t.includes('ssh') && t.includes('localtunnel') && t.includes('.loca.lt'); })()"
+        }
+      ],
+      "narration": "Both channels for the same port are listed: SSH and localtunnel.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "id": "final-hold",
+      "narration": "Service-port management: three entry points, from intranet to public.",
+      "playbackSpeed": 1.3
+    }
+  ]
+}

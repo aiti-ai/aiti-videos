@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>video-studio · 新功能一览</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1220; color: #e2e8f0;
+    font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", system-ui, sans-serif; }
+  body { overflow: hidden; }
+  .app { height: 100%; display: flex; flex-direction: column; padding: 26px 34px 18px;
+    background:
+      radial-gradient(900px 380px at 88% -10%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(700px 360px at -10% 110%, rgba(129,140,248,.16), transparent 60%),
+      linear-gradient(135deg, #0b1220 0%, #0e1729 60%, #0a1020 100%); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #6366f1);
+    box-shadow: 0 8px 24px rgba(56,189,248,.25); position: relative; }
+  .logo::after { content: ""; position: absolute; inset: 12px; border-radius: 4px; background: rgba(11,18,32,.8);
+    clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  h1 { margin: 0; font-size: 27px; letter-spacing: -.02em; font-weight: 700; color: #f8fafc; }
+  .sub { margin: 3px 0 0; font-size: 13px; color: #94a3b8; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .chip { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(148,163,184,.28);
+    background: rgba(15,23,42,.65); color: #cbd5e1; }
+  .grid { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; min-height: 0; }
+  .card { position: relative; border-radius: 16px; padding: 15px 16px 12px; border: 1px solid rgba(148,163,184,.22);
+    background: linear-gradient(180deg, rgba(30,41,59,.78), rgba(15,23,42,.86)); display: flex; flex-direction: column;
+    min-height: 0; overflow: hidden; }
+  .card.open { border-color: rgba(56,189,248,.55); box-shadow: 0 0 0 1px rgba(56,189,248,.25), 0 14px 30px rgba(2,6,23,.35); }
+  .num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    color: #0b1220; background: #7dd3fc; margin-bottom: 8px; }
+  .card:nth-child(2) .num { background: #c4b5fd; } .card:nth-child(3) .num { background: #5eead4; }
+  .card:nth-child(4) .num { background: #fcd34d; } .card:nth-child(5) .num { background: #fda4af; }
+  .card:nth-child(6) .num { background: #86efac; }
+  h2 { margin: 0; font-size: 17px; font-weight: 700; color: #f1f5f9; padding-right: 86px; }
+  .desc { margin: 5px 0 8px; font-size: 12.5px; line-height: 1.45; color: #94a3b8; }
+  .run-btn { position: absolute; top: 14px; right: 14px; padding: 5px 11px; border-radius: 9px; border: 1px solid rgba(56,189,248,.45);
+    background: rgba(56,189,248,.12); color: #7dd3fc; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .run-btn[disabled] { border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.12); color: #6ee7b7; cursor: default; }
+  .detail { display: none; margin: 8px 0 0; padding: 0 0 0 16px; font-size: 12px; line-height: 1.62; color: #cbd5e1; }
+  .detail li::marker { color: #38bdf8; }
+  .card.open .detail { display: block; }
+  .card.open .desc { display: none; }
+  footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px;
+    border-top: 1px solid rgba(148,163,184,.14); font-size: 12px; color: #64748b; }
+  #status { color: #93c5fd; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1 id="title">video-studio · 新功能一览</h1>
+        <p class="sub">真实页面回放 · 标注覆盖层 · 代码动画 · 声音 · 导出验收</p>
+      </div>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card" id="card-record">
+      <div class="num">①</div>
+      <h2>真实页面回放</h2>
+      <p class="desc">按 scene.json 步骤点击真实页面，逐帧捕获屏幕。</p>
+      <button class="run-btn" type="button">查看细节</button>
+      <ul class="detail">
+        <li>scene.json 步骤 → Playwright 确定性回放</li>
+        <li>guard / expect 双闸门逐步校验</li>
+        <li>CDP jpeg-stitch 逐帧捕获</li>
+        <li>本步标注：annotate 框选 + 图例</li>
+      </ul>
+    </article>
+    <article class="card" id="card-overlay">
+      <div class="num">②</div>
+      <h2>标注与覆盖层</h2>
+      <p class="desc">编号打标 + 覆盖层提示卡，全部声明在 scene.json。</p>
+      <button class="run-btn" type="button">查看细节</button>
+      <ul class="detail">
+        <li>annotate：编号标记 + 图例 / 结论卡</li>
+        <li>overlay：标题卡 / 字幕条 / 13 个内置块</li>
+        <li>下一步展示 overlay 提示卡</li>
+      </ul>
+    </article>
+    <article class="card" id="card-film">
+      <div class="num">③</div>
+      <h2>代码动画场景</h2>
+      <p class="desc">surface=film：HTML + Canvas 按时间渲染每一帧。</p>
+      <button class="run-btn" type="button">查看细节</button>
+      <ul class="detail">
+        <li>window.__seek(t) 纯函数逐帧渲染</li>
+        <li>片头 / 片尾正是 film 场景</li>
+        <li>旁白 / 字幕 / 配乐照常 compose</li>
+      </ul>
+    </article>
+    <article class="card" id="card-audio">
+      <div class="num">④</div>
+      <h2>旁白与配乐</h2>
+      <p class="desc">TTS 旁白 + 烧录字幕，配乐在旁白区间自动避让。</p>
+      <button class="run-btn" type="button">查看细节</button>
+      <ul class="detail">
+        <li>TTS 旁白 + 烧录字幕 + 软字幕轨</li>
+        <li>duck：旁白时配乐压低 8 dB</li>
+        <li>两遍线性 loudnorm → -16 LUFS / 48 kHz AAC</li>
+      </ul>
+    </article>
+    <article class="card" id="card-beat">
+      <div class="num">⑤</div>
+      <h2>节拍与落点</h2>
+      <p class="desc">vs beat：BPM 候选、拍点帧表、音效攻击点。</p>
+      <button class="run-btn" type="button">查看细节</button>
+      <ul class="detail">
+        <li>BPM 候选 / 拍点相位 / 逐拍帧号</li>
+        <li>--fx 找单发音效攻击点与摆放秒数</li>
+        <li>配乐卡点、转场与音效对齐</li>
+      </ul>
+    </article>
+    <article class="card" id="card-qa">
+      <div class="num">⑥</div>
+      <h2>导出后验收</h2>
+      <p class="desc">verify / pace 自动体检，结果写进报告。</p>
+      <button class="run-btn" type="button">查看细节</button>
+      <ul class="detail">
+        <li>verify.json：帧数 / 时间戳 / 色彩 / 响度峰值</li>
+        <li>pace.json：低活动窗口 + 字幕上下文</li>
+        <li>delta.csv + report.md 自动生成</li>
+      </ul>
+    </article>
+  </main>
+  <footer>
+    <span id="status">就绪 · 点击卡片查看制作方式</span>
+    <span>本片：browser 录制 + film 代码动画 · 全部由 scene.json 驱动</span>
+  </footer>
+</div>
+<script>
+  const status = document.getElementById("status");
+  document.querySelectorAll(".card .run-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".card");
+      if (card.classList.contains("open")) return;
+      card.classList.add("open");
+      btn.textContent = "已展开";
+      btn.disabled = true;
+      status.textContent = "已展开：" + card.querySelector("h2").textContent;
+    });
+  });
+</script>
+</body>
+</html>

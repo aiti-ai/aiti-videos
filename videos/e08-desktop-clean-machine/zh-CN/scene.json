@@ -1,0 +1,213 @@
+{
+  "name": "e08-desktop-clean-machine",
+  "language": "zh-CN",
+  "baseLanguage": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:38887/index.html",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85
+  },
+  "pacing": {
+    "preStepMs": 120,
+    "settleMs": 160,
+    "minStepMs": 600,
+    "holdScale": 1.02,
+    "postStepMs": 180
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 19
+  },
+  "output": {
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "metadata": {
+      "title": "pi-web desktop · from a clean machine",
+      "artist": "aiti-video-studio",
+      "comment": "real desktop environment capture (Linux/Xvfb) + film code animation"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    },
+    "embedSubtitles": false
+  },
+  "setup": {
+    "verify": [
+      {
+        "name": "page",
+        "url": "http://127.0.0.1:38887/index.html",
+        "asserts": [
+          {
+            "kind": "text",
+            "selector": "h1",
+            "value": "media"
+          }
+        ]
+      }
+    ],
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "site/serve.mjs",
+        "args": [
+          "38887"
+        ],
+        "cwd": "${projectDir}",
+        "ready": {
+          "url": "http://127.0.0.1:38887/index.html",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "include",
+      "project": "film-src/intro",
+      "record": true,
+      "audioVolume": 1,
+      "id": "film-intro"
+    },
+    {
+      "id": "01-install-deb",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/01-install-deb.mp4",
+      "durationMs": 7000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "先装安装包：只带窗口壳和启动器，不带运行时与服务。"
+    },
+    {
+      "id": "02-clean",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/02-clean.mp4",
+      "durationMs": 5000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "装完机器上还没有 pi-web、没有服务、没有状态文件。"
+    },
+    {
+      "id": "03-icon",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/03-icon.mp4",
+      "durationMs": 5500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "第一次点图标：壳启动薄启动器，在随机回环端口打开主界面。"
+    },
+    {
+      "id": "04-install-ui",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/04-install-ui.mp4",
+      "durationMs": 8500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "在主界面点安装 pi-web：进度实时推到窗口，装好状态变为已安装。"
+    },
+    {
+      "id": "05-enter",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/05-enter.mp4",
+      "durationMs": 6500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "添加本机实例并进入：服务启动，同一个窗口变成 pi-web 工作台。"
+    },
+    {
+      "id": "07-close",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/07-close.mp4",
+      "durationMs": 7000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "点 X 只是隐藏到托盘，服务继续跑；再点图标带回已有窗口，不会多开。"
+    },
+    {
+      "id": "08-control",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/08-control.mp4",
+      "durationMs": 5500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "服务控制面：status、stop，退出码清晰可编程。"
+    },
+    {
+      "id": "09-foreign",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/09-foreign.mp4",
+      "durationMs": 5000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "端口被别的服务占用时，它拒绝连接，不把桌面能力交给陌生进程。"
+    },
+    {
+      "id": "10-stale",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/10-stale.mp4",
+      "durationMs": 4500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "陈旧记录自愈：进程号被复用时丢弃旧记录，不误杀。"
+    },
+    {
+      "id": "11-autostart",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/11-autostart.mp4",
+      "durationMs": 4500,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "登录自启把路径和端口钉死，不安装、不弹页面。"
+    },
+    {
+      "id": "12-teardown",
+      "action": "media",
+      "kind": "video",
+      "src": "assets/raw/12-teardown.mp4",
+      "durationMs": 7000,
+      "audioVolume": 0,
+      "trimStartMs": 0,
+      "narration": "退出时收干净：停掉服务、关掉窗口，不留孤儿进程。"
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1,
+      "id": "film-outro"
+    }
+  ]
+}

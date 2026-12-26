@@ -1,0 +1,33 @@
+{
+  "slug": "e09-service-ports",
+  "order": 70,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "subtitleMode": "burned",
+  "tags": [
+    "service-tunnels",
+    "ports",
+    "tunnel",
+    "ssh",
+    "localtunnel",
+    "portal-auth",
+    "pi-web",
+    "docker",
+    "ai"
+  ],
+  "titles": {
+    "zh-CN": "服务端口管理 · 三个入口，从容器到公网",
+    "en-US": "Service ports · Three entry points from container to public"
+  },
+  "summaries": {
+    "zh-CN": "用 Docker 模拟一台内网电脑，云端容器、本地容器、内网主机上的服务都能用同一套方式公开：免费模型启动五子棋后，msg-smart 点 127 链接发现内网地址打不开；点「公开」打开与端口面板同款布局的公开表单，介绍 tunnel/proxy/端口映射等 mode 与多家 tunnel provider，先用 SSH 隧道转发到本机；回到输入框底部端口按钮，用 localtunnel + portal 用户名登录再次公开同一端口；最后从应用中心服务端口入口查看两条活动通道。",
+    "en-US": "Docker stands in for an intranet machine — services on cloud containers, local containers or LAN hosts are exposed the same way: a free model starts gomoku, msg-smart opens the 127 link and shows it cannot be reached from outside; Public opens the shared Ports-panel layout with provider/mode overview (tunnel, proxy, port mapping, IPv6, SSH), first an SSH tunnel to host loopback; the composer port button exposes the same port again with localtunnel + portal username sign-in; App Center shows both active channels."
+  },
+  "durationMs": {
+    "zh-CN": 173333,
+    "en-US": 181567
+  }
+}

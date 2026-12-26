@@ -1,0 +1,955 @@
+{
+  "name": "e02-gomoku",
+  "baseLanguage": "zh-CN",
+  "language": "en-US",
+  "target": {
+    "url": "http://127.0.0.1:30141/",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    "locale": "en-US",
+    "browserLanguage": "en-US",
+    "browser": "chromium",
+    "headless": true
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "e02",
+          "--phase",
+          "pre"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      },
+      {
+        "name": "e02-piweb",
+        "type": "docker",
+        "image": "aitiai/pi-web:v0.25.0-aiti.1-core",
+        "init": true,
+        "volumes": [
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e02-gomoku/agent",
+            "container": "/opt/aiti/agent"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e02-gomoku/data",
+            "container": "/opt/aiti/data"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e02-gomoku/demo-root",
+            "container": "/workspace/demo-root"
+          }
+        ],
+        "env": {
+          "AITI_DEMO_ROOT": "/workspace/demo-root",
+          "PI_WEB_NO_OPEN": "1",
+          "PI_WEB_SKIP_VERSION_CHECK": "1",
+          "AITI_BASE_URL": "http://127.0.0.1:30141"
+        },
+        "ports": [
+          "127.0.0.1:30141:30141",
+          "127.0.0.1:5173:5173"
+        ],
+        "ready": {
+          "url": "http://127.0.0.1:30141/",
+          "status": 200
+        },
+        "timeoutMs": 120000
+      },
+      {
+        "name": "post-prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "e02",
+          "--phase",
+          "post"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      }
+    ]
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 280,
+    "minStepMs": 1000,
+    "holdScale": 1.08,
+    "postStepMs": 300,
+    "typingDelayMs": 25
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.55
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "pronounce": {
+    "rules": [
+      {
+        "from": "aiti(?=\\s*[\\u4e00-\\u9fff])",
+        "to": "阿替",
+        "regex": true,
+        "note": "brand name reads ā tì in Chinese context (TTS input only; subtitles keep aiti)"
+      },
+      {
+        "from": "[Vv]ue(?=\\s*[\\u4e00-\\u9fff])",
+        "to": "威优",
+        "regex": true,
+        "note": "framework name reads wēi yōu in Chinese context (TTS input only; subtitles keep Vue)"
+      }
+    ]
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 5,
+      "minGapMs": 500
+    },
+    "metadata": {
+      "title": "gomoku · AI plays in the real page",
+      "artist": "aiti-video-studio",
+      "comment": "full original flow + real Vue gomoku page + aiti-devtools AI window + page-state verification"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.12,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    }
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:30141/",
+      "id": "open-workbench",
+      "narration": "先打开 aiti 工作台。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "First, open the aiti workbench."
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "{{vars.selModelWizard}}",
+      "id": "quickstart-ready",
+      "narration": "欢迎页已经把常用入口排好了。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The welcome page already lines up the usual entry points."
+      }
+    },
+    {
+      "action": "click",
+      "selector": "{{vars.selModelWizard}}",
+      "id": "open-model-wizard",
+      "narration": "第一步，准备模型。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Step one: get a model ready."
+      },
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": ".amw-shell",
+          "state": "visible",
+          "timeoutMs": 10000
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": ".amw-shell",
+      "id": "wizard-open",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": ".amw-shell button:text-is(\"Free\"), .amw-shell button:text-is(\"免费\")",
+      "id": "free-tab",
+      "narration": "Free 标签里是社区免费模型。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The Free tab lists community free models."
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": "xpath=//*[contains(text(),\"npm:pi-bansos\")]/ancestor::div[.//button[contains(.,\"Install\") or contains(.,\"安装\")]][1]//button[contains(.,\"Install\") or contains(.,\"安装\")]",
+      "id": "install-bansos",
+      "narration": "点一下安装。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "One click to install."
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "xpath=//*[contains(text(),\"npm:pi-bansos\")]/ancestor::div[.//button[contains(.,\"Uninstall\") or contains(.,\"卸载\")]][1]//button[contains(.,\"Uninstall\") or contains(.,\"卸载\")]",
+      "timeoutMs": 180000,
+      "id": "bansos-installed",
+      "narration": "装好即用，不需要 API Key。免费模型较慢，建议使用订阅模型。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "It works right away, no API key. Free models are slower, so a subscription model is better for real work."
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": ".amw-shell button:is(:has-text(\"Generate free combo groups\"), :has-text(\"生成 free 聚合组\"))",
+      "id": "generate-free-combos",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": ".amw-shell button:text-is(\"Combo\"), .amw-shell button:text-is(\"聚合\")",
+      "id": "combo-tab",
+      "narration": "Combo 页把它聚成一个虚拟模型：一个名字，背后是二十个免费模型。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The Combo tab folds them into one virtual model: one name, twenty free models behind it."
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": ".amw-shell button[title^=\"Close the model management panel\"], .amw-shell button[title^=\"关闭模型管理面板\"]",
+      "id": "close-wizard",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": ".amw-shell",
+      "state": "hidden",
+      "id": "wizard-closed",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": "{{vars.selDemos}}",
+      "id": "home-ready",
+      "narration": "内置 demo 里就有五子棋。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The built-in demos include gomoku."
+      }
+    },
+    {
+      "action": "click",
+      "selector": "{{vars.selDemos}}",
+      "id": "open-demos",
+      "narration": "没有就下载，有就直接复用。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "It downloads when missing and reuses what is already there."
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "button:has-text(\"Start a session here\"), button:has-text(\"用此目录新开会话\")",
+      "id": "demos-released",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": "button:is(:has-text(\"Start a session here\"), :has-text(\"用此目录新开会话\")) >> nth=0",
+      "followPopup": true,
+      "id": "start-demo-session",
+      "narration": "直接在这个目录开会话。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Start the session right in that folder."
+      }
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "id": "session-ready",
+      "narration": "不用记命令，让 AI 自己看 README、起服务。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "No commands to memorize: the AI reads the README and starts the server."
+      }
+    },
+    {
+      "action": "press",
+      "key": "Control+Shift+M",
+      "id": "main-open-model-picker",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": "[role=listbox] input",
+      "id": "main-picker-open",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "type",
+      "selector": "[role=listbox] input",
+      "text": "GLM",
+      "id": "main-filter-glm",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 600,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => {\n  const opts = [...document.querySelectorAll('[role=option]')];\n  const opt = opts.find((o) => { const t = (o.innerText || '').replace(/\\s+/g, ' ').trim(); return t.startsWith('GLM-5.3-Flash ') && !t.includes('2x usage'); });\n  if (!opt) return false;\n  opt.click();\n  const i = document.querySelector('[role=listbox] input');\n  if (i) i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));\n  return true;\n})()",
+      "id": "main-pick-glm",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": "[role=listbox]",
+      "state": "hidden",
+      "id": "main-picker-closed",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { const t = document.body.innerText; return t.includes('GLM-5.3-Flash') && !t.includes('GLM-5.3-Flash (2x usage)'); })()",
+      "id": "verify-main-model",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "在这个目录后台启动五子棋 demo（脱离会话，关掉也不能停），确认可访问后告诉我地址。",
+      "id": "ask-start-demo",
+      "playbackSpeed": 4,
+      "textI18n": {
+        "en-US": "Start the gomoku demo in this folder in the background (detached from the session, it must keep running), then tell me the URL once it is reachable."
+      }
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-start-demo",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": "text=/5173/",
+      "timeoutMs": 240000,
+      "id": "dev-url",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]",
+      "state": "hidden",
+      "timeoutMs": 180000,
+      "id": "wait-start-settled",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "evaluate",
+      "fn": "(() => { const re = /\\b(?:10|172|192)\\.\\d{1,3}(?:\\.\\d{1,3}){2}\\b/g; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const nodes=[]; while (w.nextNode()) { const n=w.currentNode; if (n.nodeValue && re.test(n.nodeValue)) nodes.push(n); } for (const n of nodes) n.nodeValue = n.nodeValue.replace(re, 'localhost'); return true; })()",
+      "id": "redact-lan-ip",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 800,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 5000,
+      "id": "wait-dev-server",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "evaluate",
+      "fn": "(async () => { for (let i = 0; i < 90; i++) { try { await fetch(\"http://127.0.0.1:5173/\", { mode: \"no-cors\" }); return true; } catch {} const ok = await new Promise((res) => { const img = new Image(); img.onload = () => res(true); img.onerror = () => res(false); img.src = \"http://127.0.0.1:5173/favicon.svg?t=\" + Date.now(); setTimeout(() => res(false), 1500); }); if (ok) return true; await new Promise((r) => setTimeout(r, 1000)); } return false; })()",
+      "id": "dev-server-reachable",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:5173/",
+      "id": "open-gomoku",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "verify",
+      "id": "verify-gomoku-initial",
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; const cells = document.querySelectorAll('button.cell').length; return !!s && s.moves === 0 && s.winner === null && s.humanColor === 'X' && cells === 225; })()"
+        }
+      ],
+      "narration": "打开页面，是一个普通的 Vue 五子棋。",
+      "narrationI18n": {
+        "en-US": "Open the page: an ordinary Vue gomoku game."
+      },
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "#level-select",
+      "id": "focus-level",
+      "narration": "先把棋力调到最高，9 档。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "First, turn the level up to the max, level 9."
+      }
+    },
+    {
+      "action": "select",
+      "selector": "#level-select",
+      "value": "9",
+      "id": "set-level-max",
+      "narration": "这样攻防更有看头。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "That makes the fight worth watching."
+      },
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; const el = document.querySelector('#level-select'); return !!s && s.level === 9 && !!el && String(el.value) === '9'; })()",
+          "timeoutMs": 8000
+        }
+      ]
+    },
+    {
+      "action": "highlight",
+      "selector": "#level-select",
+      "ms": 1500,
+      "id": "show-level-max",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": "#__dbg_launcher .dbg-fab button:is([data-label=\"AI message\"], [data-label=\"AI 消息\"])",
+      "id": "open-ai-window",
+      "narration": "点开 AI 窗，它就在页面里工作。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Open the AI window; it works right inside the page."
+      },
+      "expect": [
+        {
+          "kind": "selector",
+          "selector": "#__dbg_launcher .dbg-ai-win iframe",
+          "state": "attached",
+          "timeoutMs": 10000
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "#__dbg_launcher .dbg-ai-win iframe",
+      "id": "ai-window-open",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 2500,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "selector": "body",
+      "state": "visible",
+      "timeoutMs": 20000,
+      "id": "ai-window-loaded",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "evaluate",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "fn": "(() => { const b = [...document.querySelectorAll('button')].find(x => /^(暂不|Not now)$/.test((x.innerText || '').trim())); if (b) b.click(); return true; })()",
+      "id": "dismiss-ai-onboarding-pre",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 60000,
+      "id": "ai-window-app-ready",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "press",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "key": "Control+Alt+N",
+      "id": "ai-new-session",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 2500,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 30000,
+      "id": "ai-composer-ready",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 800,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "evaluate",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "fn": "(() => { const t = document.querySelector('textarea.chat-input-textarea'); const txt = document.body.innerText || ''; return !!t && txt.includes('GLM-5.3-Flash') && !txt.includes('GLM-5.3-Flash (2x usage)'); })()",
+      "id": "verify-ai-session-model",
+      "narration": "新建会话，模型已经就绪。",
+      "narrationI18n": {
+        "en-US": "New session, model already in place."
+      },
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "#__dbg_launcher .dbg-fab button[data-label=\"Inspector\"]",
+      "id": "open-inspector",
+      "narration": "点准星，选中右侧给 AI 的说明。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Hit the crosshair and pick the brief on the right."
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#ai-brief",
+      "id": "select-brief",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": "#__dbg_launcher .dbg-toolbar",
+      "id": "pick-toolbar",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "click",
+      "selector": "#__dbg_launcher .dbg-nav-ok",
+      "id": "confirm-brief",
+      "narration": "确认发送。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Confirm and send."
+      }
+    },
+    {
+      "action": "evaluate",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "fn": "(() => { const t = document.querySelector('textarea.chat-input-textarea'); return !!t && (t.value || '').trim().length > 0; })()",
+      "id": "verify-brief-attached",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "evaluate",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "id": "append-play-constraint",
+      "playbackSpeed": 4,
+      "fn": "(() => { const t = document.querySelector('textarea.chat-input-textarea'); if (!t) return false; const cur = String(t.value || ''); const extra = \"\\n\\nFor now, keep playing one move at a time using the page tools directly. Do not write a script or a loop yet, and do not wait for my confirmation between moves — just keep playing until I stop you.\"; if (!cur.includes('one move at a time')) { const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(t, cur + extra); t.dispatchEvent(new Event('input', { bubbles: true })); } return t.value.includes('one move at a time'); })()",
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const t = document.querySelector('textarea.chat-input-textarea'); return !!t && t.value.includes('one move at a time') && t.value.length > 20; })()",
+          "timeoutMs": 8000
+        }
+      ]
+    },
+    {
+      "action": "press",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-brief",
+      "narration": "AI 开始读棋盘、算点、落子。",
+      "narrationI18n": {
+        "en-US": "The AI reads the board, picks a point and plays it."
+      },
+      "checks": "off"
+    },
+    {
+      "action": "evaluate",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "id": "clear-ai-composer-after-send",
+      "playbackSpeed": 4,
+      "fn": "(() => { const t = document.querySelector('textarea.chat-input-textarea'); if (!t) return false; t.focus(); const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(t, ''); t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()"
+    },
+    {
+      "action": "wait",
+      "ms": 1000,
+      "playbackSpeed": 4
+    },
+    {
+      "action": "waitFor",
+      "selector": "button.cell span.stone.black >> nth=0",
+      "timeoutMs": 600000,
+      "id": "ai-moved",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300,
+      "playbackSpeed": 4,
+      "id": "settle-ai-moved"
+    },
+    {
+      "action": "verify",
+      "narration": "黑棋是 AI，白棋是电脑。",
+      "id": "verify-ai-moved",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Black is the AI, white is the page computer."
+      },
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; if (!s) return false; const b = document.querySelectorAll('button.cell span.stone.black').length; const xCount = s.board.join('').split('X').length - 1; return s.moves >= 1 && s.humanColor === 'X' && b >= 1 && xCount === b; })()"
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "button.cell span.stone.white >> nth=0",
+      "timeoutMs": 90000,
+      "id": "computer-answered",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300,
+      "playbackSpeed": 4,
+      "id": "settle-computer-answered"
+    },
+    {
+      "action": "verify",
+      "narration": "电脑立刻应手。",
+      "id": "verify-computer",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The computer answers right away."
+      },
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; if (!s) return false; const b = document.querySelectorAll('button.cell span.stone.black').length; const w = document.querySelectorAll('button.cell span.stone.white').length; const xCount = s.board.join('').split('X').length - 1; const oCount = s.board.join('').split('O').length - 1; return s.moves >= 2 && b >= 1 && w >= 1 && xCount === b && oCount === w; })()"
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "button.cell span.stone.black >> nth=1",
+      "timeoutMs": 600000,
+      "id": "ai-moved-2",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "wait",
+      "ms": 250,
+      "playbackSpeed": 4,
+      "id": "settle-ai-moved-2"
+    },
+    {
+      "action": "verify",
+      "narration": "接着下。",
+      "id": "verify-ai-moved-2",
+      "playbackSpeed": 1.5,
+      "narrationI18n": {
+        "en-US": "It keeps going."
+      },
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; if (!s) return false; const b = document.querySelectorAll('button.cell span.stone.black').length; const w = document.querySelectorAll('button.cell span.stone.white').length; const xCount = s.board.join('').split('X').length - 1; const oCount = s.board.join('').split('O').length - 1; return s.moves >= 3 && b >= 2 && w >= 1 && xCount === b && oCount === w; })()"
+        }
+      ]
+    },
+    {
+      "action": "press",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "key": "Escape",
+      "id": "stop-ai",
+      "narration": "先停一下。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Hold on a second."
+      },
+      "checks": "off"
+    },
+    {
+      "action": "evaluate",
+      "id": "stop-page-loops",
+      "fn": "(async () => { for (const k of ['__strong', '__gomokuAgent', '__gomokuAuto', '__aiLoop', '__autoPlay', '__gomokuLoop']) { try { window[k]?.stop?.(); } catch {} } const get = () => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; if (!s) return null; return { b: document.querySelectorAll('button.cell span.stone.black').length, w: document.querySelectorAll('button.cell span.stone.white').length, moves: s.moves, winner: s.winner }; }; const a = get(); if (!a) return false; await new Promise((r) => setTimeout(r, 1200)); const b = get(); if (!b) return false; return a.b === 2 && b.b === 2 && b.w <= 2 && b.moves === a.moves && !b.winner; })()",
+      "playbackSpeed": 4,
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; const b = document.querySelectorAll('button.cell span.stone.black').length; return !!s && b === 2 && !s.winner; })()",
+          "timeoutMs": 5000
+        }
+      ]
+    },
+    {
+      "action": "select",
+      "selector": "#level-select",
+      "value": "6",
+      "id": "lower-level",
+      "narration": "9 档太慢，降到 6 档，应手更快。",
+      "narrationI18n": {
+        "en-US": "Level 9 is too slow; level 6 answers faster."
+      },
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; const el = document.querySelector('#level-select'); return !!s && s.level === 6 && !!el && String(el.value) === '6'; })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "checks": "off"
+    },
+    {
+      "action": "evaluate",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "id": "dismiss-plan-first",
+      "fn": "(() => { try { const btns = [...document.querySelectorAll('button')]; const b = btns.find((x) => /不再提醒/.test(x.textContent || '')) || btns.find((x) => /我知道了/.test(x.textContent || '')); b?.click(); } catch {} return true; })()"
+    },
+    {
+      "action": "evaluate",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "fn": "(() => { const t = document.querySelector('textarea.chat-input-textarea'); if (!t) return false; t.focus(); const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(t, ''); t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()",
+      "id": "clear-ai-composer",
+      "playbackSpeed": 4
+    },
+    {
+      "action": "type",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "selector": "textarea.chat-input-textarea",
+      "timeoutMs": 60000,
+      "text": "别一手手下了。写个程序：读棋盘、评估、落子，用页面里的 window.__gomoku API 把整盘下完，跑起来给我看。",
+      "id": "ask-program",
+      "narration": "让它把这套下法写成程序。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Now have it turn this play into a program."
+      },
+      "textI18n": {
+        "en-US": "Stop playing move by move. Write a program: read the board, evaluate, play, and use the page window.__gomoku API to finish the whole game. Run it for me."
+      },
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const t = document.querySelector('textarea.chat-input-textarea'); return !!t && (t.value || '').includes('window.__gomoku'); })()",
+          "timeoutMs": 8000
+        }
+      ],
+      "checks": "off"
+    },
+    {
+      "action": "press",
+      "frame": "#__dbg_launcher .dbg-ai-win iframe",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-program",
+      "playbackSpeed": 4,
+      "checks": "off"
+    },
+    {
+      "action": "wait",
+      "ms": 4000,
+      "id": "program-start",
+      "narration": "脚本接管：读棋盘、算点、落子。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The script takes over: read, score, play."
+      }
+    },
+    {
+      "action": "evaluate",
+      "id": "await-endgame",
+      "timeoutMs": 1500000,
+      "playbackSpeed": 4,
+      "fn": "(async () => { const limit = 20 * 60 * 1000; const t0 = Date.now(); while (Date.now() - t0 < limit) { const api = window.__gomoku; if (api && typeof api.state === 'function') { const st = api.state(); if (st.winner || st.moves >= st.size * st.size) { document.body.dataset.demoResult = st.winner ? (st.winner === st.humanColor ? 'win' : 'lose') : 'draw'; return true; } } await new Promise((r) => setTimeout(r, 500)); } return false; })()"
+    },
+    {
+      "action": "verify",
+      "id": "verify-endgame",
+      "narration": "整盘下完了。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The whole game is done."
+      },
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; if (!s) return false; const b = document.querySelectorAll('button.cell span.stone.black').length; const w = document.querySelectorAll('button.cell span.stone.white').length; const xCount = s.board.join('').split('X').length - 1; const oCount = s.board.join('').split('O').length - 1; return (!!s.winner || s.moves >= s.size * s.size) && b === xCount && w === oCount; })()"
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 200,
+      "id": "record-result",
+      "playbackSpeed": 4,
+      "expect": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const s = window.__gomoku && window.__gomoku.state ? window.__gomoku.state() : null; if (!s) return false; const b = document.querySelectorAll('button.cell span.stone.black').length; const w = document.querySelectorAll('button.cell span.stone.white').length; const xCount = s.board.join('').split('X').length - 1; const oCount = s.board.join('').split('O').length - 1; if (b !== xCount || w !== oCount) return false; const r = s.winner ? (s.winner === s.humanColor ? 'win' : 'lose') : 'draw'; document.body.dataset.demoResult = r; return { result: { win: r === 'win', lose: r === 'lose', draw: r === 'draw' } }; })()",
+          "timeoutMs": 8000,
+          "vars": true
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 200,
+      "when": "vars.result.win",
+      "id": "result-win",
+      "narration": "AI 写的程序赢下了这盘。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The program the AI wrote won the game."
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 200,
+      "when": "vars.result.lose",
+      "id": "result-lose",
+      "narration": "电脑棋高一着，AI 输了这盘。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "The computer was one move ahead; the AI lost this one."
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 200,
+      "when": "vars.result.draw",
+      "id": "result-draw",
+      "narration": "棋盘下满，平局。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "Board full: a draw."
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 200,
+      "id": "closing",
+      "narration": "AI 不只是聊天：它能动手，也能自己写工具。",
+      "playbackSpeed": 1.3,
+      "narrationI18n": {
+        "en-US": "AI is more than chat: it acts, and it writes its own tools."
+      }
+    },
+    {
+      "action": "include",
+      "project": "film-src/outro",
+      "record": true,
+      "audioVolume": 1
+    }
+  ],
+  "vars": {
+    "result": "",
+    "selNewSession": "button:is([title*=\"New session\"], [title*=\"新建会话\"])",
+    "selDemos": "[title^=\"Open the built-in demos\"], [title^=\"打开内置 demo\"]",
+    "selModelWizard": "[title^=\"Open Model Wizard\"], [title^=\"打开模型向导\"]"
+  }
+}

@@ -1,0 +1,37 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=13533
+END=29785
+title=tts-polyphone fixes Chinese polyphone readings: the screen k
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29785
+END=38959
+title=Take 一行代码: the screen still shows the original text, while t
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38959
+END=51184
+title=The built-in table covers common tricky words: 一行人, 中标, 湖泊, 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=51184
+END=60515
+title=Line counts and Chinese numerals work too: 第3行, 第一百行, 三千行, 一
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60515
+END=69724
+title=One rule table ships three ports: JavaScript, Java, and Rust
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=69724
+END=89674
+title=One line in, one spoken line out: run it with npx. Package n

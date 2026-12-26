@@ -1,0 +1,31 @@
+1
+00:00:12,254 --> 00:00:17,822
+This part is real browser replay: scripted clicks, captured frame by frame.
+
+2
+00:00:18,423 --> 00:00:23,631
+Open the recording card: real interaction with guard and expect gates.
+
+3
+00:00:24,209 --> 00:00:28,673
+The numbers come from annotate marks; the card is an overlay layer.
+
+4
+00:00:29,227 --> 00:00:35,539
+This callout is an overlay card. Its text and position are declared in scene.json.
+
+5
+00:00:36,133 --> 00:00:40,261
+The intro and outro are film scenes: code animation.
+
+6
+00:00:40,810 --> 00:00:47,506
+Narration uses TTS and subtitles; music ducks automatically and gets loudness-normalized.
+
+7
+00:00:48,118 --> 00:00:51,958
+The vs beat tool gives BPM and beat frame numbers.
+
+8
+00:00:52,522 --> 00:00:58,018
+After export, verify and pace check the master and write the report.

@@ -1,0 +1,115 @@
+1
+00:00:00,039 --> 00:00:01,793
+First, open the aiti workbench
+
+2
+00:00:02,355 --> 00:00:05,198
+The welcome page already lines up the usual entry points
+
+3
+00:00:05,863 --> 00:00:07,764
+Step one: get a model ready
+
+4
+00:00:08,689 --> 00:00:10,942
+The Free tab lists community free models
+
+5
+00:00:12,269 --> 00:00:13,562
+One click to install
+
+6
+00:00:14,121 --> 00:00:19,900
+It works right away, no API key. Free models are slower, so a subscription model is better for real work
+
+7
+00:00:22,768 --> 00:00:27,623
+The Combo tab folds them into one virtual model: one name, twenty free models behind it
+
+8
+00:00:30,033 --> 00:00:32,008
+The built-in demos include gomoku
+
+9
+00:00:32,610 --> 00:00:35,546
+It downloads when missing and reuses what is already there
+
+10
+00:00:36,543 --> 00:00:38,353
+Start the session right in that folder
+
+11
+00:00:38,950 --> 00:00:42,679
+No commands to memorize: the AI reads the README and starts the server
+
+12
+00:00:56,657 --> 00:00:59,334
+Open the page: an ordinary Vue gomoku game
+
+13
+00:01:00,014 --> 00:01:02,894
+First, turn the level up to the max, level 9
+
+14
+00:01:03,583 --> 00:01:05,319
+That makes the fight worth watching
+
+15
+00:01:06,250 --> 00:01:09,112
+Open the AI window; it works right inside the page
+
+16
+00:01:13,878 --> 00:01:16,168
+New session, model already in place
+
+17
+00:01:16,823 --> 00:01:19,278
+Hit the crosshair and pick the brief on the right
+
+18
+00:01:20,619 --> 00:01:22,244
+Confirm and send
+
+19
+00:01:24,090 --> 00:01:27,930
+The AI reads the board, picks a point and plays it
+
+20
+00:01:35,086 --> 00:01:37,689
+Black is the AI, white is the page computer
+
+21
+00:01:39,068 --> 00:01:40,803
+The computer answers right away
+
+22
+00:01:45,457 --> 00:01:46,273
+It keeps going
+
+23
+00:01:46,750 --> 00:01:47,821
+Hold on a second
+
+24
+00:01:49,088 --> 00:01:53,312
+Level 9 is too slow; level 6 answers faster
+
+25
+00:01:55,620 --> 00:01:57,799
+Now have it turn this play into a program
+
+26
+00:02:02,102 --> 00:02:04,650
+The script takes over: read, score, play
+
+27
+00:03:17,356 --> 00:03:18,574
+The whole game is done
+
+28
+00:03:19,494 --> 00:03:21,543
+The program the AI wrote won the game
+
+29
+00:03:22,182 --> 00:03:25,874
+AI is more than chat: it acts, and it writes its own tools

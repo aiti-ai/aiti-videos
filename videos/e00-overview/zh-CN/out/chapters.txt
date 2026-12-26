@@ -1,0 +1,37 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=21040
+END=28571
+title=打开 pi-web：工作区、会话、模型和扩展都在一个面板里。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=28571
+END=39012
+title=模型选择器：订阅模型、免费模型和自定义服务商都在这里。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=39012
+END=51214
+title=发一条消息：让它介绍自己，并真实执行一条命令。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=51214
+END=57432
+title=回复来自真实模型，工具调用也真实执行了。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=57432
+END=66511
+title=展开处理详情：真实的 bash 工具调用和输出都在这里。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=66511
+END=89316
+title=扩展管理：工具、面板和集成，一键启停。

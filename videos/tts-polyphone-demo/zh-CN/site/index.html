@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>tts-polyphone · 中文多音字朗读纠正</title>
+<style>
+  :root {
+    --ink: #1d2733; --dim: #5b6b7d; --accent: #0f6f6b; --accent2: #b3541e;
+    --paper: #f6f4ee; --card: #ffffff; --line: #d9d2c4;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 24px; line-height: 1.65;
+  }
+  header {
+    padding: 80px 24px 130px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(180deg, #10201f 0%, #173836 100%); color: #f2efe6;
+  }
+  header .kicker { font-size: 22px; letter-spacing: 0.4em; color: #9ec5bd; margin-bottom: 18px; }
+  header h1 { font-size: 76px; font-weight: 800; letter-spacing: 0.02em; }
+  header .sub { font-size: 30px; margin-top: 14px; color: #d8e4df; }
+  header .pinyin { margin-top: 26px; font-size: 24px; color: #86b0a6; font-family: ui-monospace, monospace; }
+  .npmcard {
+    margin-top: 34px; background: rgba(255,255,255,0.06); border: 1px solid #2e524d;
+    border-radius: 12px; padding: 20px 34px; text-align: left;
+    font-family: ui-monospace, monospace;
+  }
+  .npmname { font-size: 24px; color: #9ec5bd; margin-bottom: 10px; }
+  .npmcmd { font-size: 21px; color: #e8f0ec; }
+  .npmcmd b { color: #ffd166; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 120px; }
+  section { min-height: 78vh; padding: 60px 0 40px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: none; }
+  h2 { font-size: 40px; margin-bottom: 28px; color: var(--accent); }
+  h2 small { font-size: 20px; color: var(--dim); font-weight: 400; margin-left: 14px; }
+  .pair { display: flex; align-items: center; gap: 28px; margin: 26px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 26px 34px; box-shadow: 0 2px 8px rgba(30,40,50,0.06); flex: 1; text-align: center;
+  }
+  .card .label { display: block; font-size: 18px; color: var(--dim); margin-bottom: 8px; }
+  .card .big { font-size: 44px; font-weight: 700; }
+  .bad .big { color: #b3261e; text-decoration: line-through; text-decoration-thickness: 3px; }
+  .ok .big { color: var(--accent); }
+  .arrow { font-size: 44px; color: var(--dim); text-align: center; }
+  .sentence { margin-top: 18px; font-size: 26px; }
+  .flow { display: flex; align-items: stretch; gap: 18px; margin: 26px 0; }
+  .flow .card { text-align: left; flex: 1; }
+  .flow .card .role { display: block; font-size: 17px; color: var(--dim); margin-bottom: 6px; }
+  .flow .card.accent { background: #eef6f4; border-color: var(--accent); }
+  .flow .card .big { font-size: 32px; }
+  .note { font-size: 22px; color: var(--dim); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 10px; }
+  .cell {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px; font-size: 27px; text-align: center;
+  }
+  .cell b { font-weight: 700; }
+  .cell span { color: var(--accent); font-weight: 700; }
+  .cell i { display: block; font-style: normal; font-size: 17px; color: var(--dim); margin-top: 6px; font-family: ui-monospace, monospace; }
+  .mono {
+    font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 30px;
+    background: #10201f; color: #d9e8df; border-radius: 12px; padding: 30px 34px; letter-spacing: 0.04em;
+  }
+  .mono b { color: #ffd166; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid3 .cell { font-size: 24px; text-align: left; }
+  .grid3 .cell small { display: block; font-size: 17px; color: var(--dim); margin-top: 8px; }
+  .src { font-size: 22px; color: var(--dim); }
+  .src b { color: var(--ink); }
+  .clipkg { font-size: 34px; font-weight: 700; color: var(--accent); font-family: ui-monospace, monospace; margin-bottom: 18px; }
+  .cliexp {
+    font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 26px; line-height: 1.9;
+    background: #10201f; color: #d9e8df; border-radius: 12px; padding: 30px 34px;
+  }
+  .cliexp .out { color: #ffd166; }
+  footer { text-align: center; padding: 40px 0 160px; color: var(--dim); font-size: 20px; }
+  footer b { color: var(--accent); }
+</style>
+</head>
+<body>
+<header id="hero">
+  <div class="kicker">AITI · TTS 前置处理</div>
+  <h1>tts-polyphone</h1>
+  <div class="sub">中文多音字朗读纠正 · 同音同调改写</div>
+  <div class="pinyin">一行代码 → yī háng，不再读成 yī xíng</div>
+  <div class="npmcard">
+    <div class="npmname">npm i @aiti-ai/tts-polyphone</div>
+    <div class="npmcmd">$ echo "一行代码" | npx -y @aiti-ai/tts-polyphone → <b>一航代码</b></div>
+  </div>
+</header>
+<main>
+  <section id="problem">
+    <h2>问题<small>多音字读错</small></h2>
+    <div class="pair">
+      <div class="card bad"><span class="label">语音合成常读成</span><span class="big">一行（xíng）代码</span></div>
+      <div class="arrow">→</div>
+      <div class="card ok"><span class="label">应该读作</span><span class="big">一行（háng）代码</span></div>
+    </div>
+    <p class="sentence">主流引擎没有可靠的读音标记通道：SSML 被转义、本地模型只收纯文本。</p>
+  </section>
+
+  <section id="how">
+    <h2>方案<small>同音同调替身字</small></h2>
+    <div class="flow">
+      <div class="card"><span class="role">屏幕展示（不变）</span><span class="big">一行代码</span></div>
+      <div class="card accent"><span class="role">合成输入（改写）</span><span class="big">一航代码</span></div>
+      <div class="card"><span class="role">听感</span><span class="big">yī háng ✓</span></div>
+    </div>
+    <p class="note">替身字同音且同调——即使引擎本来就读对，命中规则也无害（音频完全一致）。</p>
+  </section>
+
+  <section id="examples">
+    <h2>内置默认表<small>节选 · 来自社区纠错词表</small></h2>
+    <div class="grid">
+      <div class="cell"><b>一行人</b> → <span>一形人</span><i>xíng</i></div>
+      <div class="cell"><b>中标</b> → <span>众标</span><i>zhòng</i></div>
+      <div class="cell"><b>湖泊</b> → <span>湖坡</span><i>pō</i></div>
+      <div class="cell"><b>刹车</b> → <span>杀车</span><i>shā</i></div>
+      <div class="cell"><b>曝光</b> → <span>爆光</span><i>bào</i></div>
+      <div class="cell"><b>抗住</b> → <span>扛住</span><i>káng</i></div>
+    </div>
+  </section>
+
+  <section id="digits">
+    <h2>行数与中文数字<small>0-9 · 全角 · 一至十 · 百千万亿</small></h2>
+    <p class="mono">第3行 &nbsp;·&nbsp; 第一百行 &nbsp;·&nbsp; 三千行 &nbsp;·&nbsp; 一百二十三行 &nbsp;·&nbsp; 3行4列</p>
+  </section>
+
+  <section id="ports">
+    <h2>同一规则表<small>三种接入</small></h2>
+    <div class="grid3">
+      <div class="cell">JavaScript / CLI<small>npm · npx @aiti-ai/tts-polyphone</small></div>
+      <div class="cell">Java<small>pw.aiti:tts-polyphone · 零依赖</small></div>
+      <div class="cell">Rust<small>crates.io · tts-polyphone</small></div>
+    </div>
+    <p class="note" style="margin-top:18px">视频工作室与跟读模式均已接入（共享缓存与映射配置）。</p>
+  </section>
+
+  <section id="source">
+    <h2>数据来源<small>人工审核</small></h2>
+    <p class="src"><b>azure-tts-lexicon-cn</b>（MIT）+ <b>PaddleSpeech polyphonic.yaml</b>（Apache-2.0），离线转换、逐条校对。<br>规则以转换后的文本进缓存键——词库变更只重合成受影响的句子。</p>
+  </section>
+
+  <section id="cli">
+    <h2>命令行接入<small>npx · 无需安装</small></h2>
+    <div class="clipkg">@aiti-ai/tts-polyphone</div>
+    <pre class="cliexp">$ npm i @aiti-ai/tts-polyphone
+$ echo "一行代码快速演示，中标了。" | npx -y @aiti-ai/tts-polyphone
+<span class="out">一航代码快速演示，众标了。</span></pre>
+    <p class="note" style="margin-top:16px">同款规则表另有 Java（pw.aiti）与 Rust（crates.io）移植版 · 文档见 npmjs / aiti.pw</p>
+  </section>
+</main>
+<footer>屏幕文字始终是原文 —— <b>改写的只有发音</b> · <b>aiti.pw</b></footer>
+</body>
+</html>

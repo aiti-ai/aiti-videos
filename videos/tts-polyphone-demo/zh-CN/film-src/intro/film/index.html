@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>tts-polyphone-intro</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#070b14}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+const C = {"badge": "① 片头 · tts-polyphone", "title": "中文多音字，读对", "subtitle": "同音同调替身字 · 屏幕保留原文", "cards": [["问题", "一行代码 ≠ 一行（xíng）"], ["方案", "合成输入换成同音同调替身字"], ["跨平台", "Node.js CLI · Windows / macOS / Linux"]], "foot": "tts-polyphone · 中文多音字朗读纠正"};
+const M = window.__FILM_META;
+const c = document.getElementById("c"); c.width = M.width; c.height = M.height;
+const g = c.getContext("2d"); const W = M.width, H = M.height;
+const FONT = '"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif';
+const ease = x => { x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3); };
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+window.__seek = (t, frame) => {
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#070b14");bg.addColorStop(.55,"#0c1526");bg.addColorStop(1,"#0a1020");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(120,170,255,0.055)";g.lineWidth=1;
+  for(let x=0;x<=W;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  for(let y=0;y<=H;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  const ox=W*.78+Math.cos(t*.5)*60, oy=H*.30+Math.sin(t*.7)*36;
+  const glow=g.createRadialGradient(ox,oy,10,ox,oy,300);
+  glow.addColorStop(0,"rgba(56,189,248,0.28)");glow.addColorStop(1,"rgba(56,189,248,0)");
+  g.fillStyle=glow;g.fillRect(0,0,W,H);
+  g.save();g.translate(W*.83,H*.72);
+  for(let i=0;i<3;i++){g.strokeStyle=`rgba(56,189,248,${.20-i*.05})`;g.lineWidth=2;g.beginPath();g.arc(0,0,90+i*46,t*(.25+i*.12),t*(.25+i*.12)+Math.PI*1.45);g.stroke();}
+  g.fillStyle="rgba(56,189,248,0.9)";g.beginPath();g.arc(Math.cos(t*.8)*90,Math.sin(t*.8)*90,6,0,Math.PI*2);g.fill();g.restore();
+  let bp=ease((t-.15)/.5); g.globalAlpha=bp;
+  g.fillStyle="rgba(56,189,248,0.12)";g.strokeStyle="rgba(56,189,248,0.55)";g.lineWidth=1.5;rr(80,64,440,46,23);g.fill();g.stroke();
+  g.fillStyle="#7dd3fc";g.beginPath();g.arc(106,87,5,0,Math.PI*2);g.fill();
+  g.font=`600 21px ${FONT}`;g.fillStyle="#bae6fd";g.textBaseline="middle";g.fillText(C.badge,124,88);g.globalAlpha=1;
+  let hp=ease((t-.35)/.8);g.save();g.globalAlpha=hp;
+  g.fillStyle="#f8fafc";g.textBaseline="alphabetic";g.font=`800 86px ${FONT}`;g.fillText(C.title,80,268+(1-hp)*28);
+  g.font=`500 30px ${FONT}`;g.fillStyle="#94a3b8";g.fillText(C.subtitle,84,330+(1-hp)*18);g.restore();
+  C.cards.forEach((c,i)=>{const p=ease((t-1.6-i*.85)/.65);if(p<=0)return;const x=80+i*372,y=430+(1-p)*26;
+    g.save();g.globalAlpha=p;g.fillStyle="rgba(15,23,42,0.82)";g.strokeStyle="rgba(148,163,184,0.28)";g.lineWidth=1.5;rr(x,y,352,108,18);g.fill();g.stroke();
+    g.fillStyle="#38bdf8";g.beginPath();g.arc(x+30,y+34,5,0,Math.PI*2);g.fill();
+    g.font=`700 25px ${FONT}`;g.fillStyle="#f1f5f9";g.textBaseline="alphabetic";g.fillText(c[0],x+46,y+42);
+    g.font=`400 19px ${FONT}`;g.fillStyle="#94a3b8";g.fillText(c[1],x+24,y+82);g.restore();
+  });
+  g.fillStyle="rgba(148,163,184,0.35)";g.font=`400 18px ${FONT}`;g.fillText(C.foot,80,H-54);
+};
+</script>

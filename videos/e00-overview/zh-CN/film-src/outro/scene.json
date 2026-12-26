@@ -1,0 +1,44 @@
+{
+  "name": "e00-overview-outro-zh-CN",
+  "surface": "film",
+  "language": "zh-CN",
+  "target": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 13000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 400,
+        "text": "本片在 Linux 浏览器实录；Docker 或 npm 在 Windows、macOS、Linux 都能部署，打开浏览器就能用。"
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 18,
+    "preset": "medium",
+    "chapters": false,
+    "metadata": {
+      "title": "pi-web-overview-outro",
+      "artist": "aiti-video-studio"
+    },
+    "embedSubtitles": false
+  }
+}

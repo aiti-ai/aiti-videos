@@ -1,0 +1,28 @@
+{
+  "slug": "feature-tour-showcase",
+  "order": 1,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "video-studio",
+    "feature-tour",
+    "demo",
+    "scene-json"
+  ],
+  "titles": {
+    "zh-CN": "video-studio 新功能导览",
+    "en-US": "video-studio Feature Tour"
+  },
+  "summaries": {
+    "zh-CN": "用一条 scene.json 走完视频制作全流程：真实浏览器回放、标注与覆盖层、film 代码动画、TTS 旁白与字幕、配乐自动避让、节拍分析，以及导出后的自动验收。",
+    "en-US": "One scene.json drives the whole video pipeline: real browser replay, annotations and overlays, film code animation, TTS narration with subtitles, ducked music, beat analysis, and post-export verification."
+  },
+  "durationMs": {
+    "zh-CN": 66387,
+    "en-US": 69839
+  },
+  "subtitleMode": "burned"
+}

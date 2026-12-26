@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>The Forbidden City · 3D dusk fly-through</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b14; }
+  #stage { position: fixed; inset: 0; display: block; width: 100%; height: 100%; }
+  .ui { position: fixed; pointer-events: none; color: #f6f1e7;
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  #scrim { inset: 0; opacity: 0; background: radial-gradient(ellipse 60% 66% at 0% 100%, rgba(8, 8, 16, 0.86), rgba(8, 8, 16, 0.36) 55%, rgba(8, 8, 16, 0) 78%); }
+  #veil { inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(7, 10, 22, 0.5), rgba(7, 10, 22, 0.4)); }
+  #lockup { left: 6%; bottom: 17%; max-width: 68%; opacity: 0; }
+  #kicker { font-size: 2.0vh; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: #f3c58a; }
+  #lockup h1 { margin: 1.2vh 0 1.2vh; font-size: 8.6vh; line-height: 1.02; font-weight: 650;
+    letter-spacing: -0.01em; color: #fff8ec; text-shadow: 0 0.6vh 3vh rgba(3, 5, 12, 0.85); }
+  #sub { font-size: 2.6vh; letter-spacing: 0.04em; color: #ecdfd0; opacity: 0.96; }
+  #end { left: 50%; top: 42%; width: 84%; transform: translate(-50%, -50%); text-align: center; opacity: 0; }
+  #endKicker { font-size: 2.0vh; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: #f3c58a; }
+  #endTitle { margin: 1.4vh 0 1.4vh; font-size: 7.6vh; font-weight: 600; letter-spacing: -0.02em; color: #fff8ec;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    text-shadow: 0 0.6vh 3vh rgba(3, 5, 12, 0.85); }
+  #endSub { font-size: 2.45vh; letter-spacing: 0.03em; color: #e8dccd; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="scrim" class="ui"></div>
+<div id="veil" class="ui"></div>
+<div id="lockup" class="ui">
+  <div id="kicker">Forbidden City · 3D</div>
+  <h1>The Forbidden<br>City</h1>
+  <div id="sub">a dusk fly-through, built in code</div>
+</div>
+<div id="end" class="ui">
+  <div id="endKicker">aiti-video-studio</div>
+  <div id="endTitle">surface: film</div>
+  <div id="endSub">procedural geometry · Three.js · every frame a pure function of t</div>
+</div>
+<script type="module">
+import * as THREE from "./vendor/three.module.min.js";
+import { createForbiddenCity } from "./palace.js";
+
+const meta = window.__FILM_META || { width: 1280, height: 720, fps: 30, durationMs: 32000, totalFrames: 960 };
+const DUR = (meta.durationMs || 32000) / 1000;
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const smooth = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+const easeIO = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+const canvas = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(meta.width, meta.height, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const city = createForbiddenCity(THREE, { renderer });
+const camera = new THREE.PerspectiveCamera(40, meta.width / meta.height, 0.5, 6000);
+const tmpLook = new THREE.Vector3();
+
+const scrimEl = document.getElementById("scrim");
+const veilEl = document.getElementById("veil");
+const lockupEl = document.getElementById("lockup");
+const endEl = document.getElementById("end");
+
+function seek(t) {
+  const k = city.sampleFlight(t);
+  camera.fov = k.fov;
+  camera.updateProjectionMatrix();
+  camera.position.set(k.pos[0], k.pos[1], k.pos[2]);
+  camera.lookAt(k.look[0], k.look[1], k.look[2]);
+
+  const dx = k.pos[0] - k.look[0], dz = k.pos[2] - k.look[2];
+  const dist = Math.hypot(dx, dz, k.pos[1] - k.look[1]);
+  tmpLook.set(k.look[0], 10, k.look[2]);
+  city.updateShadow(tmpLook, Math.max(95, Math.min(520, dist * 1.05)));
+
+  // overlay animations (pure functions of t, no CSS transitions)
+  const titleIn = smooth(0.9, 1.9, t);
+  const lockup = titleIn * (1 - smooth(4.7, 5.4, t));
+  scrimEl.style.opacity = lockup.toFixed(4);
+  lockupEl.style.opacity = lockup.toFixed(4);
+  lockupEl.style.transform = `translate3d(0, ${((1 - easeIO(titleIn)) * 22).toFixed(2)}px, 0)`;
+
+  const endIn = smooth(29.8, 30.6, t);
+  endEl.style.opacity = endIn.toFixed(4);
+  endEl.style.transform = `translate(-50%, -50%) translateY(${((1 - easeIO(endIn)) * 16).toFixed(2)}px)`;
+  veilEl.style.opacity = smooth(29.6, 30.5, t).toFixed(4);
+
+  renderer.render(city.scene, camera);
+}
+
+window.__seek = seek;
+</script>
+</body>
+</html>

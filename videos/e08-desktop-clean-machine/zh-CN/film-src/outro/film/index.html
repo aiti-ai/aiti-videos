@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>e08-desktop-outro</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#070b14}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+const C = {"badge": "③ 片尾 · 各平台怎么装", "title": "Linux 实录，三端同一套流程", "subtitle": "Linux deb · Windows x64/arm64 安装包 · macOS dmg", "cards": [["Linux · 本片实录", "deb 安装包 + Xvfb 干净桌面"], ["Windows / macOS", "安装包 / dmg；托盘与登录自启由系统接管"], ["核心不变", "壳 / 服务 / 启动器可单独替换与验证"]], "foot": "pi-web desktop · shell + service + launcher"};
+const M = window.__FILM_META;
+const c = document.getElementById("c"); c.width = M.width; c.height = M.height;
+const g = c.getContext("2d"); const W = M.width, H = M.height;
+const FONT = '"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif';
+const ease = x => { x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3); };
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function wrap(text, maxW, font){
+  g.font = font;
+  const lines = []; let line = '';
+  const spaced = /\s/.test(text);
+  const tokens = spaced ? text.split(/\s+/) : Array.from(text);
+  for (const tok of tokens) {
+    const next = line ? line + (spaced ? ' ' : '') + tok : tok;
+    if (g.measureText(next).width > maxW && line) { lines.push(line); line = tok; }
+    else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+window.__seek = (t, frame) => {
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#070b14");bg.addColorStop(.55,"#0c1526");bg.addColorStop(1,"#0a1020");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(120,170,255,0.055)";g.lineWidth=1;
+  for(let x=0;x<=W;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  for(let y=0;y<=H;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  const ox=W*.78+Math.cos(t*.5)*60, oy=H*.30+Math.sin(t*.7)*36;
+  const glow=g.createRadialGradient(ox,oy,10,ox,oy,300);
+  glow.addColorStop(0,"rgba(56,189,248,0.28)");glow.addColorStop(1,"rgba(56,189,248,0)");
+  g.fillStyle=glow;g.fillRect(0,0,W,H);
+  g.save();g.translate(W*.83,H*.72);
+  for(let i=0;i<3;i++){g.strokeStyle=`rgba(56,189,248,${.20-i*.05})`;g.lineWidth=2;g.beginPath();g.arc(0,0,90+i*46,t*(.25+i*.12),t*(.25+i*.12)+Math.PI*1.45);g.stroke();}
+  g.fillStyle="rgba(56,189,248,0.9)";g.beginPath();g.arc(Math.cos(t*.8)*90,Math.sin(t*.8)*90,6,0,Math.PI*2);g.fill();g.restore();
+  // animated window wireframe on the right: shell / service / launcher layers
+  const wp=ease((t-.6)/.9);
+  if (wp>0) {
+    g.save(); g.globalAlpha=wp*.92; g.translate(W*.70, 112);
+    g.fillStyle="rgba(15,23,42,0.86)"; g.strokeStyle="rgba(148,163,184,0.35)"; g.lineWidth=1.5;
+    rr(0,0,330,196,14); g.fill(); g.stroke();
+    g.fillStyle="rgba(148,163,184,0.55)"; g.beginPath(); g.arc(18,18,4,0,Math.PI*2); g.fill();
+    g.beginPath(); g.arc(34,18,4,0,Math.PI*2); g.fill(); g.beginPath(); g.arc(50,18,4,0,Math.PI*2); g.fill();
+    g.strokeStyle="rgba(148,163,184,0.18)"; g.beginPath(); g.moveTo(0,34); g.lineTo(330,34); g.stroke();
+    const rows=[["shell",0.2],["service",0.45],["launcher",0.7]];
+    rows.forEach((r,i)=>{const p=ease((t-r[1])/.5); if(p<=0) return; g.globalAlpha=wp*p*.95;
+      g.fillStyle=i===0?"rgba(56,189,248,0.16)":"rgba(30,41,59,0.85)";
+      rr(20,48+i*48,290,36,8); g.fill();
+      g.fillStyle="#7dd3fc"; g.font=`600 15px ui-monospace,monospace`; g.textBaseline="middle";
+      g.fillText(r[0],34,66+i*48);
+      g.fillStyle="rgba(148,163,184,0.8)"; g.font=`400 13px ui-monospace,monospace`;
+      g.fillText(i===0?"window":i===1?"daemon":"attach / install / autostart",112,66+i*48);
+    });
+    g.restore();
+  }
+  let bp=ease((t-.15)/.5); g.globalAlpha=bp;
+  g.fillStyle="rgba(56,189,248,0.12)";g.strokeStyle="rgba(56,189,248,0.55)";g.lineWidth=1.5;rr(80,64,600,46,23);g.fill();g.stroke();
+  g.fillStyle="#7dd3fc";g.beginPath();g.arc(106,87,5,0,Math.PI*2);g.fill();
+  g.font=`600 21px ${FONT}`;g.fillStyle="#bae6fd";g.textBaseline="middle";g.fillText(C.badge,124,88);g.globalAlpha=1;
+  let hp=ease((t-.35)/.8);g.save();g.globalAlpha=hp;
+  g.fillStyle="#f8fafc";g.textBaseline="alphabetic";g.font=`800 62px ${FONT}`;g.fillText(C.title,80,258+(1-hp)*28);
+  g.font=`500 27px ${FONT}`;g.fillStyle="#94a3b8";g.fillText(C.subtitle,84,316+(1-hp)*18);g.restore();
+  C.cards.forEach((c,i)=>{const p=ease((t-1.6-i*.85)/.65);if(p<=0)return;const x=80+i*372,y=416+(1-p)*26;
+    g.save();g.globalAlpha=p;g.fillStyle="rgba(15,23,42,0.82)";g.strokeStyle="rgba(148,163,184,0.28)";g.lineWidth=1.5;rr(x,y,352,126,18);g.fill();g.stroke();
+    g.fillStyle="#38bdf8";g.beginPath();g.arc(x+30,y+34,5,0,Math.PI*2);g.fill();
+    g.font=`700 23px ${FONT}`;g.fillStyle="#f1f5f9";g.textBaseline="alphabetic";g.fillText(c[0],x+46,y+42);
+    g.font=`400 16px ${FONT}`;g.fillStyle="#94a3b8";
+    wrap(c[1], 312, `400 16px ${FONT}`).slice(0,3).forEach((ln,j)=>g.fillText(ln,x+24,y+74+j*22));g.restore();
+  });
+  g.fillStyle="rgba(148,163,184,0.35)";g.font=`400 18px ${FONT}`;g.fillText(C.foot,80,H-48);
+};
+</script>

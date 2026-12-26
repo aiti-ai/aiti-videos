@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>im-channels-outro-zh-CN</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#070b14}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+const C = {"badge": "② 片尾 · 手机与 IM 渠道演示", "title": "不写配置，也能把 AI 接进手机", "subtitle": "pi-web · Windows / macOS / Linux", "cards": [["真实环境", "隔离容器实录，全程界面操作"], ["双通道", "微信与钉钉统一管理"], ["可复用", "scene.json 一键回放"]], "foot": "pi-web · Phone × Bot Channels", "accent": "#34d399"};
+const M = window.__FILM_META;
+const c = document.getElementById("c"); c.width = M.width; c.height = M.height;
+const g = c.getContext("2d"); const W = M.width, H = M.height;
+const FONT = '"Noto Sans CJK SC","Noto Sans CJK JP",sans-serif';
+const ACCENT = C.accent;
+const ease = x => { x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3); };
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function wrap(text, maxW, font){
+  g.font = font;
+  const lines = []; let line = '';
+  const spaced = /\s/.test(text);
+  const tokens = spaced ? text.split(/\s+/) : Array.from(text);
+  for (const tok of tokens) {
+    const next = line ? line + (spaced ? ' ' : '') + tok : tok;
+    if (g.measureText(next).width > maxW && line) { lines.push(line); line = tok; }
+    else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function hexToRgb(hex){
+  const m=/^#([0-9a-f]{6})$/i.exec(hex); if(!m) return [56,189,248];
+  return [parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4,6),16)];
+}
+const ARGB = hexToRgb(ACCENT);
+window.__seek = (t, frame) => {
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#070b14");bg.addColorStop(.55,"#0c1526");bg.addColorStop(1,"#0a1020");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(120,170,255,0.055)";g.lineWidth=1;
+  for(let x=0;x<=W;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  for(let y=0;y<=H;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  const ox=W*.80+Math.cos(t*.5)*50, oy=H*.30+Math.sin(t*.7)*30;
+  const glow=g.createRadialGradient(ox,oy,10,ox,oy,330);
+  glow.addColorStop(0,`rgba(${ARGB[0]},${ARGB[1]},${ARGB[2]},0.22)`);glow.addColorStop(1,`rgba(${ARGB[0]},${ARGB[1]},${ARGB[2]},0)`);
+  g.fillStyle=glow;g.fillRect(0,0,W,H);
+  // right side phone / bot channel wireframe
+  const pp=ease((t-.7)/.9);
+  if(pp>0){
+    g.save(); g.globalAlpha=pp; g.translate(W-330, 150);
+    const px=0, py=0, pw=196, ph=330;
+    g.fillStyle="rgba(15,23,42,0.9)"; g.strokeStyle=`rgba(${ARGB[0]},${ARGB[1]},${ARGB[2]},0.45)`; g.lineWidth=2; rr(px,py,pw,ph,28); g.fill(); g.stroke();
+    g.fillStyle="rgba(148,163,184,0.35)"; rr(px+68,py+14,60,6,3); g.fill();
+    // WeChat bubble
+    const b1=ease((t-1.1)/.5);
+    if(b1>0){ g.globalAlpha=pp*b1; g.fillStyle="rgba(34,197,94,0.22)"; g.strokeStyle="rgba(74,222,128,0.7)"; g.lineWidth=1.4; rr(px+16,py+54,138,38,14); g.fill(); g.stroke();
+      g.fillStyle="#bbf7d0"; g.font=`600 13px ${FONT}`; g.textBaseline="middle"; g.fillText("WeChat", px+30, py+73); }
+    const b2=ease((t-1.6)/.5);
+    if(b2>0){ g.globalAlpha=pp*b2; g.fillStyle="rgba(56,189,248,0.18)"; g.strokeStyle="rgba(125,211,252,0.7)"; g.lineWidth=1.4; rr(px+38,py+106,142,38,14); g.fill(); g.stroke();
+      g.fillStyle="#bae6fd"; g.font=`600 13px ${FONT}`; g.textBaseline="middle"; g.fillText("DingTalk", px+52, py+125); }
+    const b3=ease((t-2.1)/.5);
+    if(b3>0){ g.globalAlpha=pp*b3; g.fillStyle="rgba(15,23,42,0.85)"; g.strokeStyle="rgba(148,163,184,0.35)"; g.lineWidth=1.4; rr(px+22,py+160,150,38,14); g.fill(); g.stroke();
+      g.fillStyle="#e2e8f0"; g.font=`600 13px ${FONT}`; g.fillText("Phone → AI", px+36, py+179); }
+    // animated status dots
+    for(let i=0;i<3;i++){
+      const a=.25+.55*(.5+.5*Math.sin(t*2.2 - i*.7));
+      g.globalAlpha=pp*a; g.fillStyle=ACCENT; g.beginPath(); g.arc(px+28+i*18, py+236, 5, 0, Math.PI*2); g.fill();
+    }
+    g.globalAlpha=pp; g.fillStyle="rgba(148,163,184,0.65)"; g.font=`500 12px ${FONT}`; g.fillText("Bot Channels", px+24, py+270);
+    // orbit ring
+    g.translate(px+pw/2, py+ph/2); g.globalAlpha=pp*.45;
+    g.strokeStyle=`rgba(${ARGB[0]},${ARGB[1]},${ARGB[2]},0.35)`; g.lineWidth=2;
+    g.beginPath(); g.arc(0,0,260,t*(.24),t*(.24)+Math.PI*1.3); g.stroke();
+    g.fillStyle=ACCENT; g.beginPath(); g.arc(Math.cos(t*.6)*260,Math.sin(t*.6)*260,6,0,Math.PI*2); g.fill();
+    g.restore();
+  }
+  let bp=ease((t-.15)/.5); g.globalAlpha=bp;
+  g.fillStyle=`rgba(${ARGB[0]},${ARGB[1]},${ARGB[2]},0.12)`;g.strokeStyle=`rgba(${ARGB[0]},${ARGB[1]},${ARGB[2]},0.55)`;g.lineWidth=1.5;rr(80,64,620,46,23);g.fill();g.stroke();
+  g.fillStyle=ACCENT;g.beginPath();g.arc(106,87,5,0,Math.PI*2);g.fill();
+  g.font=`600 20px ${FONT}`;g.fillStyle="#e2e8f0";g.textBaseline="middle";g.fillText(C.badge,124,88);g.globalAlpha=1;
+
+  let hp=ease((t-.35)/.8); g.save(); g.globalAlpha=hp;
+  g.textBaseline="alphabetic"; g.fillStyle="#f8fafc"; g.font=`800 58px ${FONT}`;
+  const titleLines=wrap(C.title, 760, `800 58px ${FONT}`).slice(0,2);
+  titleLines.forEach((ln,i)=>g.fillText(ln,80,250+i*68+(1-hp)*24));
+  const subY=250+(titleLines.length-1)*68+66;
+  g.font=`500 25px ${FONT}`; g.fillStyle="#94a3b8"; g.fillText(C.subtitle,84,subY+(1-hp)*16);
+  g.restore();
+
+  const cardY = 560;
+  C.cards.forEach((card,i)=>{
+    const p=ease((t-1.3-i*.7)/.65); if(p<=0)return;
+    const x=88+i*408, y=cardY+(1-p)*24;
+    g.save(); g.globalAlpha=p;
+    g.fillStyle="rgba(15,23,42,0.84)"; g.strokeStyle="rgba(148,163,184,0.28)"; g.lineWidth=1.5; rr(x,y,368,136,18); g.fill(); g.stroke();
+    g.fillStyle=ACCENT; g.beginPath(); g.arc(x+28,y+34,5,0,Math.PI*2); g.fill();
+    g.font=`700 22px ${FONT}`; g.fillStyle="#f1f5f9"; g.textBaseline="alphabetic"; g.fillText(card[0],x+44,y+42);
+    g.font=`400 16px ${FONT}`; g.fillStyle="#94a3b8";
+    wrap(card[1], 316, `400 16px ${FONT}`).slice(0,3).forEach((ln,j)=>g.fillText(ln,x+22,y+78+j*23));
+    g.restore();
+  });
+  g.globalAlpha=1;
+  g.fillStyle="rgba(148,163,184,0.35)";g.font=`400 18px ${FONT}`;g.fillText(C.foot,80,H-48);
+};
+</script>

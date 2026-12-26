@@ -1,0 +1,163 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38
+END=14084
+title=Open the aiti workbench. Docker here stands in for an intran
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=14084
+END=17683
+title=We use the free Free Models Router.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=17683
+END=27813
+title=Ask the AI to start gomoku and send back the URL.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=27813
+END=36069
+title=The AI started the service and replied with a 127.0.0.1 link
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=36069
+END=46672
+title=msg-smart sees a local address: open it, or expose it direct
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=46672
+END=51834
+title=This address only works inside that intranet machine, so an 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=51834
+END=56664
+title=Choose Expose to open the shared layout used by the Ports pa
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=56664
+END=64618
+title=Tunnel providers include cloudflared, localtunnel, serveo, b
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=64618
+END=69070
+title=Modes also include local proxy, port mapping and IPv6.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=69070
+END=73862
+title=First, use an SSH tunnel forwarded to this machine.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=73862
+END=87523
+title=Fill SSH server host.docker.internal, username user and remo
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=87523
+END=97986
+title=Two URLs come back: the tunnel host name and host loopback 1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=97986
+END=105859
+title=SSH forwarding works, and the board opens locally.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=105859
+END=111255
+title=Back in the AI session, click the service-ports button under
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=111255
+END=118242
+title=The panel has discovered the gomoku service on 5288 started 
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=118242
+END=122451
+title=Expose the same port again with localtunnel.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=122451
+END=128779
+title=Use portal auth with one-factor password sign-in and a usern
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=128779
+END=131259
+title=Confirm the demo account can sign in.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=131259
+END=143560
+title=Localtunnel is up: we get a public URL and a login page.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=143560
+END=149467
+title=Open the public URL and land on the portal sign-in page.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=149467
+END=152214
+title=Type the demo username and password.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=152214
+END=155225
+title=Sign in.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=155225
+END=162833
+title=Login succeeds, and the public URL opens the board.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=162833
+END=166755
+title=Third entry point: App Center.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=166755
+END=172253
+title=Service ports opens the same management panel.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=172253
+END=176689
+title=Both channels for the same port are listed: SSH and localtun
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=176689
+END=181562
+title=Service-port management: three entry points, from intranet t

@@ -1,0 +1,71 @@
+{
+  "name": "forbidden-city-3d",
+  "baseLanguage": "en-US",
+  "language": "en-US",
+  "surface": "film",
+  "target": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "film": {
+    "src": "film/index.html",
+    "durationMs": 32000,
+    "fps": 30,
+    "background": "#070b14",
+    "cues": [
+      {
+        "at": 500,
+        "text": "Snow falls over six centuries of red walls and golden roofs."
+      },
+      {
+        "at": 6200,
+        "text": "Through the snowfall: the Meridian Gate and the Golden Water bridges."
+      },
+      {
+        "at": 11500,
+        "text": "The Hall of Supreme Harmony, snow on its double eaves, above white marble terraces."
+      },
+      {
+        "at": 18000,
+        "text": "Onward past the inner palaces, the axis runs north through the snow."
+      },
+      {
+        "at": 24400,
+        "text": "Every snowflake, every frame — written in code."
+      }
+    ]
+  },
+  "steps": [],
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "style": "bottom-bar",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20
+  },
+  "output": {
+    "crf": 21,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "metadata": {
+      "title": "Snow over the Forbidden City · 3D snow fly-through (en-US)",
+      "artist": "aiti-video-studio",
+      "comment": "surface: film — procedural snow-covered Forbidden City in Three.js"
+    },
+    "audio": {
+      "loudnorm": true,
+      "music": "assets/bgm.mp3",
+      "musicVolume": 0.34,
+      "duck": true,
+      "musicCredit": "Synthetic ambient pad — generated locally with ffmpeg",
+      "musicTerms": "CC0 (generated for this demo)"
+    }
+  }
+}

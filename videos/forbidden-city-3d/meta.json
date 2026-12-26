@@ -1,0 +1,30 @@
+{
+  "slug": "forbidden-city-3d",
+  "order": 90,
+  "publishedAt": "2026-12-26",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "forbidden-city",
+    "3d",
+    "three-js",
+    "procedural",
+    "motion-graphics",
+    "video-studio"
+  ],
+  "titles": {
+    "zh-CN": "紫禁城 3D 黄昏漫游：代码快速建模的中轴线",
+    "en-US": "The Forbidden City in 3D: a procedural dusk fly-through"
+  },
+  "summaries": {
+    "zh-CN": "精修版 AI 程序化建模的紫禁城中轴线 3D 黄昏漫游：斗拱、脊兽、匾额、格扇门窗、汉白玉栏杆与铜缸铜狮等陈设齐备，午门、金水桥、太和殿三台、后三宫与御花园松柏丛生；Three.js 纯代码与程序纹理，每帧都是 t 的纯函数（写意级建筑可视化，可继续细化）。",
+    "en-US": "A detailed AI-built procedural 3D dusk fly-through of the Forbidden City's central axis: bracket sets, ridge beasts, name plaques, lattice facades, marble balustrades with finials and spouts, bronze lions, vats, sundial, censers and lanterns, pine groves and rockery in the Imperial Garden; code-only Three.js geometry and procedural textures, every frame a pure function of t (a stylised architectural visualisation — still open to further refinement)."
+  },
+  "durationMs": {
+    "zh-CN": 32000,
+    "en-US": 32000
+  },
+  "subtitleMode": "burned"
+}
