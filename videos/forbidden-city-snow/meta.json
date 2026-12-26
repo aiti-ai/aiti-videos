@@ -27,5 +27,8 @@
     "zh-CN": 32000,
     "en-US": 32000
   },
-  "subtitleMode": "burned"
+  "subtitleMode": "burned",
+  "demo": {
+    "url": "https://demo.aiti.pw/forbidden-city-3d/?mode=snow"
+  }
 }

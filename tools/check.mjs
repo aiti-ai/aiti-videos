@@ -345,6 +345,14 @@ function validateVideo(entry, errors, warnings) {
   if (!['burned', 'track', 'soft'].includes(meta.subtitleMode)) {
     errors.push(`meta: "${dirName}" subtitleMode must be "burned", "track", or "soft"`);
   }
+  if (meta.demo !== undefined) {
+    const demo = meta.demo;
+    if (!demo || typeof demo !== "object" || Array.isArray(demo)) {
+      errors.push(`meta: "${dirName}" demo must be an object { url }`);
+    } else if (typeof demo.url !== "string" || !/^https?:\/\//i.test(demo.url)) {
+      errors.push(`meta: "${dirName}" demo.url must be an absolute http(s) URL`);
+    }
+  }
   if (meta.publishedAt !== undefined) {
     const value = meta.publishedAt;
     const parsed = typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)

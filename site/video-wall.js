@@ -10,6 +10,7 @@
       all: "全部",
       resultCount: (shown, total) => `${shown} / ${total} 个视频`,
       source: "源素材与 scene.json",
+      demo: "在线 3D 浏览",
       duration: (value) => `时长 ${value}`,
       empty: "没有找到匹配的视频",
       clear: "清除筛选",
@@ -22,6 +23,7 @@
       all: "All",
       resultCount: (shown, total) => `${shown} / ${total} videos`,
       source: "Source assets & scene.json",
+      demo: "3D interactive explorer",
       duration: (value) => `Duration ${value}`,
       empty: "No matching videos",
       clear: "Clear filters",
@@ -272,6 +274,18 @@
     meta.className = "video-meta";
     const duration = document.createElement("span");
     duration.textContent = ui.duration(formatDuration(video.durationMs[locale]));
+    const demoUrl = video.demo && video.demo[locale];
+    let demoDot = null;
+    if (demoUrl) {
+      demoDot = document.createElement("span");
+      demoDot.className = "meta-dot";
+      const demoLink = document.createElement("a");
+      demoLink.href = demoUrl;
+      demoLink.target = "_blank";
+      demoLink.rel = "noopener";
+      demoLink.textContent = ui.demo;
+      demoDot.append(demoLink);
+    }
     const sourceDot = document.createElement("span");
     sourceDot.className = "meta-dot";
     const sourceLink = document.createElement("a");
@@ -290,7 +304,8 @@
     }
     sourceLink.textContent = ui.source;
     sourceDot.append(sourceLink);
-    meta.append(duration, sourceDot);
+    if (demoDot) meta.append(duration, demoDot, sourceDot);
+    else meta.append(duration, sourceDot);
     body.append(meta);
 
     card.append(thumb, body);

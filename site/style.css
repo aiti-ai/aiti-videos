@@ -363,6 +363,18 @@ main {
   text-decoration: none;
 }
 
+.button-link.demo-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.button-link.demo-link:hover {
+  border-color: var(--accent);
+  filter: brightness(1.08);
+}
+
 .player-meta {
   color: var(--muted);
   font-size: 13px;
