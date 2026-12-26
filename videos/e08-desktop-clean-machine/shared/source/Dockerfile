@@ -3,7 +3,7 @@
 # No pi-web is installed in the image: run.sh/session.sh/flow.sh start from a
 # fresh desktop user, install the mounted deb, and record the launcher flow.
 # Base is Ubuntu 24.04 because the desktop shell binary needs glibc >= 2.39.
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG APT_MIRROR=
 ARG NPM_REGISTRY=https://registry.npmjs.org
