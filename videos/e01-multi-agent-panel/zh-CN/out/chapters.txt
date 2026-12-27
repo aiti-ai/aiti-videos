@@ -2,48 +2,54 @@
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=53
-END=11374
+START=27
+END=11335
 title=打开 aiti 工作台：几十种 Agent，一个侧栏。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=11374
-END=16966
+START=11335
+END=16930
 title=全部会话：24 个已注册会话，加上 20 多家 agent 的来源目录。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=16966
-END=28522
+START=16930
+END=28426
 title=Claude Code、Codex、Cursor、Kimi……来源一键加载汇聚。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=28522
-END=33552
+START=28426
+END=33442
 title=Agent 管理：各家的统一登录态与账号档。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=33552
-END=45822
+START=33442
+END=45710
 title=从 ACP 到各家 CLI 驱动，后端清单都在这里，可单独检查。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=45822
-END=58684
+START=45710
+END=59756
 title=自定义 Agent：Docker 里的 Claude、GPU 机上的 Codex，驱动和参数一表看清。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=58684
-END=64421
+START=59756
+END=77124
+title=新建会话时直接选后端：Pi 内置、ACP 家族到各家 CLI，一点就切换。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=77124
+END=82836
 title=子代理舰队：正在跑的会话下面，code-reviewer 和 doc-writer 一眼可见。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=64421
-END=69478
+START=82836
+END=87828
 title=多 Agent，一个面板：汇聚、治理、子代理，都在这里。

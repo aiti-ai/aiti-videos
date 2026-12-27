@@ -1,31 +1,35 @@
 1
-00:00:00,054 --> 00:00:03,617
+00:00:00,035 --> 00:00:03,598
 Open the aiti workbench: dozens of agents, one sidebar
 
 2
-00:00:10,941 --> 00:00:15,741
+00:00:10,823 --> 00:00:15,623
 All Sessions: 24 registered sessions plus a catalog of 20+ agent sources
 
 3
-00:00:16,404 --> 00:00:20,853
+00:00:16,259 --> 00:00:20,708
 Claude Code, Codex, Cursor, Kimi — load any source to bring its history in
 
 4
-00:00:28,214 --> 00:00:31,408
+00:00:27,946 --> 00:00:31,140
 Agent manager: unified sign-in and account profiles
 
 5
-00:00:33,104 --> 00:00:37,720
+00:00:32,827 --> 00:00:37,443
 From ACP to dedicated CLI drivers, every backend is listed and checkable
 
 6
-00:00:45,001 --> 00:00:50,373
+00:00:44,720 --> 00:00:50,092
 Custom Agents: Claude in Docker, Codex on a GPU box — driver and args on one table
 
 7
-00:00:57,699 --> 00:01:02,444
-Subagent fleet: right under the running session, code-reviewer and doc-writer at a glance
+00:00:58,569 --> 00:01:04,994
+Pick a backend when creating a session — built-in Pi, ACP, or dedicated CLI drivers, one click to switch
 
 8
-00:01:03,085 --> 00:01:06,888
+00:01:16,314 --> 00:01:21,059
+Subagent fleet: right under the running session, code-reviewer and doc-writer at a glance
+
+9
+00:01:21,697 --> 00:01:25,501
 All agents, one panel — aggregated, governed, and delegated

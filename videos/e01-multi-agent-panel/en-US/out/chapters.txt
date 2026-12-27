@@ -2,48 +2,54 @@
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=54
-END=10941
+START=35
+END=10823
 title=Open the aiti workbench: dozens of agents, one sidebar.
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=10941
-END=16404
+START=10823
+END=16259
 title=All Sessions: 24 registered sessions plus a catalog of 20+ a
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=16404
-END=28214
+START=16259
+END=27946
 title=Claude Code, Codex, Cursor, Kimi — load any source to bring 
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=28214
-END=33104
+START=27946
+END=32827
 title=Agent manager: unified sign-in and account profiles.
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=33104
-END=45001
+START=32827
+END=44720
 title=From ACP to dedicated CLI drivers, every backend is listed a
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=45001
-END=57699
+START=44720
+END=58569
 title=Custom Agents: Claude in Docker, Codex on a GPU box — driver
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=57699
-END=63085
+START=58569
+END=76314
+title=Pick a backend when creating a session — built-in Pi, ACP, o
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=76314
+END=81697
 title=Subagent fleet: right under the running session, code-review
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=63085
-END=67528
+START=81697
+END=86205
 title=All agents, one panel — aggregated, governed, and delegated.
