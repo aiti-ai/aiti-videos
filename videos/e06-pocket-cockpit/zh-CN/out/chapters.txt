@@ -3,65 +3,71 @@
 [CHAPTER]
 TIMEBASE=1/1000
 START=35
-END=8819
+END=8820
 title=口袋里的驾驶舱：手机、电脑与 Agent 会话，连上同一座桥。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=8819
-END=18960
+START=8820
+END=18974
 title=手机画框里就是完整的 pi-web：顶部精简工具条，底部输入框。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=18960
-END=24749
+START=18974
+END=24767
 title=应用中心搜「设备」，打开设备配对。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=24749
-END=31523
+START=24767
+END=31524
 title=设备互连：连上同一座桥，手机、电脑和会话就能互发消息。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=31523
-END=43394
+START=31524
+END=43397
 title=3/4 台在线：工作台、Pixel 9 与 zcode 会话，都在同一张列表里。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=43394
-END=53588
+START=43397
+END=52494
 title=在设备互连里发一条消息：手机、电脑与 Agent 会话在线直投，零服务端留存。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=53588
-END=60762
+START=52494
+END=62406
+title=文件互传也走同一条直连：发一份交接文档，进度走完，卡片就落进对话。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=62406
+END=69569
 title=手机扫码接入：手机相机一扫，立刻打开你的工作台。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=60762
-END=70496
+START=69569
+END=79352
 title=切到安全会话：工作台起不来，先让 AI 改回默认模型——这一步要你授权。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=70496
-END=75518
+START=79352
+END=84436
 title=手机上弹出工具授权卡：路径与改动说明一清二楚。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=75518
-END=81835
+START=84436
+END=90856
 title=点允许，卡片消失，Agent 继续执行。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=81835
-END=87137
+START=90856
+END=96208
 title=口袋里的驾驶舱：看会话、批工具、连设备，随时开工。

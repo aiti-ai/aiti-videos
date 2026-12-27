@@ -297,6 +297,36 @@
       "shot": true
     },
     {
+      "action": "evaluate",
+      "frame": "#phone",
+      "id": "upload-pair-file",
+      "shot": false,
+      "fn": "(() => { const p = document.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const inp = p.querySelector('input[type=file]'); if (!inp) return false; const dt = new DataTransfer(); dt.items.add(new File([\"# 交接说明\\n\\n这是一份通过设备互连发送的演示文档。\\n\"], \"交接说明.md\", { type: 'text/markdown' })); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true })); return true; })()"
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] .apair-msg.mine .apair-file .fn:has-text(\"交接说明.md\")",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "pair-file-bubble",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-pair-file",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const mine = [...p.querySelectorAll('.apair-msg.mine .apair-file')]; if (mine.length !== 1) return false; const fn = mine[0].querySelector('.fn'); const fs = mine[0].querySelector('.fs'); const fb = mine[0].querySelector('.fb'); const prog = p.querySelector('.apair-prog .t'); const text = p.innerText || ''; return !!fn && fn.textContent.trim() === \"交接说明.md\" && !!fs && fs.textContent.includes('1KB') && fs.textContent.includes(\"全部页面\") && !!fb && fb.getAttribute('data-fid') === 'pair-handoff.txt' && !text.includes('⚠') && !(prog && prog.textContent.includes('⚠')) && !/页面身份未就绪|not ready/i.test(d.body.innerText || ''); })()"
+        }
+      ],
+      "narration": "文件互传也走同一条直连：发一份交接文档，进度走完，卡片就落进对话。",
+      "playbackSpeed": 1.3,
+      "shot": true
+    },
+    {
       "action": "click",
       "frame": "#phone",
       "selector": "[data-ext-float-key=\"aiti-pair:pair\"] button[title*=\"手机扫码接入\"]",

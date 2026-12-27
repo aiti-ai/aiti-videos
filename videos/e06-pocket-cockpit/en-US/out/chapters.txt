@@ -3,65 +3,71 @@
 [CHAPTER]
 TIMEBASE=1/1000
 START=34
-END=8225
+END=8264
 title=The pocket cockpit: phone, desktop and agent sessions on one
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=8225
-END=18616
+START=8264
+END=18680
 title=Inside the phone frame is the full pi-web mobile layout: com
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=18616
-END=24149
+START=18680
+END=24224
 title=Search App Center for pairing and open Device pairing.
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=24149
-END=30915
+START=24224
+END=31052
 title=Device pairing: phone, desktop and sessions exchange message
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=30915
-END=43211
+START=31052
+END=43478
 title=3/4 online: Workbench, Pixel 9 and a zcode session share one
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=43211
-END=53326
+START=43478
+END=52567
 title=Send a message in device pairing: phone, desktop and agent s
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=53326
-END=60279
+START=52567
+END=62393
+title=Files ride the same direct link: send a handoff note, the pr
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=62393
+END=69341
 title=Open on phone: point a camera at the code and the workbench 
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=60279
-END=70335
+START=69341
+END=79418
 title=Jump to the safety session: the workbench won't start, so th
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=70335
-END=74746
+START=79418
+END=83824
 title=A tool-authorization card lands on the phone, with path and 
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=74746
-END=81424
+START=83824
+END=90499
 title=Tap Allow: the card disappears and the agent carries on.
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=81424
-END=86632
+START=90499
+END=95713
 title=Your pocket cockpit: watch sessions, approve tools, pair dev
