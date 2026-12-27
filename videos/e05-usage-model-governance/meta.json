@@ -1,0 +1,37 @@
+{
+  "slug": "e05-usage-model-governance",
+  "order": 27,
+  "publishedAt": "2026-12-27",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "usage",
+    "quota",
+    "model-health",
+    "model-wizard",
+    "governance",
+    "video-studio"
+  ],
+  "titles": {
+    "zh-CN": "用量、统计与模型治理：花在哪、还剩多少、谁还可用",
+    "en-US": "Usage, stats & model governance: spend, quota, health"
+  },
+  "summaries": {
+    "zh-CN": "会话信息面板给出真实 token、费用、上下文占比与缓存命中率，剩余额度区块并排展示 OpenAI Codex 周窗口、DeepSeek 余额、Kimi Coding、OpenCode Go（已耗尽）、OpenRouter、Volcano Ark Plan 与 Z.AI Coding CN；模型可用性面板给出 5 个已配置模型的可用/限流/未探测/异常状态，并附余额页与历史探测记录（HTTP 200/500/429）；模型管理里发现 3 个新模型可逐项启用或忽略，并展示 demo provider 与多 Key 轮转配置。",
+    "en-US": "The Session info panel shows real token, cost, context share and cache hit rate, while Remaining quota lists OpenAI Codex windows, DeepSeek balance, Kimi Coding, OpenCode Go (exhausted), OpenRouter, Volcano Ark Plan and Z.AI Coding CN side by side. Model availability shows all 5 configured models across available / limited / unprobed / error states with a Balance tab and probe History (HTTP 200/500/429). Model management surfaces 3 newly discovered models to enable or ignore, the demo provider, and multi-key rotation settings."
+  },
+  "durationMs": {
+    "zh-CN": 79500,
+    "en-US": 75367
+  },
+  "subtitleMode": "burned",
+  "demo": {
+    "url": "https://demo.aiti.pw/",
+    "label": {
+      "zh-CN": "在线体验演示站",
+      "en-US": "Try the live demo"
+    }
+  }
+}

@@ -96,6 +96,9 @@ python3 -m http.server 8080 -d dist   # 本地预览 http://127.0.0.1:8080/
 | `e00-overview` | 隔离 pi-web 容器 `:30244` + 干净 demo 工作区 | `env-prepare.mjs --profile e00 --phase pre` + 声明式 Docker 服务（`:30244`） |
 | `e03-input-and-messages` | 隔离 pi-web 容器 `:30245` + 干净演示工作区 | `env-prepare.mjs --profile e03 --phase pre` + 声明式 Docker 服务（`:30245`）；模型配置从 `~/.pi/agent/models.json` 只复制所选 provider |
 | `e04-extension-ecosystem` | aiti-demos 静态导出（本地环回 `:30246`） | `setup.launch` 运行 `scripts/site-env.mjs`（默认 `~/workspace/aiti-demos/out`，可用 `AITI_DEMOS_OUT` 覆盖） |
+| `e01-multi-agent-panel` | aiti-demos 静态导出（本地环回 `:30247`） | `setup.launch` 运行 `scripts/site-env.mjs`（同款 `AITI_DEMOS_OUT` / `AITI_DEMOS_DIR` 约定） |
+| `e05-usage-model-governance` | aiti-demos 静态导出（本地环回 `:30248`） | `setup.launch` 运行 `scripts/site-env.mjs`（同款约定） |
+| `e06-pocket-cockpit` | 1280×720 手机画框包裹页（`:30249`）+ 同源 390×844 iframe 加载 aiti-demos 导出 | `setup.launch` 运行 `scripts/site-env.mjs`（包裹页在 `<locale>/site/index.html`，其余路径代理演示站） |
 | `e02-gomoku` | 隔离 pi-web `:30141` + 真实 Vite 五子棋 demo `:5173` + 内置 demo | `env-prepare.mjs` pre + Docker（`:30141`/`:5173`）+ post（首次释放 demo/npm 依赖） |
 | `e07-pi-web-bridge` | 隔离 pi-web `:30243` + 共享 agent 目录的 Web 终端容器 `:7681` | `env-prepare.mjs --profile e07 --phase pre` + 声明式双 Docker 服务（link 互访） |
 | `e08-desktop-clean-machine` | 干净 Ubuntu 24.04/Xvfb 桌面采集 + 媒体场景 | `setup.launch` 启动媒体服务；采集源脚本在 `shared/source/` |

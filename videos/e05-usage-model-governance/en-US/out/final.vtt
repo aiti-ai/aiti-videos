@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.198 --> 00:00:04.167
+Open the aiti workbench: what you spend, what is left, and which models still work
+
+2
+00:00:07.056 --> 00:00:10.859
+The top row: tokens, cost and context share at a glance
+
+3
+00:00:13.792 --> 00:00:19.385
+Session info: input, output, cache and cost, plus context usage and cache hit rate
+
+4
+00:00:21.287 --> 00:00:27.859
+Remaining quota: Codex windows, DeepSeek balance, Kimi usage, OpenCode Go exhausted — all on one screen
+
+5
+00:00:35.315 --> 00:00:41.185
+Model availability: 2 available, 1 limited, 1 Error, 1 unprobed — 5 configured models
+
+6
+00:00:42.986 --> 00:00:47.712
+Balance: gateway credit, 38% of a monthly plan, and who is out of credit
+
+7
+00:00:49.466 --> 00:00:55.484
+History: HTTP 200, 500 and 429 with server errors — every probe is recorded
+
+8
+00:01:02.833 --> 00:01:08.556
+Model management: 3 new models to enable or ignore, plus multi-key rotation to spread rate limits
+
+9
+00:01:11.502 --> 00:01:14.751
+Know what you spend, what is left, and which models are healthy

@@ -1,0 +1,392 @@
+{
+  "name": "e06-pocket-cockpit",
+  "baseLanguage": "en-US",
+  "language": "en-US",
+  "target": {
+    "url": "http://127.0.0.1:30249/phone.html",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "locale": "en-US",
+    "browserLanguage": "en-US",
+    "browser": "chromium",
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 300,
+    "minStepMs": 1100,
+    "holdScale": 1.04,
+    "postStepMs": 300,
+    "typingDelayMs": 24
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.55
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "mode": "post",
+    "style": "minimal",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 4,
+      "minGapMs": 450
+    },
+    "metadata": {
+      "title": "Your agents, in your pocket · the full workbench on a phone",
+      "artist": "aiti-video-studio",
+      "comment": "pocket cockpit: phone-frame mobile layout, device pairing, scan-to-open panel (QR covered), remote tool authorization card"
+    }
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/site-env.mjs",
+        "args": [
+          "30249"
+        ],
+        "cwd": "${projectDir}",
+        "timeoutMs": 12000,
+        "ready": {
+          "url": "http://127.0.0.1:30249/phone.html",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-phone-frame",
+      "waitUntil": "domcontentloaded",
+      "narration": "The pocket cockpit: phone, desktop and agent sessions on one bridge.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "Pocket cockpit",
+        "title": "Your agents, in your pocket",
+        "body": "Mobile layout · Device pairing · Scan to open · Remote approval",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 3000
+      },
+      "expect": [
+        {
+          "kind": "idle",
+          "quietMs": 400,
+          "animations": false,
+          "timeoutMs": 15000
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "#phone",
+      "state": "visible",
+      "timeoutMs": 15000,
+      "id": "phone-iframe-visible",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "button[aria-label=\"App Center\"]",
+      "state": "visible",
+      "timeoutMs": 30000,
+      "id": "mobile-app-ready",
+      "shot": false
+    },
+    {
+      "action": "evaluate",
+      "id": "enable-safety-card",
+      "shot": false,
+      "fn": "(() => { try { localStorage.setItem('demo-show-session-card', '1'); } catch (e) {} return true; })()"
+    },
+    {
+      "action": "verify",
+      "id": "verify-mobile-home",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; return !!d.querySelector('textarea.chat-input-textarea') && !!d.querySelector('button[aria-label=\"应用中心\"], button[aria-label=\"App Center\"]'); })()"
+        }
+      ],
+      "narration": "Inside the phone frame is the full pi-web mobile layout: compact top toolbar, bottom composer.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "frame": "#phone",
+      "selector": "button[aria-label=\"App Center\"]",
+      "id": "open-mobile-app-center",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "input[placeholder*=\"Search apps\"]",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "mobile-app-center-open",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "frame": "#phone",
+      "selector": "input[placeholder*=\"Search apps\"]",
+      "text": "pair",
+      "delayMs": 55,
+      "id": "search-pairing",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "[data-app-card=\"widget:aiti-pair:pair\"]",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "pairing-card-visible",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-pairing-card",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const card = d.querySelector('[data-app-card=\"widget:aiti-pair:pair\"]'); return !!card && (card.innerText || '').includes(\"Device pairing\"); })()"
+        }
+      ],
+      "narration": "Search App Center for pairing and open Device pairing.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "frame": "#phone",
+      "selector": "[data-app-card=\"widget:aiti-pair:pair\"]",
+      "id": "open-pairing",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "pairing-panel-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-pairing-panel",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const x = p.innerText || ''; return x.includes(\"Device pairing\") && x.includes(\"zero server retention\"); })()"
+        }
+      ],
+      "narration": "Device pairing: phone, desktop and sessions exchange messages over one bridge.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] button[title=\"Device list\"]",
+      "id": "open-device-list",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-device-list",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const x = p.innerText || ''; return !!p.querySelector('.apair-side-mask') && x.includes('Pixel 9') && x.includes('zcode') && /工作台|Workbench/.test(x); })()"
+        }
+      ],
+      "narration": "3/4 online: Workbench, Pixel 9 and a zcode session share one list.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "evaluate",
+      "frame": "#phone",
+      "id": "close-device-drawer",
+      "shot": false,
+      "fn": "(() => { const m = document.querySelector('.apair-side-mask'); if (m) m.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()"
+    },
+    {
+      "action": "wait",
+      "ms": 350,
+      "id": "wait-drawer-close",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] button[title*=\"Open on phone\"]",
+      "id": "open-scan-panel",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"service-tunnels:mobile\"]",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "scan-panel-open",
+      "shot": false
+    },
+    {
+      "action": "evaluate",
+      "frame": "#phone",
+      "id": "cover-qr",
+      "shot": false,
+      "fn": "(() => { const p = document.querySelector('[data-ext-float-key=\"service-tunnels:mobile\"]'); if (!p) return false; const img = [...p.querySelectorAll('img')].find((i) => ((i.getAttribute('src') || '').startsWith('data:image'))); if (!img) return false; const r = img.getBoundingClientRect(); const old = document.getElementById('__e06_qr_cover'); if (old) old.remove(); const cover = document.createElement('div'); cover.id = '__e06_qr_cover'; cover.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;background:#0f172a;border-radius:16px;z-index:2147483647;display:flex;align-items:center;justify-content:center;color:#94a3b8;font:700 16px/1.2 system-ui,sans-serif;letter-spacing:.14em;border:1px solid rgba(148,163,184,.35);box-sizing:border-box;'; cover.textContent = \"QR\"; document.body.appendChild(cover); img.style.visibility = 'hidden'; return true; })()"
+    },
+    {
+      "action": "verify",
+      "id": "verify-scan-panel",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const p = d.querySelector('[data-ext-float-key=\"service-tunnels:mobile\"]'); if (!p) return false; const x = p.innerText || ''; return !!d.getElementById('__e06_qr_cover') && x.includes(\"Open on phone\") && x.includes(\"Scan to open pi-web on your phone\") && x.includes('?pair=1'); })()"
+        }
+      ],
+      "narration": "Open on phone: point a camera at the code and the workbench opens instantly.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "goto",
+      "frame": "#phone",
+      "url": "http://127.0.0.1:30249/?session=019d8a4c-cc3d-73ea-f560-7b8c9d0e1f2c",
+      "waitUntil": "domcontentloaded",
+      "id": "goto-safety-session",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 20000,
+      "id": "safety-composer-ready",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-safety-session",
+      "timeoutMs": 12000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; return /aiti-configs|safety net|settings\\.json/.test(t); })()"
+        }
+      ],
+      "narration": "Jump to the safety session: the workbench won't start, so the agent restores the default model — with your approval.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "type",
+      "frame": "#phone",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Restore the default model for me.",
+      "delayMs": 14,
+      "id": "type-approval-prompt",
+      "shot": false
+    },
+    {
+      "action": "press",
+      "frame": "#phone",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-approval-prompt",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "button:text-is(\"允许\")",
+      "state": "visible",
+      "timeoutMs": 12000,
+      "id": "auth-card-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-auth-card",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; return t.includes('Allow editing') && t.includes('settings.json'); })()"
+        }
+      ],
+      "narration": "A tool-authorization card lands on the phone, with path and description.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "frame": "#phone",
+      "selector": "button:text-is(\"允许\")",
+      "id": "approve-tool",
+      "checks": "off",
+      "narration": "Tap Allow — remote approval is done right from the phone.",
+      "playbackSpeed": 1.3,
+      "shot": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "id": "final-hold",
+      "narration": "Your pocket cockpit: watch sessions, approve tools, pair devices — anywhere.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "Pocket cockpit",
+        "title": "Your agents, in your pocket",
+        "body": "Mobile layout · Device pairing · Scan to open · Remote approval",
+        "placement": "top-left",
+        "motion": "fade-in",
+        "ms": 2400
+      }
+    }
+  ]
+}

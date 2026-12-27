@@ -1,0 +1,55 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=29
+END=8423
+title=打开 aiti 工作台：花在哪、还剩多少、谁还可用，一屏看明白。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=8423
+END=16809
+title=顶部一行：tokens、费用、上下文占比，一眼知道这次会话花了多少。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=16809
+END=25006
+title=会话信息面板：输入、输出、缓存与费用，上下文占用和缓存命中率一目了然。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=25006
+END=38747
+title=剩余额度：Codex 周窗口、DeepSeek 余额、Kimi 用量、OpenCode Go 已耗尽，一屏看完。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38747
+END=46085
+title=模型可用性：2 个可用、1 个限流、1 个异常、1 个未探测，共 5 个模型。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=46085
+END=53423
+title=余额页：网关余额、月度套餐 38%、哪家已用满，全都列出来。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=53423
+END=66675
+title=历史记录：200、500、429 与服务端错，每次探测都留痕可追溯。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=66675
+END=74972
+title=模型管理：发现 3 个新模型可逐项启用或忽略，多 Key 轮转分摊限流。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=74972
+END=79468
+title=花得明白、限额有数、模型可用性随时可查。

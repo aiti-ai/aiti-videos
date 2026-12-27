@@ -1,0 +1,378 @@
+{
+  "name": "e01-multi-agent-panel",
+  "baseLanguage": "en-US",
+  "language": "en-US",
+  "target": {
+    "url": "http://127.0.0.1:30247/",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "locale": "en-US",
+    "browserLanguage": "en-US",
+    "browser": "chromium",
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 300,
+    "minStepMs": 1100,
+    "holdScale": 1.04,
+    "postStepMs": 300,
+    "typingDelayMs": 24
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.55
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "mode": "post",
+    "style": "minimal",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 4,
+      "minGapMs": 450
+    },
+    "metadata": {
+      "title": "All agents, one panel · 20+ sources in one sidebar",
+      "artist": "aiti-video-studio",
+      "comment": "multi-agent panel: All Sessions source catalog, Agent manager backends, Custom Agents registry, Subagent fleet"
+    }
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/site-env.mjs",
+        "args": [
+          "30247"
+        ],
+        "cwd": "${projectDir}",
+        "timeoutMs": 12000,
+        "ready": {
+          "url": "http://127.0.0.1:30247/",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-workbench",
+      "waitUntil": "domcontentloaded",
+      "narration": "Open the aiti workbench: dozens of agents, one sidebar.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "All agents, one panel",
+        "title": "One panel, every agent",
+        "body": "Sources · sign-in & backends · Custom Agents · Subagent fleet",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 3000
+      },
+      "expect": [
+        {
+          "kind": "idle",
+          "quietMs": 400,
+          "animations": false,
+          "timeoutMs": 15000
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[aria-label=\"App Center\"]",
+      "state": "visible",
+      "timeoutMs": 30000,
+      "id": "workbench-ready",
+      "shot": false
+    },
+    {
+      "action": "evaluate",
+      "id": "page-hardening",
+      "shot": false,
+      "fn": "(() => { if (!document.getElementById('__e01_no_anim')) { const s = document.createElement('style'); s.id = '__e01_no_anim'; s.textContent = '*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } nextjs-portal { display: none !important; }'; (document.head || document.documentElement).appendChild(s); } try { for (const a of document.getAnimations()) { try { a.cancel(); } catch (e) {} } } catch (e) {} if (!window.__e01ToastHide) { window.__e01ToastHide = true; const hide = () => { for (const el of document.querySelectorAll('div')) { const cs = getComputedStyle(el); if (cs.position === 'fixed' && cs.backgroundColor.startsWith('rgba(22, 163, 74') && el.style.display !== 'none') el.style.display = 'none'; } }; let queued = false; const sched = () => { if (queued) return; queued = true; try { requestAnimationFrame(() => { queued = false; hide(); }); } catch (e) { queued = false; } }; hide(); try { new MutationObserver(sched).observe(document.documentElement, { subtree: true, childList: true, attributes: true }); } catch (e) {} } return true; })()"
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"App Center\"]",
+      "id": "open-app-center-1",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-app-card]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "app-center-cards-1",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-app-card=\"panel:session-manager:panel\"]",
+      "id": "open-all-sessions",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-sm-session-surface=\"panel\"]",
+      "state": "visible",
+      "timeoutMs": 12000,
+      "id": "all-sessions-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-all-sessions",
+      "timeoutMs": 10000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('[data-sm-session-surface=\"panel\"]'); if (!p || p.getBoundingClientRect().width <= 0) return false; const t = p.innerText || ''; return /All sessions/i.test(t) && t.includes('Total 24') && t.includes('Claude Code') && t.includes('Codex CLI') && t.includes('OpenCode') && t.includes('Kimi') && t.includes('ZCode') && /\\bLoad\\b/.test(t); })()"
+        }
+      ],
+      "narration": "All Sessions: 24 registered sessions plus a catalog of 20+ agent sources.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "highlight",
+      "selector": "[data-sm-session-surface=\"panel\"] span:has-text(\"Claude Code\")",
+      "ms": 3600,
+      "id": "hl-claude-code",
+      "narration": "Claude Code, Codex, Cursor, Kimi — load any source to bring its history in.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "[data-sm-session-surface=\"panel\"] button[title=\"Close\"]",
+      "id": "close-all-sessions",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-sm-session-surface=\"panel\"]",
+      "state": "hidden",
+      "timeoutMs": 6000,
+      "id": "all-sessions-closed",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"App Center\"]",
+      "id": "open-app-center-2",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-app-card]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "app-center-cards-2",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-app-card=\"action:aiti-agent-manager:aiti-agent-manager-panel\"]",
+      "id": "open-agent-manager",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".am-panel",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "agent-manager-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-agent-manager",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.am-panel'); if (!p || p.getBoundingClientRect().width <= 0) return false; const t = p.innerText || ''; return /Agent management/i.test(t) && t.includes('Sign-in & accounts') && t.includes('Backends'); })()"
+        }
+      ],
+      "narration": "Agent manager: unified sign-in and account profiles.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": ".am-panel button:text-is(\"Backends\")",
+      "id": "open-backends-tab",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-backends",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.am-panel'); if (!p) return false; const t = p.innerText || ''; return t.includes('ACP: claude-code') && t.includes('New pi subprocess') && t.includes('Qoder CLI') && t.includes('CodeBuddy Code') && /\\bCheck\\b/.test(t); })()"
+        }
+      ],
+      "narration": "From ACP to dedicated CLI drivers, every backend is listed and checkable.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": ".am-panel button[title=\"Close\"]",
+      "id": "close-agent-manager",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".am-panel",
+      "state": "hidden",
+      "timeoutMs": 5000,
+      "id": "agent-manager-closed",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"App Center\"]",
+      "id": "open-app-center-3",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-app-card]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "app-center-cards-3",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-app-card=\"action:aiti-custom-agent:aiti-custom-agent-panel\"]",
+      "id": "open-custom-agent",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"aiti-custom-agent:panel\"]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "custom-agent-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-custom-agent",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('[data-ext-float-key=\"aiti-custom-agent:panel\"]'); if (!p || p.getBoundingClientRect().width <= 0) return false; const t = p.innerText || ''; return t.includes('Custom Agents') && t.includes('Claude (docker)') && t.includes('Registered') && t.includes('Codex (GPU box)') && t.includes('Not registered') && t.includes('Aider (local)') && t.includes('Disabled'); })()"
+        }
+      ],
+      "narration": "Custom Agents: Claude in Docker, Codex on a GPU box — driver and args on one table.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "[data-ext-float-key=\"aiti-custom-agent:panel\"] button[title=\"Close\"]",
+      "id": "close-custom-agent",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-ext-float-key=\"aiti-custom-agent:panel\"]",
+      "state": "hidden",
+      "timeoutMs": 5000,
+      "id": "custom-agent-closed",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"App Center\"]",
+      "id": "open-app-center-4",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-app-card]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "app-center-cards-4",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-app-card=\"action:aiti-subagents:aiti-subagents\"]",
+      "id": "open-subagents",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-ext-item=\"aiti-subagents:fleet\"]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "subagents-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-subagents",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('[data-ext-item=\"aiti-subagents:fleet\"]'); if (!p || p.getBoundingClientRect().width <= 0) return false; const t = p.innerText || ''; return /Subagent fleet/i.test(t) && t.includes('code-reviewer') && t.includes('doc-writer'); })()"
+        }
+      ],
+      "narration": "Subagent fleet: right under the running session, code-reviewer and doc-writer at a glance.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "id": "final-hold",
+      "narration": "All agents, one panel — aggregated, governed, and delegated.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "All agents, one panel",
+        "title": "One panel, every agent",
+        "body": "Sources · sign-in & backends · Custom Agents · Subagent fleet",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 2400
+      }
+    }
+  ]
+}

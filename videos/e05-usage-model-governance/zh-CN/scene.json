@@ -1,0 +1,362 @@
+{
+  "name": "e05-usage-model-governance",
+  "baseLanguage": "zh-CN",
+  "language": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:30248/",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "locale": "zh-CN",
+    "browserLanguage": "zh-CN",
+    "browser": "chromium",
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 300,
+    "minStepMs": 1100,
+    "holdScale": 1.04,
+    "postStepMs": 300,
+    "typingDelayMs": 24
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.55
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "mode": "post",
+    "style": "minimal",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 4,
+      "minGapMs": 450
+    },
+    "metadata": {
+      "title": "用量、统计与模型治理 · 花在哪、还剩多少、谁还可用",
+      "artist": "aiti-video-studio",
+      "comment": "usage, stats and model governance: session info telemetry, remaining quota, model availability status/balance/history, model wizard new models and multi-key rotation"
+    }
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "site",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/site-env.mjs",
+        "args": [
+          "30248"
+        ],
+        "cwd": "${projectDir}",
+        "timeoutMs": 12000,
+        "ready": {
+          "url": "http://127.0.0.1:30248/",
+          "status": 200
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-workbench",
+      "waitUntil": "domcontentloaded",
+      "narration": "打开 aiti 工作台：花在哪、还剩多少、谁还可用，一屏看明白。",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "用量与模型治理",
+        "title": "花去哪了、还剩多少、谁还可用",
+        "body": "会话统计 · 剩余额度 · 模型可用性 · 模型管理",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 3000
+      },
+      "expect": [
+        {
+          "kind": "idle",
+          "quietMs": 400,
+          "animations": false,
+          "timeoutMs": 15000
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "button[aria-label=\"应用中心\"]",
+      "state": "visible",
+      "timeoutMs": 30000,
+      "id": "workbench-ready",
+      "shot": false
+    },
+    {
+      "action": "evaluate",
+      "id": "page-hardening",
+      "shot": false,
+      "fn": "(() => { if (!document.getElementById('__e05_no_anim')) { const s = document.createElement('style'); s.id = '__e05_no_anim'; s.textContent = '*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } nextjs-portal { display: none !important; }'; (document.head || document.documentElement).appendChild(s); } try { for (const a of document.getAnimations()) { try { a.cancel(); } catch (e) {} } } catch (e) {} if (!window.__e05ToastHide) { window.__e05ToastHide = true; const hide = () => { for (const el of document.querySelectorAll('div')) { const cs = getComputedStyle(el); if (cs.position === 'fixed' && cs.backgroundColor.startsWith('rgba(22, 163, 74') && el.style.display !== 'none') el.style.display = 'none'; } }; let queued = false; const sched = () => { if (queued) return; queued = true; try { requestAnimationFrame(() => { queued = false; hide(); }); } catch (e) { queued = false; } }; hide(); try { new MutationObserver(sched).observe(document.documentElement, { subtree: true, childList: true, attributes: true }); } catch (e) {} } return true; })()"
+    },
+    {
+      "action": "highlight",
+      "selector": "button[aria-label=\"会话信息\"]",
+      "ms": 2800,
+      "id": "hl-session-info",
+      "narration": "顶部一行：tokens、费用、上下文占比，一眼知道这次会话花了多少。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"会话信息\"]",
+      "id": "open-session-info",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".session-info-popover",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "session-info-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-session-info",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.session-info-popover'); if (!p || p.getBoundingClientRect().width <= 0) return false; const t = p.innerText || ''; return /Token/i.test(t) && /费用/.test(t) && /上下文/.test(t) && /缓存/.test(t); })()"
+        }
+      ],
+      "narration": "会话信息面板：输入、输出、缓存与费用，上下文占用和缓存命中率一目了然。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "scroll",
+      "selector": ".session-info-popover",
+      "dy": 520,
+      "id": "scroll-quotas",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-quotas",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.session-info-popover'); if (!p) return false; const t = p.innerText || ''; return t.includes('剩余额度') && t.includes('DeepSeek') && t.includes('Kimi Coding') && t.includes('OpenCode Go') && t.includes('OpenRouter') && t.includes('Z.AI') && t.includes('已耗尽'); })()"
+        }
+      ],
+      "narration": "剩余额度：Codex 周窗口、DeepSeek 余额、Kimi 用量、OpenCode Go 已耗尽，一屏看完。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Escape",
+      "id": "close-session-info",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".session-info-popover",
+      "state": "hidden",
+      "timeoutMs": 4000,
+      "id": "session-info-closed",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"应用中心\"]",
+      "id": "open-app-center-1",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-app-card]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "app-center-cards-1",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-app-card=\"panel:aiti-model-check:panel\"]",
+      "id": "open-model-check",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".right-panel-container",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "model-check-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-model-check",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.right-panel-container'); if (!p || p.getBoundingClientRect().width <= 0) return false; const t = p.innerText || ''; return t.includes('模型可用性') && t.includes('2 可用') && t.includes('1 限流') && t.includes('1 异常') && t.includes('5 个已配置'); })()"
+        }
+      ],
+      "narration": "模型可用性：2 个可用、1 个限流、1 个异常、1 个未探测，共 5 个模型。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": ".right-panel-container button:text-is(\"余额\")",
+      "id": "open-balance-tab",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-balance",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.right-panel-container'); if (!p) return false; const t = p.innerText || ''; return t.includes('66.66 CNY') && t.includes('38%') && /Out of credit/.test(t); })()"
+        }
+      ],
+      "narration": "余额页：网关余额、月度套餐 38%、哪家已用满，全都列出来。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": ".right-panel-container button:text-is(\"历史\")",
+      "id": "open-history-tab",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-history",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.right-panel-container'); if (!p) return false; const t = p.innerText || ''; return t.includes('HTTP 200') && t.includes('HTTP 500') && t.includes('HTTP 429') && /限流/.test(t); })()"
+        }
+      ],
+      "narration": "历史记录：200、500、429 与服务端错，每次探测都留痕可追溯。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": ".right-panel-container button[title=\"关闭\"]",
+      "id": "close-model-check",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".right-panel-container",
+      "state": "hidden",
+      "timeoutMs": 5000,
+      "id": "model-check-closed",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-label=\"应用中心\"]",
+      "id": "open-app-center-2",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-app-card]",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "app-center-cards-2",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "selector": "[data-app-card=\"widget:aiti-model-wizard:aiti-model-wizard-open\"]",
+      "id": "open-model-wizard",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".amw-shell",
+      "state": "visible",
+      "timeoutMs": 10000,
+      "id": "model-wizard-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-model-wizard",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('.amw-shell'); if (!p || p.getBoundingClientRect().width <= 0) return false; const t = p.innerText || ''; return t.includes('模型管理') && t.includes('demo-large-v2') && t.includes('demo-vision') && t.includes('demo-lite-mini') && /多 ?Key|轮转/i.test(t); })()"
+        }
+      ],
+      "narration": "模型管理：发现 3 个新模型可逐项启用或忽略，多 Key 轮转分摊限流。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "click",
+      "selector": ".amw-shell button[aria-label=\"关闭\"]",
+      "id": "close-model-wizard",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".amw-shell",
+      "state": "hidden",
+      "timeoutMs": 6000,
+      "id": "model-wizard-closed",
+      "shot": false
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "id": "final-hold",
+      "narration": "花得明白、限额有数、模型可用性随时可查。",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "用量与模型治理",
+        "title": "花去哪了、还剩多少、谁还可用",
+        "body": "会话统计 · 剩余额度 · 模型可用性 · 模型管理",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 2400
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>aiti · pocket cockpit</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Noto Sans CJK SC", "Noto Sans", system-ui, -apple-system, sans-serif;
+    color: #e5e7eb;
+    background:
+      radial-gradient(760px 620px at 74% 46%, rgba(56, 189, 248, 0.20), transparent 62%),
+      radial-gradient(620px 520px at 16% 88%, rgba(45, 212, 191, 0.13), transparent 62%),
+      linear-gradient(135deg, #060a12 0%, #0a1322 55%, #09101c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 86px;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(148,163,184,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 60% 50%, #000 20%, transparent 78%);
+    pointer-events: none;
+  }
+  .copy { width: 580px; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; color: #7dd3fc; font-weight: 700; }
+  h1 { margin: 0; font-size: 62px; line-height: 1.06; letter-spacing: -0.025em; color: #f8fafc; }
+  .lead { margin: 4px 0 0; font-size: 20px; line-height: 1.65; color: #cbd5e1; max-width: 480px; }
+  .features { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; width: 520px; }
+  .feature { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(148,163,184,0.18); background: rgba(15, 23, 42, 0.58); }
+  .dot { width: 9px; height: 9px; margin-top: 7px; border-radius: 50%; flex: 0 0 auto; background: linear-gradient(135deg, #38bdf8, #22d3ee); box-shadow: 0 0 16px rgba(56,189,248,0.75); }
+  .feature b { display: block; font-size: 14px; color: #f1f5f9; letter-spacing: 0.01em; }
+  .feature span { display: block; margin-top: 1px; font-size: 12.5px; color: #94a3b8; line-height: 1.5; }
+  .phone-wrap { position: relative; width: 420px; height: 720px; display: flex; align-items: center; justify-content: center; z-index: 1; }
+  .phone-wrap::before {
+    content: ""; position: absolute; width: 340px; height: 600px; border-radius: 64px;
+    background: radial-gradient(closest-side, rgba(56,189,248,0.24), transparent);
+    filter: blur(18px);
+  }
+  .phone {
+    position: relative;
+    padding: 10px;
+    border-radius: 42px;
+    background: linear-gradient(165deg, #1f2937, #0b1120 62%, #111827);
+    border: 1px solid rgba(148,163,184,0.32);
+    box-shadow: 0 34px 80px rgba(0,0,0,0.62), 0 0 0 1px rgba(2,6,23,0.8), inset 0 0 0 2px rgba(255,255,255,0.04);
+  }
+  .phone::before {
+    content: ""; position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+    width: 92px; height: 24px; border-radius: 14px; background: #05080f; z-index: 3;
+  }
+  .screen { width: 280.8px; height: 607.68px; border-radius: 32px; overflow: hidden; position: relative; background: #fff; }
+  #phone { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; display: block; transform: scale(0.72); transform-origin: top left; background: #fff; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="eyebrow">aiti · pocket cockpit</div>
+    <h1>Your agents,<br>in your pocket</h1>
+    <p class="lead">Phone, desktop and agent sessions — connected over one bridge.</p>
+    <div class="features">
+      <div class="feature"><span class="dot"></span><div><b>Mobile layout</b><span>A compact top toolbar and bottom composer, panels open on demand</span></div></div>
+      <div class="feature"><span class="dot"></span><div><b>Device pairing</b><span>Workbench, phone and agent sessions online together — zero server retention</span></div></div>
+      <div class="feature"><span class="dot"></span><div><b>Scan to open</b><span>Point your phone camera at the pairing code to open your workbench</span></div></div>
+      <div class="feature"><span class="dot"></span><div><b>Remote approval</b><span>A tool-authorization card shows path and diff — tap Allow to continue</span></div></div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen"><iframe id="phone" src="/" title="pi-web mobile"></iframe></div>
+    </div>
+  </div>
+<script>
+  (function () {
+    var frame = document.getElementById("phone");
+    function harden() {
+      try {
+        var d = frame.contentDocument;
+        if (!d || !d.documentElement) return;
+        if (!d.getElementById("__e06_no_anim")) {
+          var s = d.createElement("style");
+          s.id = "__e06_no_anim";
+          s.textContent = "*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } nextjs-portal { display: none !important; }";
+          (d.head || d.documentElement).appendChild(s);
+        }
+        try { for (var i = 0; i < d.getAnimations().length; i++) d.getAnimations()[i].cancel(); } catch (e) {}
+        if (!d.__e06ToastHide) {
+          d.__e06ToastHide = true;
+          var hide = function () {
+            var els = d.querySelectorAll("div");
+            for (var j = 0; j < els.length; j++) {
+              var el = els[j], cs = d.defaultView.getComputedStyle(el);
+              if (cs.position === "fixed" && cs.backgroundColor.indexOf("rgba(22, 163, 74") === 0 && el.style.display !== "none") el.style.display = "none";
+            }
+          };
+          var queued = false;
+          var schedule = function () {
+            if (queued) return;
+            queued = true;
+            try { d.defaultView.requestAnimationFrame(function () { queued = false; hide(); }); } catch (e) { queued = false; }
+          };
+          hide();
+          try { new d.defaultView.MutationObserver(schedule).observe(d.documentElement, { subtree: true, childList: true, attributes: true }); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+    frame.addEventListener("load", function () { setTimeout(harden, 60); });
+    setTimeout(harden, 600);
+  })();
+</script>
+</body>
+</html>

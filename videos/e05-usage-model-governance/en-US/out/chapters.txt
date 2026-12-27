@@ -1,0 +1,55 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=198
+END=7056
+title=Open the aiti workbench: what you spend, what is left, and w
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=7056
+END=13792
+title=The top row: tokens, cost and context share at a glance.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=13792
+END=21287
+title=Session info: input, output, cache and cost, plus context us
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=21287
+END=35315
+title=Remaining quota: Codex windows, DeepSeek balance, Kimi usage
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=35315
+END=42986
+title=Model availability: 2 available, 1 limited, 1 Error, 1 unpro
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=42986
+END=49466
+title=Balance: gateway credit, 38% of a monthly plan, and who is o
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=49466
+END=62833
+title=History: HTTP 200, 500 and 429 with server errors — every pr
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=62833
+END=71502
+title=Model management: 3 new models to enable or ignore, plus mul
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=71502
+END=75357
+title=Know what you spend, what is left, and which models are heal

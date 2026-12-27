@@ -1,0 +1,37 @@
+{
+  "slug": "e06-pocket-cockpit",
+  "order": 28,
+  "publishedAt": "2026-12-27",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "mobile",
+    "pairing",
+    "service-tunnels",
+    "remote-approval",
+    "pocket",
+    "video-studio"
+  ],
+  "titles": {
+    "zh-CN": "口袋里的驾驶舱：手机上的完整工作台",
+    "en-US": "Your agents, in your pocket: the full workbench on a phone"
+  },
+  "summaries": {
+    "zh-CN": "在 1280×720 画布的手机框里跑完整 pi-web 移动布局：精简顶部工具条、底部输入框、应用中心即开即用；设备互连面板列出工作台、Pixel 9 与 zcode 会话（3/4 在线、消息零服务端留存）；手机扫码接入弹出扫码面板（二维码以不透明色块遮挡）与复制/下载按钮；最后在安全会话里触发真实工具授权卡（修改 settings.json 的路径与说明），在手机视角点「允许」完成远程批准动作。",
+    "en-US": "A full pi-web mobile layout inside a phone frame on a 1280×720 canvas: compact top toolbar, bottom composer and an on-demand App Center. Device pairing lists the Workbench, a Pixel 9 and a zcode session (3/4 online, zero server retention); Open on phone shows the scan panel (QR covered by an opaque tile) with copy/download actions; finally a real tool-authorization card in the safety session (path + description for editing settings.json) is shown on the phone view and approved with Allow."
+  },
+  "durationMs": {
+    "zh-CN": 74867,
+    "en-US": 73300
+  },
+  "subtitleMode": "burned",
+  "demo": {
+    "url": "https://demo.aiti.pw/",
+    "label": {
+      "zh-CN": "在线体验演示站",
+      "en-US": "Try the live demo"
+    }
+  }
+}

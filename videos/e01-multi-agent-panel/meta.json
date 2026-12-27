@@ -1,0 +1,37 @@
+{
+  "slug": "e01-multi-agent-panel",
+  "order": 15,
+  "publishedAt": "2026-12-27",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "multi-agent",
+    "session-manager",
+    "agents",
+    "subagents",
+    "agent-manager",
+    "video-studio"
+  ],
+  "titles": {
+    "zh-CN": "多 Agent，一个面板：20+ 来源的会话汇进一个侧栏",
+    "en-US": "All agents, one panel: 20+ sources in one sidebar"
+  },
+  "summaries": {
+    "zh-CN": "全部会话弹窗把 24 个已注册会话与 20 多家 Agent 来源目录放在一起（Claude Code 发现 77、Qoder 26、Codex CLI 29、OpenCode 101、Kimi 2343、ZCode 523……），标签与搜索按需筛选；Agent 管理统一登录态与 Backends 清单（ACP、pi 子进程、各家 CLI 驱动）；自定义 Agent 注册 Docker / SSH / 本地后端；子代理舰队在会话下方实时列出 code-reviewer 与 doc-writer。",
+    "en-US": "The All sessions dialog brings 24 registered sessions together with a catalog of 20+ agent sources (Claude Code 77, Qoder 26, Codex CLI 29, OpenCode 101, Kimi 2343, ZCode 523 …), filterable by tags and search; Agent manager unifies sign-in state and the Backends list (ACP, pi subprocess, dedicated CLI drivers); Custom Agents registers Docker / SSH / local backends; the Subagent fleet lists code-reviewer and doc-writer right under the running session."
+  },
+  "durationMs": {
+    "zh-CN": 69500,
+    "en-US": 67533
+  },
+  "subtitleMode": "burned",
+  "demo": {
+    "url": "https://demo.aiti.pw/",
+    "label": {
+      "zh-CN": "在线体验演示站",
+      "en-US": "Try the live demo"
+    }
+  }
+}
