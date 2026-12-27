@@ -1,0 +1,127 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=39
+END=8493
+title=Open the aiti workbench: start with the composer and message
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=8493
+END=11704
+title=Send one real message.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=11704
+END=15383
+title=The model replies — the session is ready.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=15383
+END=21771
+title=Type half a draft and pause: it is safe.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=21771
+END=26703
+title=Reload the page — the draft is back.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=26703
+END=32316
+title=Slash opens the command menu.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=32316
+END=38610
+title=At-sign references workspace files.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=38610
+END=42895
+title=Pause, and a grey continuation appears.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=42895
+END=48030
+title=Tab accepts the local two-level completion.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=48030
+END=52846
+title=Typing commands: type “model”.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=52846
+END=57369
+title=Click once to open the picker in place.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=57369
+END=60763
+title=Now ask for a short code sample.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60763
+END=64728
+title=A sentence and a code block come back.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=64728
+END=70434
+title=Paragraphs are clickable: copy, quote, fill, new session.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=70434
+END=75068
+title=Quote sends it back with markers.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=75068
+END=80863
+title=Code lines are clickable too — highlighted, copied, and quot
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=80863
+END=84661
+title=Quote one line straight back to the composer.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=84661
+END=89608
+title=Run a 20-second command to test the queue.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=89608
+END=96717
+title=While the AI is busy, Enter queues the idea.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=96717
+END=101379
+title=Two follow-ups queued: reorder, retrieve, steer or delete.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=101379
+END=105323
+title=Drafts safe, queue controllable, messages clickable.

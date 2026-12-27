@@ -1,0 +1,91 @@
+;FFMETADATA1
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=77
+END=7153
+title=Open the aiti workbench: nearly a hundred extension apps liv
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=7153
+END=13899
+title=Open the App Center — categories with live counts.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=13899
+END=17417
+title=Filter by Models & AI.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=17417
+END=23275
+title=Models, usage and prompts, all on one screen.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=23275
+END=28499
+title=Search “ports” to find Service ports.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=28499
+END=36788
+title=It docks on the right, listing local ports and processes liv
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=36788
+END=43516
+title=Switch it to a floating window: drag, resize, and corner sho
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=43516
+END=48165
+title=Fullscreen, dock position, extension manager, and the AI hel
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=48165
+END=54167
+title=Click the AI helper: it opens a skill library in the current
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=54167
+END=60658
+title=Skills grouped by extension, available as a dialog or in the
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60658
+END=65164
+title=Now the wrench: straight into the extension manager.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=65164
+END=70848
+title=Eighty-seven extensions in one place — enable, reload, capab
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=70848
+END=74482
+title=Search “video” for Video Studio.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=74482
+END=79722
+title=Version, protocol and dependencies at a glance; the online r
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=79722
+END=84158
+title=Nearly a hundred apps, one panel — a pluggable extension pla

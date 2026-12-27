@@ -94,6 +94,8 @@ python3 -m http.server 8080 -d dist   # 本地预览 http://127.0.0.1:8080/
 | `forbidden-city-3d` | 纯 `surface: "film"` 场景（AI 快速程序化建模的 Three.js 紫禁城模型，无录制页面） | 无需 `setup.launch` / scripts trust —— film runner 自己提供工程服务（无凭据，TTS 需外网） |
 | `forbidden-city-snow` | 纯 `surface: "film"` 场景（紫禁城程序化模型的雪景版本，无录制页面） | 无需 `setup.launch` / scripts trust —— film runner 自己提供工程服务（无凭据，TTS 需外网） |
 | `e00-overview` | 隔离 pi-web 容器 `:30244` + 干净 demo 工作区 | `env-prepare.mjs --profile e00 --phase pre` + 声明式 Docker 服务（`:30244`） |
+| `e03-input-and-messages` | 隔离 pi-web 容器 `:30245` + 干净演示工作区 | `env-prepare.mjs --profile e03 --phase pre` + 声明式 Docker 服务（`:30245`）；模型配置从 `~/.pi/agent/models.json` 只复制所选 provider |
+| `e04-extension-ecosystem` | aiti-demos 静态导出（本地环回 `:30246`） | `setup.launch` 运行 `scripts/site-env.mjs`（默认 `~/workspace/aiti-demos/out`，可用 `AITI_DEMOS_OUT` 覆盖） |
 | `e02-gomoku` | 隔离 pi-web `:30141` + 真实 Vite 五子棋 demo `:5173` + 内置 demo | `env-prepare.mjs` pre + Docker（`:30141`/`:5173`）+ post（首次释放 demo/npm 依赖） |
 | `e07-pi-web-bridge` | 隔离 pi-web `:30243` + 共享 agent 目录的 Web 终端容器 `:7681` | `env-prepare.mjs --profile e07 --phase pre` + 声明式双 Docker 服务（link 互访） |
 | `e08-desktop-clean-machine` | 干净 Ubuntu 24.04/Xvfb 桌面采集 + 媒体场景 | `setup.launch` 启动媒体服务；采集源脚本在 `shared/source/` |

@@ -1,0 +1,59 @@
+1
+00:00:00,077 --> 00:00:04,231
+Open the aiti workbench: nearly a hundred extension apps live in the App Center
+
+2
+00:00:07,153 --> 00:00:09,848
+Open the App Center — categories with live counts
+
+3
+00:00:13,899 --> 00:00:15,727
+Filter by Models & AI
+
+4
+00:00:17,417 --> 00:00:20,408
+Models, usage and prompts, all on one screen
+
+5
+00:00:23,275 --> 00:00:25,564
+Search “ports” to find Service ports
+
+6
+00:00:28,499 --> 00:00:31,730
+It docks on the right, listing local ports and processes live
+
+7
+00:00:36,788 --> 00:00:40,702
+Switch it to a floating window: drag, resize, and corner shortcuts
+
+8
+00:00:43,516 --> 00:00:47,559
+Fullscreen, dock position, extension manager, and the AI helper
+
+9
+00:00:48,165 --> 00:00:52,430
+Click the AI helper: it opens a skill library in the current extension's context
+
+10
+00:00:54,167 --> 00:00:57,841
+Skills grouped by extension, available as a dialog or in the sidebar
+
+11
+00:01:00,658 --> 00:01:03,482
+Now the wrench: straight into the extension manager
+
+12
+00:01:05,164 --> 00:01:10,093
+Eighty-seven extensions in one place — enable, reload, capabilities and conflicts
+
+13
+00:01:10,848 --> 00:01:12,768
+Search “video” for Video Studio
+
+14
+00:01:14,482 --> 00:01:18,968
+Version, protocol and dependencies at a glance; the online registry installs more
+
+15
+00:01:19,722 --> 00:01:23,433
+Nearly a hundred apps, one panel — a pluggable extension platform

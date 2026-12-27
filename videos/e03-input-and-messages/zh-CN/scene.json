@@ -1,0 +1,671 @@
+{
+  "name": "e03-input-and-messages",
+  "baseLanguage": "zh-CN",
+  "language": "zh-CN",
+  "target": {
+    "url": "http://127.0.0.1:30245/",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "locale": "zh-CN",
+    "browserLanguage": "zh-CN",
+    "browser": "chromium",
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 300,
+    "minStepMs": 1100,
+    "holdScale": 1.04,
+    "postStepMs": 300,
+    "typingDelayMs": 24
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.55
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "lang": "zh-CN"
+  },
+  "subtitle": {
+    "mode": "post",
+    "style": "minimal",
+    "lang": "zh-CN",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 4,
+      "minGapMs": 450
+    },
+    "metadata": {
+      "title": "输入与消息工作流 · 草稿不丢、排队可控、消息可点",
+      "artist": "aiti-video-studio",
+      "comment": "input & message workflow: draft persistence, slash/@ menus, local ghost completion, input commands, msg-smart quote, queue panel"
+    }
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "e03",
+          "--phase",
+          "pre"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      },
+      {
+        "name": "e03-piweb",
+        "type": "docker",
+        "image": "aitiai/pi-web:v0.25.0-aiti.1-core",
+        "init": true,
+        "volumes": [
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e03-input-and-messages/agent",
+            "container": "/opt/aiti/agent"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e03-input-and-messages/data",
+            "container": "/opt/aiti/data"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e03-input-and-messages/workspace",
+            "container": "/tmp/e03-demo-workspace"
+          }
+        ],
+        "env": {
+          "PI_WEB_NO_OPEN": "1",
+          "PI_WEB_SKIP_VERSION_CHECK": "1",
+          "AITI_BASE_URL": "http://127.0.0.1:30245"
+        },
+        "ports": [
+          "127.0.0.1:30245:30141"
+        ],
+        "ready": {
+          "url": "http://127.0.0.1:30245/",
+          "status": 200
+        },
+        "timeoutMs": 120000
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-workbench",
+      "waitUntil": "domcontentloaded",
+      "narration": "打开 aiti 工作台：先看输入框和消息区。",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "输入与消息",
+        "title": "打字、队列、引用，一条工作流",
+        "body": "草稿不丢 · 两级补全 · 输入即命令 · 队列面板 · 消息可点",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 3000
+      },
+      "expect": [
+        {
+          "kind": "idle",
+          "quietMs": 400,
+          "animations": false,
+          "timeoutMs": 15000
+        }
+      ]
+    },
+    {
+      "action": "evaluate",
+      "id": "new-session-target",
+      "shot": false,
+      "fn": "(() => { sessionStorage.setItem('pi-web:tab-open-session', JSON.stringify({ kind: 'new', cwd: '/tmp/e03-demo-workspace' })); return true; })()"
+    },
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-new-session",
+      "waitUntil": "domcontentloaded",
+      "shot": false,
+      "expect": [
+        {
+          "kind": "idle",
+          "quietMs": 400,
+          "animations": false,
+          "timeoutMs": 20000
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 25000,
+      "id": "composer-ready",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "model-ready",
+      "timeoutMs": 45000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const t = document.body.innerText; return /DeepSeek/.test(t) && !/没有模型|没有可用模型|No model|No models/.test(t); })()"
+        }
+      ]
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "请记录今天的输入流程演示：草稿不丢、输入即命令。只回复：已记录。",
+      "delayMs": 16,
+      "id": "type-first-prompt",
+      "narration": "先发一条真实消息。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-first-prompt",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "first-reply-ready",
+      "timeoutMs": 120000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const msgs = document.querySelectorAll('[data-chat-msg-role=\"assistant\"]'); return msgs.length >= 1 && !(!!document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]') && document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]').getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "模型马上回复，会话就绪。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "把发布说明改成中英双语，并补上回滚步骤",
+      "delayMs": 20,
+      "id": "type-draft",
+      "narration": "写一半先停住——草稿不会丢。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "wait",
+      "ms": 700,
+      "id": "wait-draft-save",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "reload",
+      "id": "reload-page",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 25000,
+      "id": "composer-after-reload",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "draft-restored",
+      "timeoutMs": 20000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); return !!ta && ta.value.includes(\"回滚步骤\"); })()"
+        }
+      ],
+      "narration": "刷新页面，草稿原样回来。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-draft",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "/",
+      "delayMs": 40,
+      "id": "type-slash",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "slash-menu-open",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('#aiti-suggest-popup'); return !!p && p.getBoundingClientRect().width > 0 && /Commands/.test(p.innerText || ''); })()"
+        }
+      ],
+      "narration": "斜杠调出命令菜单。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Escape",
+      "id": "close-slash-menu",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-slash",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "@",
+      "delayMs": 40,
+      "id": "type-at",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "at-menu-open",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const o = document.querySelector('[data-input-overlay=\"1\"]'); return !!o && o.getBoundingClientRect().width > 0 && /notes\\.md/.test(o.innerText || '') && /src\\/main\\.js/.test(o.innerText || ''); })()"
+        }
+      ],
+      "narration": "at 引用工作区文件。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Escape",
+      "id": "close-at-menu",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-at",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "请记录今天的输入流程演示",
+      "delayMs": 25,
+      "id": "type-ghost-prefix",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "ghost-visible",
+      "timeoutMs": 12000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const g = document.querySelector('[data-complete-ghost=\"1\"]'); return !!g && g.getBoundingClientRect().width > 0 && ((g.innerText || g.textContent || '').trim().length > 2); })()"
+        }
+      ],
+      "narration": "停一下，灰色续写自己出现。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "id": "accept-ghost",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "ghost-accepted",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); const v = ta ? ta.value : ''; return v.startsWith(\"请记录今天的输入流程演示\") && v.length > 17; })()"
+        }
+      ],
+      "narration": "Tab 接受本地两级补全。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-ghost",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "模型",
+      "delayMs": 60,
+      "id": "type-command",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "command-suggestions",
+      "timeoutMs": 10000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('#aiti-suggest-popup'); return !!p && p.getBoundingClientRect().width > 0 && /Suggestions/.test(p.innerText || '') && (p.innerText || '').includes(\"选择模型\"); })()"
+        }
+      ],
+      "narration": "输入即命令：打「模型」。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickSuggestion",
+      "args": {
+        "label": "选择模型"
+      },
+      "id": "pick-model-command",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".model-selector",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "model-picker-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "model-picker-visible",
+      "timeoutMs": 5000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const m = document.querySelector('.model-selector'); return !!m && m.getBoundingClientRect().width > 0; })()"
+        }
+      ],
+      "narration": "点一下原地打开选择器。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Escape",
+      "id": "close-model-picker",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-command",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "先写一句用途说明，再用三行 JavaScript 写一个 debounce 函数，用三个反引号 js 代码块包裹。",
+      "delayMs": 10,
+      "id": "type-code-prompt",
+      "narration": "再让它写段代码。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-code-prompt",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "code-reply-ready",
+      "timeoutMs": 120000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const pre = [...document.querySelectorAll('pre')].find(p => /debounce/i.test(p.innerText || '')); return !!pre && pre.getBoundingClientRect().width > 0 && !(!!document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]') && document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]').getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "回复到了：说明加代码块。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickLastParagraph",
+      "id": "click-paragraph",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "paragraph-popover",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { return [...document.querySelectorAll('[data-msg-smart-key=\"Q\"]')].some(el => el.getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "段落能点：复制、引用、填充、开新会话。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickMsgSmartKey",
+      "args": {
+        "key": "Q"
+      },
+      "id": "quote-paragraph",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "paragraph-quoted",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); return !!ta && ta.value.trim().startsWith('>') && ta.value.trim().length > 3; })()"
+        }
+      ],
+      "narration": "点引用，带标记回到输入框。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-quote",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "showCodeActions",
+      "id": "show-code-actions",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "code-actions-open",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { return [...document.querySelectorAll('[data-msg-smart-key=\"Q\"]')].some(el => el.getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "代码行也能点：高亮复制，展开还能只引用这一行。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickMsgSmartKey",
+      "args": {
+        "key": "Q"
+      },
+      "id": "quote-code-line",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "code-line-quoted",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); const v = ta ? ta.value.trim() : ''; return v.startsWith('>') && /debounce/i.test(v); })()"
+        }
+      ],
+      "narration": "引用一行，直接回输入框。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-code-quote",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "请用 bash 运行 sleep 20，完成后只回复 done。",
+      "delayMs": 12,
+      "id": "type-long-prompt",
+      "narration": "让它跑 20 秒命令，试排队。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-long-prompt",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "agent-running",
+      "timeoutMs": 30000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const b = document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]'); return !!b && b.getBoundingClientRect().width > 0; })()"
+        }
+      ]
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "补充一：把结果写进 README",
+      "delayMs": 14,
+      "id": "type-followup-1",
+      "checks": "off",
+      "narration": "AI 忙时回车，想法进队列。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "queue-followup-1",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "补充二：顺便检查测试",
+      "delayMs": 14,
+      "id": "type-followup-2",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "queue-followup-2",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "queue-panel",
+      "timeoutMs": 12000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const t = document.body.innerText; return t.includes(\"补充一：把结果写进 README\") && t.includes(\"补充二：顺便检查测试\") && /已排队|Queued/.test(t); })()"
+        }
+      ],
+      "narration": "两条待发，可排序、取回、插队或删除。",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "id": "final-hold",
+      "narration": "输入不丢、排队可控、消息可点。",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "输入与消息",
+        "title": "打字、队列、引用，一条工作流",
+        "body": "草稿不丢 · 两级补全 · 输入即命令 · 队列面板 · 消息可点",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 2600
+      }
+    }
+  ]
+}

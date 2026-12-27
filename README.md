@@ -94,6 +94,8 @@ Each video's environment notes and scripts live under `videos/<slug>/shared/` an
 | `forbidden-city-3d` | Pure `surface: "film"` scene (fast AI procedural Three.js Forbidden City model; no capture page) | No `setup.launch` / script trust needed — the film runner serves the project itself (no credentials; TTS needs network) |
 | `forbidden-city-snow` | Pure `surface: "film"` scene (snow-covered evolution of the procedural Three.js Forbidden City model; no capture page) | No `setup.launch` / script trust needed — the film runner serves the project itself (no credentials; TTS needs network) |
 | `e00-overview` | Isolated pi-web container `:30244` + clean demo workspace | `env-prepare.mjs --profile e00 --phase pre` + declarative Docker service (`:30244`) |
+| `e03-input-and-messages` | Isolated pi-web container `:30245` + clean demo workspace | `env-prepare.mjs --profile e03 --phase pre` + declarative Docker service (`:30245`); model copy from `~/.pi/agent/models.json` |
+| `e04-extension-ecosystem` | aiti-demos static export served on loopback `:30246` | `setup.launch` runs `scripts/site-env.mjs` (default `~/workspace/aiti-demos/out`, `AITI_DEMOS_OUT` override) |
 | `e02-gomoku` | Isolated pi-web `:30141` + real Vite gomoku demo `:5173` + built-in demos | `env-prepare.mjs` pre + Docker (`:30141`/`:5173`) + post (releases demos/npm deps once) |
 | `e07-pi-web-bridge` | Isolated pi-web `:30243` + web terminal container `:7681` sharing the agent dir | `env-prepare.mjs --profile e07 --phase pre` + two declarative Docker services (linked) |
 | `e08-desktop-clean-machine` | Clean Ubuntu 24.04/Xvfb desktop capture + media harness | `setup.launch` runs the media harness; capture source scripts live under `shared/source/` |

@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.039 --> 00:00:03.510
+Open the aiti workbench: start with the composer and message area
+
+2
+00:00:08.493 --> 00:00:10.117
+Send one real message
+
+3
+00:00:11.704 --> 00:00:13.994
+The model replies — the session is ready
+
+4
+00:00:15.383 --> 00:00:17.820
+Type half a draft and pause: it is safe
+
+5
+00:00:21.771 --> 00:00:23.986
+Reload the page — the draft is back
+
+6
+00:00:26.703 --> 00:00:28.494
+Slash opens the command menu
+
+7
+00:00:32.316 --> 00:00:34.365
+At-sign references workspace files
+
+8
+00:00:38.610 --> 00:00:41.269
+Pause, and a grey continuation appears
+
+9
+00:00:42.895 --> 00:00:45.313
+Tab accepts the local two-level completion
+
+10
+00:00:48.030 --> 00:00:50.135
+Typing commands: type “model”
+
+11
+00:00:52.846 --> 00:00:54.674
+Click once to open the picker in place
+
+12
+00:00:57.369 --> 00:00:59.160
+Now ask for a short code sample
+
+13
+00:01:00.763 --> 00:01:03.144
+A sentence and a code block come back
+
+14
+00:01:04.728 --> 00:01:08.734
+Paragraphs are clickable: copy, quote, fill, new session
+
+15
+00:01:10.434 --> 00:01:12.096
+Quote sends it back with markers
+
+16
+00:01:15.068 --> 00:01:19.167
+Code lines are clickable too — highlighted, copied, and quotable line by line
+
+17
+00:01:20.863 --> 00:01:23.042
+Quote one line straight back to the composer
+
+18
+00:01:24.661 --> 00:01:26.877
+Run a 20-second command to test the queue
+
+19
+00:01:29.608 --> 00:01:32.414
+While the AI is busy, Enter queues the idea
+
+20
+00:01:36.717 --> 00:01:40.760
+Two follow-ups queued: reorder, retrieve, steer or delete
+
+21
+00:01:41.379 --> 00:01:44.536
+Drafts safe, queue controllable, messages clickable

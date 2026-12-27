@@ -1,0 +1,671 @@
+{
+  "name": "e03-input-and-messages",
+  "baseLanguage": "en-US",
+  "language": "en-US",
+  "target": {
+    "url": "http://127.0.0.1:30245/",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1
+    },
+    "locale": "en-US",
+    "browserLanguage": "en-US",
+    "browser": "chromium",
+    "headless": true
+  },
+  "capture": {
+    "mode": "jpeg-stitch",
+    "fps": 30,
+    "quality": 85,
+    "followPopup": false
+  },
+  "pacing": {
+    "preStepMs": 200,
+    "settleMs": 300,
+    "minStepMs": 1100,
+    "holdScale": 1.04,
+    "postStepMs": 300,
+    "typingDelayMs": 24
+  },
+  "cursor": {
+    "mode": "continuous",
+    "color": "#3b82f6",
+    "radius": 20,
+    "pulse": true,
+    "clickRipple": true,
+    "opacity": 0.55
+  },
+  "tts": {
+    "engine": "edge",
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en-US"
+  },
+  "subtitle": {
+    "mode": "post",
+    "style": "minimal",
+    "lang": "en-US",
+    "fontName": "Noto Sans CJK SC",
+    "fontSize": 20,
+    "stripTrailingPeriod": true
+  },
+  "output": {
+    "format": "mp4",
+    "crf": 20,
+    "preset": "medium",
+    "chapters": true,
+    "embedSubtitles": false,
+    "speedRamp": {
+      "gapSpeed": 4,
+      "minGapMs": 450
+    },
+    "metadata": {
+      "title": "Input & message workflow · type, queue, read",
+      "artist": "aiti-video-studio",
+      "comment": "input & message workflow: draft persistence, slash/@ menus, local ghost completion, input commands, msg-smart quote, queue panel"
+    }
+  },
+  "setup": {
+    "cleanup": "default",
+    "launch": [
+      {
+        "name": "prepare",
+        "type": "node",
+        "request": "launch",
+        "program": "scripts/env-prepare.mjs",
+        "args": [
+          "--profile",
+          "e03",
+          "--phase",
+          "pre"
+        ],
+        "cwd": "${projectDir}",
+        "wait": true,
+        "timeoutMs": 120000
+      },
+      {
+        "name": "e03-piweb",
+        "type": "docker",
+        "image": "aitiai/pi-web:v0.25.0-aiti.1-core",
+        "init": true,
+        "volumes": [
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e03-input-and-messages/agent",
+            "container": "/opt/aiti/agent"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e03-input-and-messages/data",
+            "container": "/opt/aiti/data"
+          },
+          {
+            "host": "${env:HOME}/.cache/aiti-videos/e03-input-and-messages/workspace",
+            "container": "/tmp/e03-demo-workspace"
+          }
+        ],
+        "env": {
+          "PI_WEB_NO_OPEN": "1",
+          "PI_WEB_SKIP_VERSION_CHECK": "1",
+          "AITI_BASE_URL": "http://127.0.0.1:30245"
+        },
+        "ports": [
+          "127.0.0.1:30245:30141"
+        ],
+        "ready": {
+          "url": "http://127.0.0.1:30245/",
+          "status": 200
+        },
+        "timeoutMs": 120000
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-workbench",
+      "waitUntil": "domcontentloaded",
+      "narration": "Open the aiti workbench: start with the composer and message area.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "Input & messages",
+        "title": "Type, queue, quote — one workflow",
+        "body": "Drafts safe · Two-level completion · Commands · Queue panel · Clickable messages",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 3000
+      },
+      "expect": [
+        {
+          "kind": "idle",
+          "quietMs": 400,
+          "animations": false,
+          "timeoutMs": 15000
+        }
+      ]
+    },
+    {
+      "action": "evaluate",
+      "id": "new-session-target",
+      "shot": false,
+      "fn": "(() => { sessionStorage.setItem('pi-web:tab-open-session', JSON.stringify({ kind: 'new', cwd: '/tmp/e03-demo-workspace' })); return true; })()"
+    },
+    {
+      "action": "goto",
+      "url": "{{target.url}}",
+      "id": "open-new-session",
+      "waitUntil": "domcontentloaded",
+      "shot": false,
+      "expect": [
+        {
+          "kind": "idle",
+          "quietMs": 400,
+          "animations": false,
+          "timeoutMs": 20000
+        }
+      ]
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 25000,
+      "id": "composer-ready",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "model-ready",
+      "timeoutMs": 45000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const t = document.body.innerText; return /DeepSeek/.test(t) && !/没有模型|没有可用模型|No model|No models/.test(t); })()"
+        }
+      ]
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Write down today's workflow goals: drafts survive and typing runs commands. Reply only: Noted.",
+      "delayMs": 16,
+      "id": "type-first-prompt",
+      "narration": "Send one real message.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-first-prompt",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "first-reply-ready",
+      "timeoutMs": 120000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const msgs = document.querySelectorAll('[data-chat-msg-role=\"assistant\"]'); return msgs.length >= 1 && !(!!document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]') && document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]').getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "The model replies — the session is ready.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Turn the release notes into bilingual text and add rollback steps",
+      "delayMs": 20,
+      "id": "type-draft",
+      "narration": "Type half a draft and pause: it is safe.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "wait",
+      "ms": 700,
+      "id": "wait-draft-save",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "reload",
+      "id": "reload-page",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": "textarea.chat-input-textarea",
+      "state": "visible",
+      "timeoutMs": 25000,
+      "id": "composer-after-reload",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "draft-restored",
+      "timeoutMs": 20000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); return !!ta && ta.value.includes(\"rollback steps\"); })()"
+        }
+      ],
+      "narration": "Reload the page — the draft is back.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-draft",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "/",
+      "delayMs": 40,
+      "id": "type-slash",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "slash-menu-open",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('#aiti-suggest-popup'); return !!p && p.getBoundingClientRect().width > 0 && /Commands/.test(p.innerText || ''); })()"
+        }
+      ],
+      "narration": "Slash opens the command menu.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Escape",
+      "id": "close-slash-menu",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-slash",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "@",
+      "delayMs": 40,
+      "id": "type-at",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "at-menu-open",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const o = document.querySelector('[data-input-overlay=\"1\"]'); return !!o && o.getBoundingClientRect().width > 0 && /notes\\.md/.test(o.innerText || '') && /src\\/main\\.js/.test(o.innerText || ''); })()"
+        }
+      ],
+      "narration": "At-sign references workspace files.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Escape",
+      "id": "close-at-menu",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-at",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Write down today's workflow goals",
+      "delayMs": 25,
+      "id": "type-ghost-prefix",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "ghost-visible",
+      "timeoutMs": 12000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const g = document.querySelector('[data-complete-ghost=\"1\"]'); return !!g && g.getBoundingClientRect().width > 0 && ((g.innerText || g.textContent || '').trim().length > 2); })()"
+        }
+      ],
+      "narration": "Pause, and a grey continuation appears.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Tab",
+      "id": "accept-ghost",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "ghost-accepted",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); const v = ta ? ta.value : ''; return v.startsWith(\"Write down today's workflow goals\") && v.length > 38; })()"
+        }
+      ],
+      "narration": "Tab accepts the local two-level completion.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-ghost",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "model",
+      "delayMs": 60,
+      "id": "type-command",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "command-suggestions",
+      "timeoutMs": 10000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const p = document.querySelector('#aiti-suggest-popup'); return !!p && p.getBoundingClientRect().width > 0 && /Suggestions/.test(p.innerText || '') && (p.innerText || '').includes(\"Select model\"); })()"
+        }
+      ],
+      "narration": "Typing commands: type “model”.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickSuggestion",
+      "args": {
+        "label": "Select model"
+      },
+      "id": "pick-model-command",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "selector": ".model-selector",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "model-picker-open",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "model-picker-visible",
+      "timeoutMs": 5000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const m = document.querySelector('.model-selector'); return !!m && m.getBoundingClientRect().width > 0; })()"
+        }
+      ],
+      "narration": "Click once to open the picker in place.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "key": "Escape",
+      "id": "close-model-picker",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-command",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Write one sentence explaining the purpose, then a three-line JavaScript debounce function in a triple-backtick js code block.",
+      "delayMs": 10,
+      "id": "type-code-prompt",
+      "narration": "Now ask for a short code sample.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-code-prompt",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "code-reply-ready",
+      "timeoutMs": 120000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const pre = [...document.querySelectorAll('pre')].find(p => /debounce/i.test(p.innerText || '')); return !!pre && pre.getBoundingClientRect().width > 0 && !(!!document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]') && document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]').getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "A sentence and a code block come back.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickLastParagraph",
+      "id": "click-paragraph",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "paragraph-popover",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { return [...document.querySelectorAll('[data-msg-smart-key=\"Q\"]')].some(el => el.getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "Paragraphs are clickable: copy, quote, fill, new session.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickMsgSmartKey",
+      "args": {
+        "key": "Q"
+      },
+      "id": "quote-paragraph",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "paragraph-quoted",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); return !!ta && ta.value.trim().startsWith('>') && ta.value.trim().length > 3; })()"
+        }
+      ],
+      "narration": "Quote sends it back with markers.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-quote",
+      "shot": false
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "showCodeActions",
+      "id": "show-code-actions",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "code-actions-open",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { return [...document.querySelectorAll('[data-msg-smart-key=\"Q\"]')].some(el => el.getBoundingClientRect().width > 0); })()"
+        }
+      ],
+      "narration": "Code lines are clickable too — highlighted, copied, and quotable line by line.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clickMsgSmartKey",
+      "args": {
+        "key": "Q"
+      },
+      "id": "quote-code-line",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "code-line-quoted",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const ta = document.querySelector('textarea.chat-input-textarea'); const v = ta ? ta.value.trim() : ''; return v.startsWith('>') && /debounce/i.test(v); })()"
+        }
+      ],
+      "narration": "Quote one line straight back to the composer.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "script",
+      "module": "scripts/actions.mjs",
+      "entry": "clearComposer",
+      "id": "clear-after-code-quote",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Use bash to run sleep 20, then reply only with done.",
+      "delayMs": 12,
+      "id": "type-long-prompt",
+      "narration": "Run a 20-second command to test the queue.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "send-long-prompt",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "agent-running",
+      "timeoutMs": 30000,
+      "shot": false,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const b = document.querySelector('button[aria-label=\"停止 Agent\"], button[aria-label=\"Stop agent\"]'); return !!b && b.getBoundingClientRect().width > 0; })()"
+        }
+      ]
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Follow-up one: write the result to README",
+      "delayMs": 14,
+      "id": "type-followup-1",
+      "checks": "off",
+      "narration": "While the AI is busy, Enter queues the idea.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "queue-followup-1",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "type",
+      "selector": "textarea.chat-input-textarea",
+      "text": "Follow-up two: run the tests too",
+      "delayMs": 14,
+      "id": "type-followup-2",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "press",
+      "selector": "textarea.chat-input-textarea",
+      "key": "Enter",
+      "id": "queue-followup-2",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "queue-panel",
+      "timeoutMs": 12000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const t = document.body.innerText; return t.includes(\"Follow-up one: write the result to README\") && t.includes(\"Follow-up two: run the tests too\") && /已排队|Queued/.test(t); })()"
+        }
+      ],
+      "narration": "Two follow-ups queued: reorder, retrieve, steer or delete.",
+      "playbackSpeed": 1.3
+    },
+    {
+      "action": "wait",
+      "ms": 1500,
+      "id": "final-hold",
+      "narration": "Drafts safe, queue controllable, messages clickable.",
+      "playbackSpeed": 1.3,
+      "overlay": {
+        "type": "headline-card",
+        "kicker": "Input & messages",
+        "title": "Type, queue, quote — one workflow",
+        "body": "Drafts safe · Two-level completion · Commands · Queue panel · Clickable messages",
+        "placement": "center",
+        "motion": "fade-in",
+        "ms": 2600
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "e04-extension-ecosystem",
+  "order": 26,
+  "publishedAt": "2026-12-27",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "extension",
+    "ecosystem",
+    "app-center",
+    "dock",
+    "ui",
+    "video-studio"
+  ],
+  "titles": {
+    "zh-CN": "扩展生态与应用中心：一个平台，所有扩展",
+    "en-US": "Extension ecosystem & App Center: a platform, not a plugin"
+  },
+  "summaries": {
+    "zh-CN": "应用中心按类别和搜索直达近百个应用：打开服务端口面板停在右栏，一键切换浮窗；体验面板角落的 AI 助手技能库和一键直达扩展管理，再搜索定位视频工作室。",
+    "en-US": "The App Center reaches nearly a hundred apps by category and search: dock the Service ports panel on the right, switch it to a floating window, try the corner AI helper skill library and jump to the extension manager, then search for Video Studio."
+  },
+  "durationMs": {
+    "zh-CN": 84467,
+    "en-US": 84167
+  },
+  "subtitleMode": "burned",
+  "demo": {
+    "url": "https://demo.aiti.pw/",
+    "label": {
+      "zh-CN": "在线体验演示站",
+      "en-US": "Try the live demo"
+    }
+  }
+}

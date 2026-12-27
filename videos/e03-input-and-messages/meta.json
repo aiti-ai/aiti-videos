@@ -1,0 +1,30 @@
+{
+  "slug": "e03-input-and-messages",
+  "order": 25,
+  "publishedAt": "2026-12-27",
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "tags": [
+    "input",
+    "composer",
+    "draft",
+    "queue",
+    "messages",
+    "video-studio"
+  ],
+  "titles": {
+    "zh-CN": "输入与消息工作流：草稿不丢、排队可控、消息可点",
+    "en-US": "Input & message workflow: type, queue, read"
+  },
+  "summaries": {
+    "zh-CN": "从输入框到消息区：草稿写一半刷新页面原样回来；斜杠调出命令菜单，@ 引用工作区文件；停一下灰字续写出现，Tab 接受本地两级补全；打「模型」直接弹出操作候选，原地打开模型选择器；让 AI 跑 20 秒命令时回车把两条想法排进队列；回复里的段落和代码行都能点，引用整段或单行直接回到输入框。",
+    "en-US": "From composer to messages: a half-written draft survives a reload; slash opens the command menu and @ references workspace files; pausing reveals a grey continuation accepted with Tab (local two-level completion); typing “model” offers a direct action and opens the model picker in place; while the AI runs a 20-second command, Enter queues two follow-ups; paragraphs and code lines in replies are clickable, quoting a whole paragraph or a single line back into the composer."
+  },
+  "durationMs": {
+    "zh-CN": 109633,
+    "en-US": 105333
+  },
+  "subtitleMode": "burned"
+}
