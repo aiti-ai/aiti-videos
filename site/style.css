@@ -143,10 +143,26 @@ main {
   box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.12);
 }
 
+.wall-chips-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wall-chips-wrap {
+  width: 100%;
+}
+
 .wall-chips {
+  --wall-chip-gap: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--wall-chip-gap);
+}
+
+.wall-chips-wrap[data-collapsed="true"] .wall-chips {
+  max-height: var(--wall-chips-collapsed-height, 112px);
+  overflow: hidden;
 }
 
 .wall-chip {
@@ -155,12 +171,47 @@ main {
   color: var(--muted);
   border-radius: 999px;
   padding: 4px 11px;
+  min-height: 32px;
   font: inherit;
   font-size: 13px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.wall-chips-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  margin: 4px 0 0;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wall-chips-toggle[hidden] {
+  display: none;
+}
+
+.wall-chips-toggle:hover {
+  text-decoration: underline;
+}
+
+.wall-chips-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s ease;
+}
+
+.wall-chips-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
 }
 
 .wall-chip:hover {

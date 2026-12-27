@@ -8,6 +8,8 @@
       placeholder: "搜索标题 / 简介 / 标签…",
       searchAria: "搜索视频",
       all: "全部",
+      moreTags: "更多",
+      lessTags: "收起",
       resultCount: (shown, total) => `${shown} / ${total} 个视频`,
       source: "源素材与 scene.json",
       demo: "在线互动演示",
@@ -21,6 +23,8 @@
       placeholder: "Search titles / summaries / tags…",
       searchAria: "Search videos",
       all: "All",
+      moreTags: "Show more",
+      lessTags: "Show less",
       resultCount: (shown, total) => `${shown} / ${total} videos`,
       source: "Source assets & scene.json",
       demo: "Interactive demo",
@@ -49,6 +53,10 @@
   let countNode = null;
   let clearButton = null;
   let chipButtons = new Map();
+  let chipsWrap = null;
+  let chipsToggle = null;
+  let chipsToggleLabel = null;
+  let chipsExpanded = false;
 
   function formatDuration(ms) {
     return `${(ms / 1000).toFixed(1)}s`;
@@ -117,11 +125,40 @@
     input.autocomplete = "off";
     toolbar.append(input);
 
+    const chipsBlock = document.createElement("div");
+    chipsBlock.className = "wall-chips-block";
+    const wrap = document.createElement("div");
+    wrap.className = "wall-chips-wrap";
+    wrap.id = "wall-chips-wrap";
+    wrap.dataset.collapsed = "true";
     const chips = document.createElement("div");
     chips.className = "wall-chips";
     chips.id = "wall-chips";
     chips.append(makeChip(ui.all, "all", videos.length));
     for (const [tag, count] of allTags) chips.append(makeChip(`#${tag}`, tag, count));
+    wrap.append(chips);
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "wall-chips-toggle";
+    toggle.id = "wall-chips-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "wall-chips");
+    const toggleLabel = document.createElement("span");
+    toggleLabel.className = "wall-chips-toggle-label";
+    toggleLabel.textContent = ui.moreTags;
+    const toggleIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    toggleIcon.setAttribute("viewBox", "0 0 16 16");
+    toggleIcon.setAttribute("aria-hidden", "true");
+    const togglePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    togglePath.setAttribute("d", "M4 6l4 4 4-4");
+    togglePath.setAttribute("fill", "none");
+    togglePath.setAttribute("stroke", "currentColor");
+    togglePath.setAttribute("stroke-width", "1.6");
+    togglePath.setAttribute("stroke-linecap", "round");
+    togglePath.setAttribute("stroke-linejoin", "round");
+    toggleIcon.append(togglePath);
+    toggle.append(toggleLabel, toggleIcon);
+    chipsBlock.append(wrap, toggle);
 
     const meta = document.createElement("div");
     meta.className = "wall-meta";
@@ -145,7 +182,7 @@
     source.append(link);
     meta.append(count, clear, source);
 
-    controls.append(toolbar, chips, meta);
+    controls.append(toolbar, chipsBlock, meta);
   }
 
   function chipContainer() {
@@ -156,6 +193,9 @@
     searchInput = document.getElementById("wall-search") || controls.querySelector(".wall-search");
     countNode = document.getElementById("wall-count") || controls.querySelector(".wall-count");
     clearButton = document.getElementById("wall-clear") || controls.querySelector(".wall-clear");
+    chipsWrap = document.getElementById("wall-chips-wrap") || controls.querySelector(".wall-chips-wrap");
+    chipsToggle = document.getElementById("wall-chips-toggle") || controls.querySelector(".wall-chips-toggle");
+    chipsToggleLabel = chipsToggle ? chipsToggle.querySelector(".wall-chips-toggle-label") : null;
     chipButtons = new Map();
     const chips = chipContainer();
     if (chips) {
@@ -185,6 +225,52 @@
     });
   }
 
+  function measureChipRows(chips) {
+    const buttons = [...chips.querySelectorAll(".wall-chip")];
+    if (buttons.length === 0) return { rowCount: 0, collapsedHeight: null };
+    const baseTop = chips.getBoundingClientRect().top;
+    const rows = new Map();
+    for (const button of buttons) {
+      const rect = button.getBoundingClientRect();
+      const top = Math.round(rect.top - baseTop);
+      const bottom = rows.get(top);
+      if (bottom === undefined || rect.bottom > bottom) rows.set(top, rect.bottom);
+    }
+    const tops = [...rows.keys()].sort((a, b) => a - b);
+    const collapsedHeight = tops.length > 3 ? Math.ceil(rows.get(tops[2]) - baseTop) : null;
+    return { rowCount: tops.length, collapsedHeight };
+  }
+
+  function updateChipsToggle() {
+    const chips = chipContainer();
+    if (!chips || !chipsWrap || !chipsToggle) return;
+    const { rowCount, collapsedHeight } = measureChipRows(chips);
+    const overflowing = rowCount > 3 && collapsedHeight !== null;
+    if (!overflowing) {
+      chipsExpanded = false;
+      chipsWrap.dataset.collapsed = "false";
+      chips.style.removeProperty("--wall-chips-collapsed-height");
+      chipsToggle.hidden = true;
+      chipsToggle.setAttribute("aria-expanded", "true");
+      if (chipsToggleLabel) chipsToggleLabel.textContent = ui.lessTags;
+      return;
+    }
+    chips.style.setProperty("--wall-chips-collapsed-height", `${collapsedHeight}px`);
+    chipsToggle.hidden = false;
+    const collapsed = !chipsExpanded;
+    chipsWrap.dataset.collapsed = collapsed ? "true" : "false";
+    chipsToggle.setAttribute("aria-expanded", String(!collapsed));
+    if (chipsToggleLabel) chipsToggleLabel.textContent = collapsed ? ui.moreTags : ui.lessTags;
+  }
+
+  function bindChipsToggle() {
+    if (!chipsToggle) return;
+    chipsToggle.addEventListener("click", () => {
+      chipsExpanded = !chipsExpanded;
+      updateChipsToggle();
+    });
+  }
+
   function bindControls() {
     searchInput.addEventListener("input", () => {
       state.query = searchInput.value;
@@ -193,6 +279,9 @@
     });
     clearButton.addEventListener("click", clearFilters);
     for (const button of chipButtons.values()) bindChip(button);
+    bindChipsToggle();
+    window.addEventListener("resize", updateChipsToggle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateChipsToggle);
   }
 
   function syncChips() {
@@ -222,6 +311,7 @@
       const badge = button.querySelector(".wall-chip-n");
       if (badge) badge.textContent = String(counts.get(tag) || 0);
     }
+    updateChipsToggle();
   }
 
   function renderCard(video) {

@@ -433,8 +433,16 @@ function renderWallControls(locale, videos, text) {
   return `<div class="wall-toolbar">
     <input class="wall-search" id="wall-search" type="search" value="" placeholder="${escapeHtml(text.searchPlaceholder)}" aria-label="${escapeHtml(text.searchAria)}" autocomplete="off">
   </div>
-  <div class="wall-chips" id="wall-chips">
-      ${chips}
+  <div class="wall-chips-block">
+    <div class="wall-chips-wrap" id="wall-chips-wrap" data-collapsed="true">
+      <div class="wall-chips" id="wall-chips">
+        ${chips}
+      </div>
+    </div>
+    <button type="button" class="wall-chips-toggle" id="wall-chips-toggle" aria-expanded="false" aria-controls="wall-chips">
+      <span class="wall-chips-toggle-label">${escapeHtml(text.moreTags)}</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
   <div class="wall-meta">
     <span class="wall-count" id="wall-count">${escapeHtml(text.resultCount(videos.length, videos.length))}</span>
@@ -519,7 +527,7 @@ ${cards}
     imagePath: imageVideo ? imageVideo.posters[locale] : "/favicon.svg",
     imageAlt: imageVideo ? imageVideo.titles[locale] : text.catalogTitle,
     jsonLd: catalogJsonLd(locale, videos),
-    headExtra: localeRedirectScript(locale),
+    headExtra: `${localeRedirectScript(locale)}\n<noscript><style>.wall-chips-wrap[data-collapsed="true"] .wall-chips{max-height:none;overflow:visible}.wall-chips-toggle{display:none}</style></noscript>`,
     body: {
       langSwitch: renderLangSwitch(locale, catalogLinks()),
       main,
@@ -874,6 +882,10 @@ function verifySeoOutputs(catalog) {
       }
       if (!html.includes('class="wall-search"')) errors.push(`${rel}: missing pre-rendered search control`);
       if (!html.includes('id="wall-chips"')) errors.push(`${rel}: missing pre-rendered tag chips`);
+      if (!html.includes('id="wall-chips-toggle"')) errors.push(`${rel}: missing tag chips toggle`);
+      if (!html.includes('id="wall-chips-wrap" data-collapsed="true"')) {
+        errors.push(`${rel}: tag chips should default to collapsed`);
+      }
       if (!html.includes('id="locale-auto-redirect"')) {
         errors.push(`${rel}: catalog missing locale auto-redirect script`);
       }
