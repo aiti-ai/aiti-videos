@@ -7,13 +7,11 @@
  * Models come from ~/.pi/agent/models.json (AITI_MODELS_FILE override); only the
  * selected provider is copied into the isolated agent dir (mode 0600), never logged.
  */
-import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { prepareAgent } from "./agent-model.mjs";
 
-const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const HOME = homedir();
 const MODELS_FILE = process.env.AITI_MODELS_FILE || path.join(HOME, ".pi", "agent", "models.json");
 const PROVIDER = process.env.AITI_PROVIDER || "opencode-go";

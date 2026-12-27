@@ -69,16 +69,6 @@ export async function clickLastCodeLine(ctx) {
   return true;
 }
 
-export async function openCodeMore(ctx) {
-  const btn = ctx.page
-    .locator('[role="button"], button')
-    .filter({ hasText: /再点更多|click again for more/i })
-    .first();
-  await btn.waitFor({ state: "visible", timeout: 8000 });
-  await btn.click();
-  return true;
-}
-
 export async function clickMsgSmartKey(ctx) {
   const key = String(ctx.args?.key || "Q");
   const loc = ctx.page.locator(`[data-msg-smart-key="${key}"]:visible`).first();
