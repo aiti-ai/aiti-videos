@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -40,6 +41,20 @@ import {
 function copyFile(src, dest) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(src, dest);
+}
+
+const siteAssetVersions = new Map();
+
+function versionedSiteAsset(name) {
+  if (!siteAssetVersions.has(name)) {
+    const digest = crypto
+      .createHash("sha256")
+      .update(fs.readFileSync(path.join(SITE_DIR, name)))
+      .digest("hex")
+      .slice(0, 10);
+    siteAssetVersions.set(name, digest);
+  }
+  return `/${name}?v=${siteAssetVersions.get(name)}`;
 }
 
 // Language preference handling: catalog pages auto-switch by browser language on
@@ -131,7 +146,7 @@ function renderDocument({
     `<link rel="icon" href="/favicon.ico" sizes="any">`,
     `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
-    `<link rel="stylesheet" href="/style.css">`,
+    `<link rel="stylesheet" href="${versionedSiteAsset("style.css")}">`,
     `<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">`,
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}">`,
     `<meta property="og:type" content="${escapeHtml(pageType)}">`,
@@ -499,9 +514,9 @@ function renderCatalog(locale, catalog) {
   const cards = videos.map((video) => renderCardHtml(video, locale, text)).join("\n");
   const catalogJson = jsonForHtml(catalog);
   const scripts = `<script type="application/json" id="videos-catalog-data">${catalogJson}</script>
-<script src="/video-wall.js" defer></script>
-<script src="/source-zip.js" defer></script>
-<script src="/source-dialog.js" defer></script>`;
+<script src="${versionedSiteAsset("video-wall.js")}" defer></script>
+<script src="${versionedSiteAsset("source-zip.js")}" defer></script>
+<script src="${versionedSiteAsset("source-dialog.js")}" defer></script>`;
   const controls = renderWallControls(locale, videos, text);
   const imageVideo = videos[0];
 
@@ -583,8 +598,8 @@ function renderVideoPage(video, locale, archive) {
 
   const archiveJson = jsonForHtml({ slug: meta.slug, locale, archive });
   const scripts = `<script type="application/json" id="video-source-archive">${archiveJson}</script>
-<script src="/source-zip.js" defer></script>
-<script src="/source-dialog.js" defer></script>`;
+<script src="${versionedSiteAsset("source-zip.js")}" defer></script>
+<script src="${versionedSiteAsset("source-dialog.js")}" defer></script>`;
   const pageUrl = absoluteUrl(pagePath);
   const publishedAt = meta.publishedAt || SITE_FALLBACK_PUBLISHED_AT;
   const videoObject = {
@@ -809,7 +824,7 @@ function renderNotFound() {
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="${versionedSiteAsset("style.css")}">
 </head>
 <body>
 <header class="site-header">

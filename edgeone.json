@@ -143,6 +143,19 @@
       ]
     },
     {
+      "source": "/*.js",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, must-revalidate, max-age=300"
+        }
+      ]
+    },
+    {
       "source": "/*.svg",
       "headers": [
         {
