@@ -217,7 +217,7 @@
       "asserts": [
         {
           "kind": "fn",
-          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const x = p.innerText || ''; return x.includes(\"Device pairing\") && x.includes(\"zero server retention\"); })()"
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const x = p.innerText || ''; return x.includes(\"Device pairing\") && x.includes(\"Same bridge = direct delivery\"); })()"
         }
       ],
       "narration": "Device pairing: phone, desktop and sessions exchange messages over one bridge.",
@@ -248,13 +248,53 @@
       "frame": "#phone",
       "id": "close-device-drawer",
       "shot": false,
-      "fn": "(() => { const m = document.querySelector('.apair-side-mask'); if (m) m.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()"
+      "fn": "(() => { const m = document.querySelector('.apair-side-mask'); if (m) m.dispatchEvent(new MouseEvent('click', { bubbles: true })); if (!document.getElementById('__e06_qr_hide')) { const s = document.createElement('style'); s.id = '__e06_qr_hide'; s.textContent = '[data-ext-float-key=\"service-tunnels:mobile\"] img { visibility: hidden !important; }'; (document.head || document.documentElement).appendChild(s); } return true; })()"
     },
     {
       "action": "wait",
       "ms": 350,
       "id": "wait-drawer-close",
       "shot": false
+    },
+    {
+      "action": "type",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] textarea",
+      "text": "The phone is online — progress syncs live.",
+      "delayMs": 45,
+      "id": "type-pair-message",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] [data-act=\"send\"]",
+      "id": "send-pair-message",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] .apair-msg.mine .apair-bub:has-text(\"The phone is online — progress syncs live.\")",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "pair-message-bubble",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-pair-message",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const hit = [...p.querySelectorAll('.apair-msg .apair-bub')].some((b) => (b.textContent || '').includes('The phone is online — progress syncs live.')); return hit && !!p.querySelector('[data-act=\"send\"]') && !/页面身份未就绪|not ready/i.test(d.body.innerText || ''); })()"
+        }
+      ],
+      "narration": "Send a message in device pairing: phone, desktop and agent sessions get it live, with zero server retention.",
+      "playbackSpeed": 1.3,
+      "shot": true
     },
     {
       "action": "click",
@@ -368,8 +408,29 @@
       "selector": "button:text-is(\"允许\")",
       "id": "approve-tool",
       "checks": "off",
-      "narration": "Tap Allow — remote approval is done right from the phone.",
+      "narration": "Tap Allow: the card disappears and the agent carries on.",
       "playbackSpeed": 1.3,
+      "shot": true
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "button:text-is(\"允许\")",
+      "state": "hidden",
+      "timeoutMs": 8000,
+      "id": "approval-card-gone",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-approval-result",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const card = d.querySelector('[data-testid=\"interaction-request-card\"]'); const visible = !!card && !!(card.offsetWidth || card.offsetHeight); const allow = [...d.querySelectorAll('button')].some((b) => (b.textContent || '').trim() === '允许' && !!(b.offsetWidth || b.offsetHeight)); const t = d.body.innerText || ''; return !visible && !allow && t.includes('Restored the previous default model'); })()"
+        }
+      ],
       "shot": true
     },
     {

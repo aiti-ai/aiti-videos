@@ -1,39 +1,43 @@
 1
-00:00:00,416 --> 00:00:04,551
+00:00:00,034 --> 00:00:04,169
 The pocket cockpit: phone, desktop and agent sessions on one bridge
 
 2
-00:00:08,636 --> 00:00:13,824
+00:00:08,225 --> 00:00:13,413
 Inside the phone frame is the full pi-web mobile layout: compact top toolbar, bottom composer
 
 3
-00:00:19,217 --> 00:00:21,839
+00:00:18,616 --> 00:00:21,237
 Search App Center for pairing and open Device pairing
 
 4
-00:00:24,736 --> 00:00:29,647
+00:00:24,149 --> 00:00:29,060
 Device pairing: phone, desktop and sessions exchange messages over one bridge
 
 5
-00:00:31,523 --> 00:00:36,138
+00:00:30,915 --> 00:00:35,530
 3/4 online: Workbench, Pixel 9 and a zcode session share one list
 
 6
-00:00:42,541 --> 00:00:46,510
-Open on phone: point a camera at the code and the workbench opens instantly
+00:00:43,211 --> 00:00:49,230
+Send a message in device pairing: phone, desktop and agent sessions get it live, with zero server retention
 
 7
-00:00:49,493 --> 00:00:55,143
-Jump to the safety session: the workbench won't start, so the agent restores the default model — with your approval
+00:00:53,326 --> 00:00:57,295
+Open on phone: point a camera at the code and the workbench opens instantly
 
 8
-00:00:59,827 --> 00:01:03,483
-A tool-authorization card lands on the phone, with path and description
+00:01:00,279 --> 00:01:05,928
+Jump to the safety session: the workbench won't start, so the agent restores the default model — with your approval
 
 9
-00:01:04,222 --> 00:01:07,139
-Tap Allow — remote approval is done right from the phone
+00:01:10,335 --> 00:01:13,990
+A tool-authorization card lands on the phone, with path and description
 
 10
-00:01:07,830 --> 00:01:12,242
+00:01:14,746 --> 00:01:18,235
+Tap Allow: the card disappears and the agent carries on
+
+11
+00:01:21,424 --> 00:01:25,837
 Your pocket cockpit: watch sessions, approve tools, pair devices — anywhere

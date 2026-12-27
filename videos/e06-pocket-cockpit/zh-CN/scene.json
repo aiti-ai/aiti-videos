@@ -217,7 +217,7 @@
       "asserts": [
         {
           "kind": "fn",
-          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const x = p.innerText || ''; return x.includes(\"设备互连\") && x.includes(\"零服务端留存\"); })()"
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const t = d.body.innerText || ''; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const x = p.innerText || ''; return x.includes(\"设备互连\") && x.includes(\"连同一桥即互发\"); })()"
         }
       ],
       "narration": "设备互连：连上同一座桥，手机、电脑和会话就能互发消息。",
@@ -248,13 +248,53 @@
       "frame": "#phone",
       "id": "close-device-drawer",
       "shot": false,
-      "fn": "(() => { const m = document.querySelector('.apair-side-mask'); if (m) m.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()"
+      "fn": "(() => { const m = document.querySelector('.apair-side-mask'); if (m) m.dispatchEvent(new MouseEvent('click', { bubbles: true })); if (!document.getElementById('__e06_qr_hide')) { const s = document.createElement('style'); s.id = '__e06_qr_hide'; s.textContent = '[data-ext-float-key=\"service-tunnels:mobile\"] img { visibility: hidden !important; }'; (document.head || document.documentElement).appendChild(s); } return true; })()"
     },
     {
       "action": "wait",
       "ms": 350,
       "id": "wait-drawer-close",
       "shot": false
+    },
+    {
+      "action": "type",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] textarea",
+      "text": "手机已上线，进度随时同步。",
+      "delayMs": 55,
+      "id": "type-pair-message",
+      "shot": false
+    },
+    {
+      "action": "click",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] [data-act=\"send\"]",
+      "id": "send-pair-message",
+      "checks": "off",
+      "shot": false
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "[data-ext-float-key=\"aiti-pair:pair\"] .apair-msg.mine .apair-bub:has-text(\"手机已上线，进度随时同步。\")",
+      "state": "visible",
+      "timeoutMs": 8000,
+      "id": "pair-message-bubble",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-pair-message",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const p = d.querySelector('[data-ext-float-key=\"aiti-pair:pair\"]'); if (!p) return false; const hit = [...p.querySelectorAll('.apair-msg .apair-bub')].some((b) => (b.textContent || '').includes('手机已上线，进度随时同步。')); return hit && !!p.querySelector('[data-act=\"send\"]') && !/页面身份未就绪|not ready/i.test(d.body.innerText || ''); })()"
+        }
+      ],
+      "narration": "在设备互连里发一条消息：手机、电脑与 Agent 会话在线直投，零服务端留存。",
+      "playbackSpeed": 1.3,
+      "shot": true
     },
     {
       "action": "click",
@@ -368,8 +408,29 @@
       "selector": "button:text-is(\"允许\")",
       "id": "approve-tool",
       "checks": "off",
-      "narration": "点允许，远程批准就在手机上完成。",
+      "narration": "点允许，卡片消失，Agent 继续执行。",
       "playbackSpeed": 1.3,
+      "shot": true
+    },
+    {
+      "action": "waitFor",
+      "frame": "#phone",
+      "selector": "button:text-is(\"允许\")",
+      "state": "hidden",
+      "timeoutMs": 8000,
+      "id": "approval-card-gone",
+      "shot": false
+    },
+    {
+      "action": "verify",
+      "id": "verify-approval-result",
+      "timeoutMs": 8000,
+      "asserts": [
+        {
+          "kind": "fn",
+          "fn": "(() => { const f = document.getElementById('phone'); if (!f) return false; const d = f.contentDocument; if (!d || !d.body) return false; const card = d.querySelector('[data-testid=\"interaction-request-card\"]'); const visible = !!card && !!(card.offsetWidth || card.offsetHeight); const allow = [...d.querySelectorAll('button')].some((b) => (b.textContent || '').trim() === '允许' && !!(b.offsetWidth || b.offsetHeight)); const t = d.body.innerText || ''; return !visible && !allow && t.includes('已把默认模型改回上一个版本'); })()"
+        }
+      ],
       "shot": true
     },
     {
