@@ -21,7 +21,7 @@
 ### 范围与边界
 
 - 静态演示站的 `aiti-pair` 设备互连面板中，bridge-client 未连接（发消息会提示「页面身份未就绪」），因此片中只展示设备列表与在线状态，不演示发送/文件互传动作。
-- 二维码内容为演示本地地址；视频内仍按隐私规则用不透明块覆盖（脚本内实现，因为元素位于 iframe 内，scene 的 `redact` 只作用于主页面）。
+- 二维码内容为演示本地地址；视频内仍按隐私规则用不透明块覆盖（本片录制时用 iframe 内 `evaluate` 插入不透明圆角块）。2026-12-27 起 video-studio 的 `scene.redact` / `step.redact` 已支持同源 iframe（`9fc40025b0`），后续重录可直接用 scene redact 规则替换该 evaluate 覆盖。
 - 移动布局的控件/文案来自 aiti-demos 录制版本（录制时 `web 0.25.0-aiti.3` / pi 1.12.0）；若升级后会话 id 或文案变化，更新 `zh-CN/en-US/scene.json` 的 `safetySessionUrl` 与断言字符串。
 - 字幕 `subtitleMode: "burned"`，scene 使用 `subtitle.style: "minimal"`（画布左侧有静态要点，底部字幕不与手机画面冲突）。
 
@@ -58,7 +58,7 @@ The wrapper inline script injects a no-animation style, cancels animations and h
 ### Scope notes
 
 - In the static demo the `aiti-pair` bridge client is not connected (sending would show a "page identity not ready" notice), so the clip only shows the device list and online state — no send/file-transfer action.
-- The QR encodes a local demo URL; it is still covered by an opaque tile in the video (implemented via iframe `evaluate`, because scene `redact` only applies to the top document).
+- The QR encodes a local demo URL; it is still covered by an opaque tile in the video (implemented via an iframe `evaluate` step at recording time). Since 2026-12-27 video-studio `scene.redact` / `step.redact` also apply to same-origin iframes (`9fc40025b0`), so a future re-record can replace that evaluate cover with a scene redact rule.
 - Mobile controls/copy come from the recorded aiti-demos build (recorded on `web 0.25.0-aiti.3` / pi 1.12.0); if a future build changes the session id or copy, update the iframe `goto` URL and assertion strings in `zh-CN/en-US/scene.json`.
 - `subtitleMode: "burned"`; scene uses `subtitle.style: "minimal"` (the left canvas carries static bullets and the bottom captions do not overlap the phone).
 
