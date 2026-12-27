@@ -42,13 +42,28 @@ function copyFile(src, dest) {
   fs.copyFileSync(src, dest);
 }
 
+// Language preference handling: catalog pages auto-switch by browser language on
+// first visit (zh* -> Chinese root, otherwise -> /en/); a manual header language
+// switch click is remembered in localStorage. Video pages never auto-redirect.
+const LOCALE_PREF_STORAGE_KEY = "aiti-videos.locale";
+
 function renderLangSwitch(locale, links) {
   return Object.keys(LOCALE_PATHS)
     .map((lang) => {
       const current = lang === locale ? ' aria-current="page"' : "";
-      return `<a href="${links[lang]}"${current}>${escapeHtml(LOCALE_LABELS[lang])}</a>`;
+      return `<a href="${links[lang]}" data-locale="${lang}"${current}>${escapeHtml(LOCALE_LABELS[lang])}</a>`;
     })
     .join("");
+}
+
+function localeRedirectScript(locale) {
+  const zhBase = localeBase("zh-CN");
+  const enBase = localeBase("en-US");
+  return `<script id="locale-auto-redirect">(function(){try{var K=${JSON.stringify(LOCALE_PREF_STORAGE_KEY)},CUR=${JSON.stringify(locale)},EN=${JSON.stringify(enBase)},ZH=${JSON.stringify(zhBase)};if(/googlebot|bingbot|bingpreview|baiduspider|yandexbot|duckduckbot|slurp|msnbot|applebot|facebookexternalhit|twitterbot|gptbot|chatgpt-user|oai-searchbot|claudebot|anthropic-ai|perplexitybot|ccbot|ia_archiver|crawler|spider/i.test(navigator.userAgent||""))return;var pref="";try{pref=localStorage.getItem(K)||""}catch(e){}var want=pref==="zh-CN"||pref==="en-US"?pref:"";if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<ls.length;i++){var l=String(ls[i]||"").toLowerCase();if(l.indexOf("zh")===0){want="zh-CN";break}if(l.indexOf("en")===0){want="en-US";break}}if(!want)want=ls[0]?"en-US":"zh-CN";}if(want!==CUR)location.replace((want==="en-US"?EN:ZH)+location.search+location.hash);}catch(e){}})();</script>`;
+}
+
+function localeSwitchScript() {
+  return `<script id="locale-pref-switch">(function(){function remember(e){var t=e.target;var a=t&&t.closest?t.closest(".lang-switch a[data-locale]"):null;if(!a)return;try{localStorage.setItem(${JSON.stringify(LOCALE_PREF_STORAGE_KEY)},a.getAttribute("data-locale"))}catch(err){}}document.addEventListener("click",remember);document.addEventListener("pointerdown",remember);})();</script>`;
 }
 
 function catalogAlternates() {
@@ -96,6 +111,7 @@ function renderDocument({
   jsonLd = [],
   body,
   scripts = "",
+  headExtra = "",
 }) {
   const text = PAGE_TEXT[locale];
   const canonicalUrl = absoluteUrl(canonicalPath);
@@ -111,6 +127,7 @@ function renderDocument({
       (item) =>
         `<link rel="alternate" hreflang="${escapeHtml(item.hreflang)}" href="${escapeHtml(item.href)}">`,
     ),
+    ...(headExtra ? [headExtra] : []),
     `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
     `<link rel="stylesheet" href="/style.css">`,
     `<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">`,
@@ -162,6 +179,7 @@ function renderDocument({
 ${body.main}
 </main>
 <footer class="site-footer">${text.footer}</footer>${scripts ? `\n${scripts}` : ""}
+${localeSwitchScript()}
 </body>
 </html>
 `;
@@ -331,6 +349,30 @@ function buildCatalog(videos, archives) {
   };
 }
 
+/**
+ * Aggregated catalog for consumers that need metadata + every scene.json in one
+ * request (Video Studio demo mock, tooling). Kept separate from videos.json so
+ * the public wall keeps its small catalog payload.
+ */
+function buildStudioCatalog(videos, catalog) {
+  const bySlug = new Map(videos.map((video) => [video.meta.slug, video]));
+  const entries = catalog.videos.map((entry) => {
+    const video = bySlug.get(entry.slug);
+    const scenes = {};
+    for (const lang of entry.languages) {
+      const scenePath = path.join(video.dir, lang, "scene.json");
+      scenes[lang] = JSON.parse(fs.readFileSync(scenePath, "utf8"));
+    }
+    return { ...entry, scenes };
+  });
+  return {
+    schemaVersion: 1,
+    generatedAt: catalog.generatedAt,
+    count: entries.length,
+    videos: entries,
+  };
+}
+
 function sourceTriggerAttrs(archive, slug, locale) {
   const fallback = archive.github || "#";
   return `href="${escapeHtml(fallback)}" target="_blank" rel="noopener" data-source-dialog data-slug="${escapeHtml(slug)}" data-locale="${escapeHtml(locale)}"`;
@@ -475,6 +517,7 @@ ${cards}
     imagePath: imageVideo ? imageVideo.posters[locale] : "/favicon.svg",
     imageAlt: imageVideo ? imageVideo.titles[locale] : text.catalogTitle,
     jsonLd: catalogJsonLd(locale, videos),
+    headExtra: localeRedirectScript(locale),
     body: {
       langSwitch: renderLangSwitch(locale, catalogLinks()),
       main,
@@ -821,6 +864,9 @@ function verifySeoOutputs(catalog) {
       }
       if (!html.includes('class="wall-search"')) errors.push(`${rel}: missing pre-rendered search control`);
       if (!html.includes('id="wall-chips"')) errors.push(`${rel}: missing pre-rendered tag chips`);
+      if (!html.includes('id="locale-auto-redirect"')) {
+        errors.push(`${rel}: catalog missing locale auto-redirect script`);
+      }
     } else {
       if (!types.includes("VideoObject") || !types.includes("BreadcrumbList")) {
         errors.push(`${rel}: missing video JSON-LD types`);
@@ -834,6 +880,9 @@ function verifySeoOutputs(catalog) {
       }
       if (!/^PT/.test(String(video?.duration || ""))) errors.push(`${rel}: bad duration`);
       if (!html.includes('property="og:video:url"')) errors.push(`${rel}: missing og:video:url`);
+      if (html.includes('id="locale-auto-redirect"')) {
+        errors.push(`${rel}: video page must not auto-redirect locale`);
+      }
     }
   }
   const sitemapFile = path.join(DIST_DIR, "sitemap.xml");
@@ -880,6 +929,29 @@ function verifySeoOutputs(catalog) {
       errors.push("404.html should be noindex");
     }
   }
+  const studioFile = path.join(DIST_DIR, "video-studio.json");
+  if (!fs.existsSync(studioFile)) {
+    errors.push("missing video-studio.json");
+  } else {
+    try {
+      const studio = JSON.parse(fs.readFileSync(studioFile, "utf8"));
+      if (studio.schemaVersion !== 1 || studio.count !== catalog.count || !Array.isArray(studio.videos) || studio.videos.length !== catalog.count) {
+        errors.push("video-studio.json header/count mismatch");
+      }
+      for (const video of studio.videos || []) {
+        const expected = catalog.videos.find((entry) => entry.slug === video.slug);
+        if (!expected) { errors.push(`video-studio.json unknown video ${video.slug}`); continue; }
+        for (const lang of expected.languages) {
+          const scene = video.scenes?.[lang];
+          if (!scene || typeof scene !== "object" || scene.language !== lang || !Array.isArray(scene.steps)) {
+            errors.push(`video-studio.json ${video.slug}/${lang}: scene missing or invalid`);
+          }
+        }
+      }
+    } catch (error) {
+      errors.push(`video-studio.json invalid JSON: ${error.message}`);
+    }
+  }
   if (errors.length > 0) throw new Error(`seo check failed:\n- ${errors.join("\n- ")}`);
 }
 
@@ -899,6 +971,8 @@ function build() {
   copyFile(path.join(ROOT, "edgeone.json"), path.join(DIST_DIR, "edgeone.json"));
   fs.writeFileSync(path.join(DIST_DIR, "CNAME"), `${PAGES_CNAME}\n`);
   fs.writeFileSync(path.join(DIST_DIR, "videos.json"), `${JSON.stringify(catalog, null, 2)}\n`);
+  const studioCatalog = buildStudioCatalog(videos, catalog);
+  fs.writeFileSync(path.join(DIST_DIR, "video-studio.json"), `${JSON.stringify(studioCatalog, null, 2)}\n`);
 
   for (const video of videos) {
     const { meta } = video;
