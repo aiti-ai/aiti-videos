@@ -1,37 +1,57 @@
 WEBVTT
 
 1
-00:00:00.198 --> 00:00:04.167
+00:00:00.027 --> 00:00:03.996
 Open the aiti workbench: what you spend, what is left, and which models still work
 
 2
-00:00:07.056 --> 00:00:10.859
+00:00:06.835 --> 00:00:10.638
 The top row: tokens, cost and context share at a glance
 
 3
-00:00:13.792 --> 00:00:19.385
+00:00:13.467 --> 00:00:19.061
 Session info: input, output, cache and cost, plus context usage and cache hit rate
 
 4
-00:00:21.287 --> 00:00:27.859
+00:00:20.894 --> 00:00:27.466
 Remaining quota: Codex windows, DeepSeek balance, Kimi usage, OpenCode Go exhausted — all on one screen
 
 5
-00:00:35.315 --> 00:00:41.185
-Model availability: 2 available, 1 limited, 1 Error, 1 unprobed — 5 configured models
+00:00:40.452 --> 00:00:47.338
+AI Usage Report: today, 7 days, 30 days and all-time — tokens, cost and message counts, all accounted for
 
 6
-00:00:42.986 --> 00:00:47.712
-Balance: gateway credit, 38% of a monthly plan, and who is out of credit
+00:00:49.162 --> 00:00:52.836
+Broken down by model: calls, tokens and cost in one table
 
 7
-00:00:49.466 --> 00:00:55.484
-History: HTTP 200, 500 and 429 with server errors — every probe is recorded
+00:00:56.787 --> 00:01:01.920
+Dimensions combine freely: a workspace by provider heatmap shows the distribution at a glance
 
 8
-00:01:02.833 --> 00:01:08.556
-Model management: 3 new models to enable or ignore, plus multi-key rotation to spread rate limits
+00:01:03.667 --> 00:01:06.122
+Switch to Sankey to see where the traffic flows
 
 9
-00:01:11.502 --> 00:01:14.751
+00:01:07.760 --> 00:01:12.394
+The Trend tab plots provider, model and agent lines — and switches to a table anytime
+
+10
+00:01:21.896 --> 00:01:27.767
+Model availability: 2 available, 1 limited, 1 Error, 1 unprobed — 5 configured models
+
+11
+00:01:29.556 --> 00:01:34.282
+Balance: gateway credit, 38% of a monthly plan, and who is out of credit
+
+12
+00:01:36.035 --> 00:01:42.054
+History: HTTP 200, 500 and 429 with server errors — every probe is recorded
+
+13
+00:01:49.458 --> 00:01:55.181
+Model management: 3 new models to enable or ignore, plus multi-key rotation to spread rate limits
+
+14
+00:01:58.107 --> 00:02:01.356
 Know what you spend, what is left, and which models are healthy

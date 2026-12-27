@@ -8,6 +8,7 @@
   ],
   "tags": [
     "usage",
+    "usage-report",
     "quota",
     "model-health",
     "model-wizard",
@@ -19,12 +20,12 @@
     "en-US": "Usage, stats & model governance: spend, quota, health"
   },
   "summaries": {
-    "zh-CN": "会话信息面板给出真实 token、费用、上下文占比与缓存命中率，剩余额度区块并排展示 OpenAI Codex 周窗口、DeepSeek 余额、Kimi Coding、OpenCode Go（已耗尽）、OpenRouter、Volcano Ark Plan 与 Z.AI Coding CN；模型可用性面板给出 5 个已配置模型的可用/限流/未探测/异常状态，并附余额页与历史探测记录（HTTP 200/500/429）；模型管理里发现 3 个新模型可逐项启用或忽略，并展示 demo provider 与多 Key 轮转配置。",
-    "en-US": "The Session info panel shows real token, cost, context share and cache hit rate, while Remaining quota lists OpenAI Codex windows, DeepSeek balance, Kimi Coding, OpenCode Go (exhausted), OpenRouter, Volcano Ark Plan and Z.AI Coding CN side by side. Model availability shows all 5 configured models across available / limited / unprobed / error states with a Balance tab and probe History (HTTP 200/500/429). Model management surfaces 3 newly discovered models to enable or ignore, the demo provider, and multi-key rotation settings."
+    "zh-CN": "会话信息面板给出真实 token、费用、上下文占比与缓存命中率，剩余额度区块并排展示 OpenAI Codex 周窗口、DeepSeek 余额、Kimi Coding、OpenCode Go（已耗尽）、OpenRouter、Volcano Ark Plan 与 Z.AI Coding CN；AI 用量报表展示今天/近 7 天/近 30 天/全部 KPI（tokens、费用、消息数、请求数）、按天堆叠趋势与 Top 模型，按模型列出调用、tokens 与费用明细，维度交叉热力表按工作区 × Provider 组合，桑基图呈现流量走向，趋势页按 provider/模型/agent 画线并可切表格；模型可用性面板给出 5 个已配置模型的可用/限流/未探测/异常状态，并附余额页与历史探测记录（HTTP 200/500/429）；模型管理里发现 3 个新模型可逐项启用或忽略，并展示 demo provider 与多 Key 轮转配置。",
+    "en-US": "The Session info panel shows real token, cost, context share and cache hit rate, while Remaining quota lists OpenAI Codex windows, DeepSeek balance, Kimi Coding, OpenCode Go (exhausted), OpenRouter, Volcano Ark Plan and Z.AI Coding CN side by side. The AI Usage Report shows Today / 7 days / 30 days / All-time KPIs (tokens, cost, messages, requests) with a stacked daily trend and Top models, a per-model table of calls, tokens and cost, a workspace × provider pivot heatmap, a Sankey flow view, and Trend lines for provider/model/agent that switch to a table. Model availability shows all 5 configured models across available / limited / unprobed / error states with a Balance tab and probe History (HTTP 200/500/429). Model management surfaces 3 newly discovered models to enable or ignore, the demo provider, and multi-key rotation settings."
   },
   "durationMs": {
-    "zh-CN": 79500,
-    "en-US": 75367
+    "zh-CN": 125033,
+    "en-US": 122100
   },
   "subtitleMode": "burned",
   "demo": {

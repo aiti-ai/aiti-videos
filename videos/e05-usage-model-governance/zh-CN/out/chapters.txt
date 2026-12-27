@@ -2,54 +2,84 @@
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=29
-END=8423
+START=32
+END=8617
 title=打开 aiti 工作台：花在哪、还剩多少、谁还可用，一屏看明白。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=8423
-END=16809
+START=8617
+END=16956
 title=顶部一行：tokens、费用、上下文占比，一眼知道这次会话花了多少。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=16809
-END=25006
+START=16956
+END=25136
 title=会话信息面板：输入、输出、缓存与费用，上下文占用和缓存命中率一目了然。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=25006
-END=38747
+START=25136
+END=44399
 title=剩余额度：Codex 周窗口、DeepSeek 余额、Kimi 用量、OpenCode Go 已耗尽，一屏看完。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=38747
-END=46085
+START=44399
+END=52505
+title=AI 用量报表：今天、近 7 天、近 30 天到全部，token、费用和消息数都有账。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=52505
+END=60070
+title=按模型拆开：调用、tokens、费用一表看清。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=60070
+END=65846
+title=维度自由组合：热力表按工作区和 Provider 看清分布。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=65846
+END=70244
+title=切到桑基图，流量走向一目了然。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=70244
+END=84241
+title=趋势页按 provider、模型、agent 画线，随时切表格。
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=84241
+END=91555
 title=模型可用性：2 个可用、1 个限流、1 个异常、1 个未探测，共 5 个模型。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=46085
-END=53423
+START=91555
+END=99009
 title=余额页：网关余额、月度套餐 38%、哪家已用满，全都列出来。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=53423
-END=66675
+START=99009
+END=112232
 title=历史记录：200、500、429 与服务端错，每次探测都留痕可追溯。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=66675
-END=74972
+START=112232
+END=120519
 title=模型管理：发现 3 个新模型可逐项启用或忽略，多 Key 轮转分摊限流。
 
 [CHAPTER]
 TIMEBASE=1/1000
-START=74972
-END=79468
+START=120519
+END=125031
 title=花得明白、限额有数、模型可用性随时可查。
