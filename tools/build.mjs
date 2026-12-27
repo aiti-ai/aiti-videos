@@ -128,7 +128,9 @@ function renderDocument({
         `<link rel="alternate" hreflang="${escapeHtml(item.hreflang)}" href="${escapeHtml(item.href)}">`,
     ),
     ...(headExtra ? [headExtra] : []),
+    `<link rel="icon" href="/favicon.ico" sizes="any">`,
     `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
     `<link rel="stylesheet" href="/style.css">`,
     `<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">`,
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}">`,
@@ -796,7 +798,9 @@ function renderNotFound() {
   <meta name="robots" content="noindex,follow">
   <title>${escapeHtml(zh.notFoundTitle)}</title>
   <meta name="description" content="${escapeHtml(zh.notFoundLead)}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -828,6 +832,12 @@ function verifySeoOutputs(catalog) {
     if (!/<meta name="description" content="[^"]+">/.test(html)) errors.push(`${rel}: missing description`);
     const canonicalTag = `<link rel="canonical" href="${escapeHtml(absoluteUrl(entry.canonicalPath))}">`;
     if (!html.includes(canonicalTag)) errors.push(`${rel}: missing canonical`);
+    if (!html.includes('<link rel="icon" href="/favicon.ico" sizes="any">')) {
+      errors.push(`${rel}: missing favicon.ico link`);
+    }
+    if (!html.includes('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')) {
+      errors.push(`${rel}: missing apple-touch-icon link`);
+    }
     for (const hreflang of ["zh-CN", "en", "x-default"]) {
       if (!html.includes(`hreflang="${hreflang}"`)) errors.push(`${rel}: missing hreflang ${hreflang}`);
     }
@@ -920,6 +930,9 @@ function verifySeoOutputs(catalog) {
       }
     }
   }
+  for (const asset of ["favicon.ico", "favicon.svg", "apple-touch-icon.png"]) {
+    if (!fs.existsSync(path.join(DIST_DIR, asset))) errors.push(`missing ${asset}`);
+  }
   const notFoundFile = path.join(DIST_DIR, "404.html");
   if (!fs.existsSync(notFoundFile)) {
     errors.push("missing 404.html");
@@ -927,6 +940,9 @@ function verifySeoOutputs(catalog) {
     const html = fs.readFileSync(notFoundFile, "utf8");
     if (!html.includes('name="robots" content="noindex,follow"')) {
       errors.push("404.html should be noindex");
+    }
+    if (!html.includes('<link rel="icon" href="/favicon.ico" sizes="any">')) {
+      errors.push("404.html: missing favicon.ico link");
     }
   }
   const studioFile = path.join(DIST_DIR, "video-studio.json");
@@ -968,6 +984,8 @@ function build() {
   copyFile(path.join(SITE_DIR, "source-zip.js"), path.join(DIST_DIR, "source-zip.js"));
   copyFile(path.join(SITE_DIR, "source-dialog.js"), path.join(DIST_DIR, "source-dialog.js"));
   copyFile(path.join(SITE_DIR, "favicon.svg"), path.join(DIST_DIR, "favicon.svg"));
+  copyFile(path.join(SITE_DIR, "favicon.ico"), path.join(DIST_DIR, "favicon.ico"));
+  copyFile(path.join(SITE_DIR, "apple-touch-icon.png"), path.join(DIST_DIR, "apple-touch-icon.png"));
   copyFile(path.join(ROOT, "edgeone.json"), path.join(DIST_DIR, "edgeone.json"));
   fs.writeFileSync(path.join(DIST_DIR, "CNAME"), `${PAGES_CNAME}\n`);
   fs.writeFileSync(path.join(DIST_DIR, "videos.json"), `${JSON.stringify(catalog, null, 2)}\n`);
